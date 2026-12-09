@@ -16,7 +16,7 @@ Real numbers from running this on public and self-built memory images, not proje
 - **Cipher identification is exact on ground truth:** the cipher a test process actually uses is found 45/45 times across AES-128, AES-256, ChaCha20, RSA and X25519 benchmark cases.
 - **The LLM cannot be talked into lying.** 15 prompt-injection attacks (including adaptive ones) hidden in JWT and OTP fields: **2/90 succeed undefended, 0/90 defended**, and 0/90 reach a reader without a warning.
 - **Every report is checkable.** All 14 LLM reports pass validation: 90 to 100% of claims cite a finding, and every stated risk matches the rule-based score.
-- **False positives are hunted, not tolerated.** A clean Ubuntu baseline scores **28** against 67 to 97 for compromised images, after XP heap segments, libffi trampolines, JIT hosts and Windows' built-in RSA-512 keys were each proven benign and downgraded.
+- **False positives are hunted, not tolerated.** A clean Ubuntu baseline scores **28** against 60 to 97 for compromised images, after XP heap segments, libffi trampolines, JIT hosts and Windows' built-in RSA-512 keys were each proven benign and downgraded.
 
 ---
 
