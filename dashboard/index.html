@@ -32,13 +32,10 @@ html { background: var(--bg); }
 body {
   margin: 0; min-height: 100vh; color: var(--text); font: 15px/1.5 var(--sans);
   background:
-    radial-gradient(1100px 620px at 8% -10%, var(--glow1), transparent 62%),
-    radial-gradient(900px 700px at 105% 8%, var(--glow2), transparent 60%),
-    radial-gradient(800px 600px at 60% 115%, var(--glow3), transparent 65%),
     linear-gradient(var(--line2) 1px, transparent 1px),
     linear-gradient(90deg, var(--line2) 1px, transparent 1px),
     linear-gradient(160deg, var(--bg) 0%, var(--bg2) 55%, var(--bg) 100%);
-  background-size: auto, auto, auto, 48px 48px, 48px 48px, auto;
+  background-size: 48px 48px, 48px 48px, auto;
   background-attachment: fixed;
 }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -84,7 +81,7 @@ h3 { margin: 0 0 10px; font-size: 16px; font-weight: 600; }
 /* board */
 .dumpcard { cursor: pointer; display: flex; flex-direction: column; gap: 14px; transition: border-color .15s, transform .15s; text-align: left; font: inherit; color: inherit; }
 .dumpcard:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
-.dumpcard.sel { border-color: color-mix(in srgb, var(--accent) 60%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent), 0 10px 30px var(--glow1); }
+.dumpcard.sel { border-color: color-mix(in srgb, var(--accent) 60%, transparent); }
 .dumpcard .hd { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: start; }
 .dumpcard h3 { margin: 0; font-size: 16px; line-height: 1.3; text-wrap: balance; }
 .dumpcard .m { color: var(--faint); font-size: 12px; line-height: 1.45; margin-top: 4px; }
@@ -308,25 +305,16 @@ dialog::backdrop { background: rgba(3,6,12,.6); backdrop-filter: blur(3px); }
 .dlg .btns { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
 
 /* cover page: a memory hexdump being scanned, with the crypto artefacts TriageGuard looks for lit up */
-.cover { position: fixed; inset: 0; z-index: 40; overflow-y: auto; display: flex; flex-direction: column; align-items: center;
-  background: radial-gradient(900px 600px at 78% 30%, var(--glow2), transparent 62%), radial-gradient(900px 560px at 10% 0%, var(--glow1), transparent 60%),
-    radial-gradient(700px 500px at 60% 110%, var(--glow3), transparent 65%),
-    linear-gradient(var(--line2) 1px, transparent 1px), linear-gradient(90deg, var(--line2) 1px, transparent 1px), var(--bg);
-  background-size: auto, auto, auto, 48px 48px, 48px 48px, auto; transition: opacity .3s ease, visibility .3s; }
+.cover { position: fixed; inset: 0; z-index: 40; overflow-y: auto; display: flex; flex-direction: column; align-items: center; background: var(--bg); transition: opacity .3s ease, visibility .3s; }
 .cover.gone { opacity: 0; visibility: hidden; pointer-events: none; }
 .cv { width: min(1240px, 100%); flex: 1 0 auto; display: grid; align-content: center; gap: 24px; padding: clamp(16px, 3vh, 40px) clamp(18px, 4vw, 64px); box-sizing: content-box; max-width: calc(100% - 2 * clamp(18px, 4vw, 64px)); }
 .cvhero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
 .cvl { display: grid; gap: clamp(12px, 2.2vh, 20px); align-content: center; }
-.cv .eyebrow { display: inline-flex; align-items: center; gap: 9px; justify-self: start; font: 600 11.5px var(--mono); letter-spacing: 1.4px; text-transform: uppercase;
-  color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); background: color-mix(in srgb, var(--accent) 7%, transparent); border-radius: 999px; padding: 6px 13px; }
-.cv .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); animation: blink 1.6s steps(2) infinite; }
-@keyframes blink { 50% { opacity: .25; } }
 .cv .brand { display: flex; gap: 18px; align-items: center; }
-.cv .brand svg { flex: none; width: clamp(40px, min(5.5vw, 7vh), 64px); height: auto; filter: drop-shadow(0 0 18px color-mix(in srgb, var(--accent) 35%, transparent)); }
+.cv .brand svg { flex: none; width: clamp(40px, min(5.5vw, 7vh), 64px); height: auto; }
 .cv h1 { margin: 0; font: 700 clamp(34px, min(5vw, 7.5vh), 62px)/1 var(--sans); letter-spacing: -2px; }
 .cv h1 span { color: var(--accent); font-weight: 600; }
 .cv .tagline { margin: 0; font: 500 clamp(16px, min(1.7vw, 2.6vh), 21px)/1.35 var(--sans); color: var(--text); text-wrap: balance; }
-.cv .tagline em { font-style: normal; color: var(--accent2); }
 .cv .lede { margin: 0; color: var(--muted); font-size: clamp(13.5px, min(1.1vw, 1.8vh), 15.5px); line-height: 1.6; max-width: 60ch; }
 .cv .go { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
 .cv .go .primary { padding: 11px 20px; font-size: 15px; border-radius: 999px; }
@@ -336,31 +324,24 @@ dialog::backdrop { background: rgba(3,6,12,.6); backdrop-filter: blur(3px); }
 .cv .by b { color: var(--text); font-weight: 600; } .cv .by a { color: var(--accent); text-decoration: none; font-family: var(--mono); font-size: 12.5px; }
 /* the hexdump panel */
 .hexwin { position: relative; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--bg2) 88%, transparent); backdrop-filter: blur(8px);
-  box-shadow: 0 30px 80px rgba(0,0,0,.45), 0 0 0 1px color-mix(in srgb, var(--accent) 8%, transparent); overflow: hidden; min-width: 0; }
+  overflow: hidden; min-width: 0; }
 .hexwin .bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--line); font: 11.5px var(--mono); color: var(--faint); }
-.hexwin .bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--panel2); } .hexwin .bar i:first-child { background: color-mix(in srgb, var(--bad) 70%, transparent); }
 .hexwin .bar span { margin-left: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .hexwin .bar b { margin-left: auto; color: var(--accent); font-weight: 600; white-space: nowrap; }
 .hex { position: relative; padding: 8px 0; font: clamp(10.5px, min(0.85vw, 1.55vh), 12.5px)/1.65 var(--mono); color: color-mix(in srgb, var(--muted) 60%, transparent); white-space: pre; overflow: hidden; }
 .hex .row { display: grid; grid-template-columns: 9ch auto minmax(0, 1fr); gap: 2ch; padding: 0 16px; position: relative; }
 .hex .off { color: color-mix(in srgb, var(--faint) 70%, transparent); }
 .hex .asc { color: color-mix(in srgb, var(--faint) 55%, transparent); overflow: hidden; }
-.hex .row.hit { color: var(--c); background: linear-gradient(90deg, color-mix(in srgb, var(--c) 14%, transparent), transparent 85%); box-shadow: inset 2px 0 0 var(--c);
-  opacity: 0; animation: lit .5s ease forwards; animation-delay: var(--d); }
+.hex .row.hit { color: var(--c); background: color-mix(in srgb, var(--c) 10%, transparent); box-shadow: inset 2px 0 0 var(--c);
+}
 .hex .row.hit .asc { color: color-mix(in srgb, var(--c) 80%, var(--text)); }
-@keyframes lit { from { opacity: .15; } to { opacity: 1; } }
-.hex .scan { position: absolute; left: 0; right: 0; top: 0; height: 46px; pointer-events: none;
-  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--accent) 16%, transparent) 70%, color-mix(in srgb, var(--accent) 55%, transparent) 100%);
-  border-bottom: 1px solid var(--accent); animation: scan 3.4s cubic-bezier(.45,.05,.55,.95) forwards; }
-@keyframes scan { from { transform: translateY(-50px); opacity: 1; } 92% { opacity: 1; } to { transform: translateY(var(--h, 460px)); opacity: 0; } }
 .hits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border-top: 1px solid var(--line); }
-.hits div { background: color-mix(in srgb, var(--bg2) 96%, transparent); padding: 8px 14px; display: grid; gap: 2px; opacity: 0; animation: lit .5s ease forwards; animation-delay: var(--d); }
+.hits div { background: var(--bg2); padding: 8px 14px; display: grid; gap: 2px; }
 .hits b { font: 600 12.5px var(--sans); color: var(--c); display: flex; justify-content: space-between; gap: 8px; }
 .hits b span { font: 600 11.5px var(--mono); }
 .hits small { font: 11px var(--mono); color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 1080px) { .cvhero { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .hex { font-size: 10.5px; } .hex .asc { display: none; } .hex .row { gap: 1.5ch; padding: 0 10px; } .hits { display: none; } .cv .lede { font-size: 13.5px; } }
 @media (max-width: 420px) { .hex { font-size: 9px; } }
-@media (prefers-reduced-motion: reduce) { .hex .scan { display: none; } .hex .row.hit, .hits div { animation: none; opacity: 1; } .cv .eyebrow i { animation: none; } }
 
 /* app footer: one slim row under every tab */
 main { display: flex; flex-direction: column; min-height: 100vh; }
@@ -429,18 +410,16 @@ main > section:not(.hidden) { flex: 1 0 auto; }
   <div class="cv">
     <div class="cvhero">
       <div class="cvl">
-        <span class="eyebrow"><i></i>Memory forensics · applied cryptography</span>
         <div class="brand"><span id="cvlogo"></span><h1>Triage<span>Guard</span></h1></div>
-        <p class="tagline">Find the <em>keys</em>, the <em>ciphers</em> and the <em>intruder</em> in a raw memory dump.</p>
-        <p class="lede">Point it at a memory image. Volatility 3 pulls out processes, injected code and connections; cipher constants are matched with a confidence score;
-          every RSA key is tested for weakness and rebuilt when its primes are left in memory; tokens are decoded; and an LLM writes a report where every claim cites a finding.
-          That LLM is attacked with prompt injection, and defended.</p>
+        <p class="tagline">Crypto-focused triage for Windows and Linux memory dumps.</p>
+        <p class="lede">TriageGuard runs Volatility 3 over a memory dump, plus an optional pcap, and searches what it extracts for cipher constants, RSA keys, JWTs and OTP secrets.
+          Weak RSA keys are flagged, and a private key is rebuilt when its primes are still in memory. Every finding gets an ID such as F12, and the LLM-written report has to cite those IDs.</p>
         <div class="go"><button class="primary" id="enter" type="button">Open the dashboard
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
           <a class="ghost" href="https://github.com/HalcyonVector/Triageguard" target="_blank" rel="noopener">Source on GitHub</a></div>
       </div>
       <div class="hexwin" aria-hidden="true">
-        <div class="bar"><i></i><i></i><i></i><span>memory.raw · process heap · what each detector looks for</span><b id="hexstat">scanning…</b></div>
+        <div class="bar"><span>Sample hexdump: byte patterns the detectors match</span></div>
         <div class="hex" id="hex"></div>
         <div class="hits" id="hits"></div>
       </div>
@@ -1255,10 +1234,10 @@ function buildHex() {
   const B = (h) => h.split(" ").map((v) => parseInt(v, 16));
   const A = (t) => [...t].map((c) => c.charCodeAt(0));
   const HITS = [
-    [1, A("expand 32-byte k"), "var(--accent)", "ChaCha20 constant", "99%", "sigma, 16 bytes"],
-    [4, B("63 7c 77 7b f2 6b 6f c5 30 01 67 2b fe d7 ab 76"), "var(--accent2)", "AES S-box", "100%", "FIPS-197 table, row 0"],
-    [7, B("30 82 04 a4 02 01 00 02 82 01 01 00 c3 5e 91 0f"), "var(--bad)", "RSA-2048 private key", "rebuilt", "PKCS#1 DER header"],
-    [10, A("eyJhbGciOiJub25l"), "var(--exposure)", "JWT, alg none", "RFC 8725", "unsigned token header"],
+    [1, A("expand 32-byte k"), "var(--accent)", "ChaCha20 / Salsa20", "", "the 16-byte sigma constant"],
+    [4, B("63 7c 77 7b f2 6b 6f c5 30 01 67 2b fe d7 ab 76"), "var(--accent2)", "AES", "", "first row of the S-box"],
+    [7, B("30 82 04 a4 02 01 00 02 82 01 01 00 c3 5e 91 0f"), "var(--bad)", "RSA private key", "", "PKCS#1 DER header"],
+    [10, A("eyJhbGciOiJub25l"), "var(--exposure)", "JWT", "", "header with alg none"],
   ];
   const rows = [], base = 0x7ff6a2c10000;
   for (let r = 0; r < 12; r++) {
@@ -1270,16 +1249,15 @@ function buildHex() {
     const d = hit ? `${0.35 + (r / 12) * 3}s` : "0s";
     rows.push(`<div class="row${hit ? " hit" : ""}"${hit ? ` style="--c:${hit[2]};--d:${d}"` : ""}><span class="off">${off}</span><span>${hex.slice(0, 8).join(" ")}  ${hex.slice(8).join(" ")}</span><span class="asc">${esc(asc)}</span></div>`);
   }
-  $("hex").innerHTML = rows.join("") + '<div class="scan"></div>';
+  $("hex").innerHTML = rows.join("");
   $("hex").style.setProperty("--h", $("hex").offsetHeight + "px");
-  $("hits").innerHTML = HITS.map(([r, , c, name, conf, note]) => `<div style="--c:${c};--d:${0.35 + (r / 12) * 3 + 0.2}s"><b>${name}<span>${conf}</span></b><small>${note} · row ${r}</small></div>`).join("");
-  setTimeout(() => { $("hexstat").textContent = "4 artefacts found"; }, 3500);
+  $("hits").innerHTML = HITS.map(([r, , c, name, conf, note]) => `<div style="--c:${c};--d:${0.35 + (r / 12) * 3 + 0.2}s"><b>${name}</b><small>${note}, row ${r}</small></div>`).join("");
 }
 buildHex();
 function cover(open) {
   $("cover").classList.toggle("gone", !open);
   document.body.style.overflow = open ? "hidden" : "";
-  if (open) { setMenu(false); $("enter").focus({preventScroll: true}); }
+  if (open) setMenu(false);
   try { sessionStorage.setItem("tg-cover", open ? "" : "seen"); } catch (e) {}
 }
 $("enter").onclick = () => cover(false);
