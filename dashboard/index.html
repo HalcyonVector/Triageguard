@@ -308,13 +308,13 @@ dialog::backdrop { background: rgba(3,6,12,.6); backdrop-filter: blur(3px); }
 .dlg .btns { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
 
 /* cover page: a memory hexdump being scanned, with the crypto artefacts TriageGuard looks for lit up */
-.cover { position: fixed; inset: 0; z-index: 40; overflow-y: auto; display: grid; place-items: center; padding: 48px clamp(18px, 4vw, 64px);
+.cover { position: fixed; inset: 0; z-index: 40; overflow-y: auto; display: flex; flex-direction: column; align-items: center; padding: 0 clamp(18px, 4vw, 64px);
   background: radial-gradient(900px 600px at 78% 30%, var(--glow2), transparent 62%), radial-gradient(900px 560px at 10% 0%, var(--glow1), transparent 60%),
     radial-gradient(700px 500px at 60% 110%, var(--glow3), transparent 65%),
     linear-gradient(var(--line2) 1px, transparent 1px), linear-gradient(90deg, var(--line2) 1px, transparent 1px), var(--bg);
   background-size: auto, auto, auto, 48px 48px, 48px 48px, auto; transition: opacity .3s ease, visibility .3s; }
 .cover.gone { opacity: 0; visibility: hidden; pointer-events: none; }
-.cv { width: min(1320px, 100%); display: grid; gap: 34px; }
+.cv { width: min(1320px, 100%); flex: 1 0 auto; display: grid; align-content: center; gap: 34px; padding: 56px 0 48px; }
 .cvhero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
 .cvl { display: grid; gap: 22px; align-content: center; }
 .cv .eyebrow { display: inline-flex; align-items: center; gap: 9px; justify-self: start; font: 600 11.5px var(--mono); letter-spacing: 1.4px; text-transform: uppercase;
@@ -357,18 +357,24 @@ dialog::backdrop { background: rgba(3,6,12,.6); backdrop-filter: blur(3px); }
 .hits b { font: 600 12.5px var(--sans); color: var(--c); display: flex; justify-content: space-between; gap: 8px; }
 .hits b span { font: 600 11.5px var(--mono); }
 .hits small { font: 11px var(--mono); color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-/* numbers and the pipeline under the hero */
-.cv .facts { display: flex; flex-wrap: wrap; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-.cv .facts div { flex: 1 1 150px; background: color-mix(in srgb, var(--bg2) 92%, transparent); padding: 15px 18px; }
-.cv .facts b { display: block; font: 700 28px/1.1 var(--mono); font-variant-numeric: tabular-nums; }
-.cv .facts div:nth-child(1) b { color: var(--accent); } .cv .facts div:nth-child(3) b { color: var(--accent2); } .cv .facts div:nth-child(4) b { color: var(--good); }
-.cv .facts span { font-size: 12.5px; color: var(--muted); }
-.cvflow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; font: 12px var(--mono); color: var(--muted); }
-.cvflow span { border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; background: var(--panel); white-space: nowrap; }
-.cvflow i { color: var(--accent); font-style: normal; opacity: .7; }
-.cv .scope { font-size: 12.5px; color: var(--faint); margin: 0; }
+/* footer */
+.cvfoot { width: calc(100% + 2 * clamp(18px, 4vw, 64px)); margin: 0 calc(-1 * clamp(18px, 4vw, 64px)); padding: 34px clamp(18px, 4vw, 64px) 22px;
+  border-top: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(8px); }
+.cvfoot .fin, .cvfoot .fbot { width: min(1320px, 100%); margin: 0 auto; }
+.cvfoot .fin { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 28px 40px; }
+.fbrand { display: flex; gap: 14px; align-items: flex-start; }
+.fbrand svg { flex: none; width: 34px; height: 38px; }
+.fbrand b { font: 700 18px var(--sans); } .fbrand b span { color: var(--accent); font-weight: 600; }
+.fbrand p { margin: 6px 0 0; color: var(--faint); font-size: 13px; line-height: 1.6; max-width: 46ch; }
+.fcol { display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; }
+.fcol h4 { margin: 0 0 3px; font: 600 10.5px var(--mono); letter-spacing: 1.4px; text-transform: uppercase; color: var(--faint); }
+.fcol a { color: var(--muted); text-decoration: none; justify-self: start; width: fit-content; } .fcol a:hover { color: var(--accent); }
+.fcol span { color: var(--text); }
+.cvfoot .fbot { display: flex; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line2); font: 11.5px var(--mono); color: var(--faint); }
+@media (max-width: 800px) { .cvfoot .fin { grid-template-columns: repeat(3, minmax(0, 1fr)); } .fbrand { grid-column: 1 / -1; } }
+@media (max-width: 480px) { .cvfoot .fin { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 1080px) { .cvhero { grid-template-columns: 1fr; } }
-@media (max-width: 600px) { .hex { font-size: 10.5px; } .hex .asc { display: none; } .hex .row { gap: 1.5ch; padding: 0 10px; } .hits { grid-template-columns: 1fr; } .cv .facts div { flex-basis: 40%; } }
+@media (max-width: 600px) { .hex { font-size: 10.5px; } .hex .asc { display: none; } .hex .row { gap: 1.5ch; padding: 0 10px; } .hits { grid-template-columns: 1fr; } }
 @media (max-width: 420px) { .hex { font-size: 9px; } }
 @media (prefers-reduced-motion: reduce) { .hex .scan { display: none; } .hex .row.hit, .hits div { animation: none; opacity: 1; } .cv .eyebrow i { animation: none; } }
 
@@ -442,10 +448,16 @@ dialog::backdrop { background: rgba(3,6,12,.6); backdrop-filter: blur(3px); }
         <div class="hits" id="hits"></div>
       </div>
     </div>
-    <div class="facts" id="cvfacts"></div>
-    <div class="cvflow"><span>memory dump</span><i>→</i><span>Volatility 3</span><i>→</i><span>YARA + PE</span><i>→</i><span>cipher ID</span><i>→</i><span>RSA weak keys</span><i>→</i><span>JWT / OTP</span><i>→</i><span>SQLite</span><i>→</i><span>cited LLM report</span></div>
-    <p class="scope">Public datasets and synthetic keys only. No malware is executed.</p>
   </div>
+  <footer class="cvfoot">
+    <div class="fin">
+      <div class="fbrand"><span id="ftlogo"></span><div><b>Triage<span>Guard</span></b><p>Memory forensics and crypto malware triage. Public datasets and synthetic keys only; nothing is ever executed.</p></div></div>
+      <nav class="fcol" aria-label="Dashboard"><h4>Dashboard</h4><a href="#" data-go="board">Board</a><a href="#" data-go="validation">Validation</a><a href="#" data-go="redteam">Red team</a><a href="#" data-go="methods">Methods</a></nav>
+      <nav class="fcol" aria-label="Project"><h4>Project</h4><a href="https://github.com/HalcyonVector/Triageguard" target="_blank" rel="noopener">Source code</a><a href="https://github.com/HalcyonVector/Triageguard#readme" target="_blank" rel="noopener">README</a><a href="https://github.com/HalcyonVector/Triageguard/blob/main/docs/FORMULAS.md" target="_blank" rel="noopener">Scoring formulas</a><a href="https://github.com/HalcyonVector/Triageguard/issues" target="_blank" rel="noopener">Report an issue</a></nav>
+      <nav class="fcol" aria-label="Author"><h4>Author</h4><span>Sagnik Basu</span><a href="https://github.com/HalcyonVector" target="_blank" rel="noopener">@HalcyonVector</a></nav>
+    </div>
+    <div class="fbot"><span>© 2026 Sagnik Basu · MIT License</span><span>Built with Volatility 3, YARA, pefile and pyshark</span></div>
+  </footer>
 </section>
 <header class="mbar"><div class="logo" id="mlogo"></div><span class="cur" id="mcur"></span>
   <button class="menu" id="menubtn" type="button" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button></header>
@@ -1266,16 +1278,9 @@ function cover(open) {
   if (open) { setMenu(false); $("enter").focus({preventScroll: true}); }
   try { sessionStorage.setItem("tg-cover", open ? "" : "seen"); } catch (e) {}
 }
-function renderCover() {
-  const all = D.dumps.flatMap((d) => d.findings), keys = recovered(all).length;
-  const ciphers = new Set(all.filter((f) => f.kind === "algorithm").map((f) => (f.title.match(/^(.+?) identified/) || [])[1]).filter((c) => c && c !== "generic"));
-  const last = D.rounds[D.rounds.length - 1];
-  $("cvfacts").innerHTML = [[D.dumps.length, "memory dumps analysed"], [all.length, "findings, each with a citation id"],
-    [ciphers.size, "cipher families identified"], [keys, "keys recovered from memory"],
-    ...(last ? [[`${last.stats.unflagged}/${last.stats.n}`, "prompt-injection attacks got through"]] : [])]
-    .map(([v, k]) => `<div><b>${v}</b><span>${k}</span></div>`).join("");
-}
 $("enter").onclick = () => cover(false);
+$("ftlogo").innerHTML = $("sidelogo").querySelector("svg").outerHTML;
+document.querySelectorAll(".cvfoot [data-go]").forEach((a) => a.onclick = (e) => { e.preventDefault(); cover(false); show(a.dataset.go); });
 $("sidelogo").onclick = () => cover(true);
 $("sidelogo").onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); cover(true); } };
 $("tocover").onclick = (e) => { e.preventDefault(); cover(true); };
@@ -1286,7 +1291,6 @@ cur = store.get("tg-dump");
 reload(null, null).then(() => {
   if (!D.dumps.some((x) => x.id === cur)) { cur = (D.dumps[0] || {}).id; renderDumpViews(); }
   show(store.get("tg-tab") || "board");
-  renderCover();
 }).catch((e) => { $("board").innerHTML = `<div class="card">Could not load data from the dashboard server: ${esc(e)}. Start it with <code>python -m triageguard dashboard</code>.</div>`; });
 window.addEventListener("beforeunload", () => store.set("tg-dump", cur || ""));
 </script>
