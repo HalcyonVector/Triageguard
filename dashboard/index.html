@@ -63,7 +63,7 @@ nav button svg { flex: none; width: 16px; height: 16px; stroke: var(--accent); f
 .dumpbtn .s { display: flex; justify-content: space-between; font: 11.5px var(--mono); color: var(--faint); }
 .side .foot a { color: var(--muted); }
 .side .foot { margin-top: auto; font-size: 11.5px; color: var(--faint); line-height: 1.5; display: grid; gap: 10px; }
-main { padding: 28px clamp(20px, 2.5vw, 48px) 70px; width: 100%; min-width: 0; }
+main { --mp: clamp(20px, 2.5vw, 48px); padding: 28px var(--mp) 0; width: 100%; min-width: 0; }
 .top { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 20px; }
 .top h1 { margin: 0; font-size: 28px; letter-spacing: -.4px; font-weight: 650; text-wrap: balance; }
 .top .sub { color: var(--muted); font-size: 14px; margin-top: 4px; }
@@ -365,7 +365,7 @@ dialog::backdrop { background: rgba(3,6,12,.6); backdrop-filter: blur(3px); }
 /* app footer: one slim row under every tab */
 main { display: flex; flex-direction: column; min-height: 100vh; }
 main > section:not(.hidden) { flex: 1 0 auto; }
-.appfoot { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 24px; }
+.appfoot { margin: 56px calc(-1 * var(--mp, 0px)) 0; padding: 14px var(--mp, 0px); border-top: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 70%, transparent); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 24px; }
 .appfoot .fbrand { display: flex; align-items: center; gap: 9px; }
 .appfoot .fbrand svg { width: 20px; height: 22px; }
 .appfoot .fbrand b { font: 700 15px var(--sans); } .appfoot .fbrand b span { color: var(--accent); font-weight: 600; }
@@ -373,7 +373,7 @@ main > section:not(.hidden) { flex: 1 0 auto; }
 .appfoot .fcred strong { color: var(--text); font-weight: 600; }
 .appfoot .fcred i { font-style: normal; margin: 0 4px; color: var(--faint); }
 .appfoot a.hl { color: var(--accent); text-decoration: none; } .appfoot a.hl:hover { opacity: .8; }
-.appfoot.cvbar { width: 100%; margin: 0; padding: 16px max(clamp(18px, 4vw, 64px), calc((100% - 1240px) / 2)); border-top: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 70%, transparent); backdrop-filter: blur(10px); }
+.appfoot.cvbar { width: 100%; margin: 0; padding: 14px max(clamp(18px, 4vw, 64px), calc((100% - 1240px) / 2)); border-top: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 70%, transparent); backdrop-filter: blur(10px); }
 @media (max-width: 700px) { .appfoot { flex-direction: column; text-align: center; gap: 6px; } .appfoot .fcred { font-size: 11px; } }
 
 /* phone and tablet: the sidebar becomes a slide-in menu under a slim top bar */
@@ -393,7 +393,7 @@ main > section:not(.hidden) { flex: 1 0 auto; }
   .scrim { display: block; position: fixed; inset: 0; z-index: 29; background: rgba(3,6,12,.55); opacity: 0; pointer-events: none; transition: opacity .2s; }
   body.menu-open .scrim { opacity: 1; pointer-events: auto; }
   body.menu-open { overflow: hidden; }
-  main { padding: 20px 16px 60px; }
+  main { --mp: 16px; padding: 20px var(--mp) 0; }
   .split { grid-template-columns: 1fr; }
   .row2 { grid-template-columns: 1fr; }
 }
