@@ -308,13 +308,13 @@ dialog::backdrop { background: rgba(3,6,12,.6); backdrop-filter: blur(3px); }
 .dlg .btns { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
 
 /* cover page: a memory hexdump being scanned, with the crypto artefacts TriageGuard looks for lit up */
-.cover { position: fixed; inset: 0; z-index: 40; overflow-y: auto; display: grid; place-items: center; padding: clamp(16px, 3vh, 40px) clamp(18px, 4vw, 64px);
+.cover { position: fixed; inset: 0; z-index: 40; overflow-y: auto; display: flex; flex-direction: column; align-items: center;
   background: radial-gradient(900px 600px at 78% 30%, var(--glow2), transparent 62%), radial-gradient(900px 560px at 10% 0%, var(--glow1), transparent 60%),
     radial-gradient(700px 500px at 60% 110%, var(--glow3), transparent 65%),
     linear-gradient(var(--line2) 1px, transparent 1px), linear-gradient(90deg, var(--line2) 1px, transparent 1px), var(--bg);
   background-size: auto, auto, auto, 48px 48px, 48px 48px, auto; transition: opacity .3s ease, visibility .3s; }
 .cover.gone { opacity: 0; visibility: hidden; pointer-events: none; }
-.cv { width: min(1240px, 100%); display: grid; gap: 24px; }
+.cv { width: min(1240px, 100%); flex: 1 0 auto; display: grid; align-content: center; gap: 24px; padding: clamp(16px, 3vh, 40px) clamp(18px, 4vw, 64px); box-sizing: content-box; max-width: calc(100% - 2 * clamp(18px, 4vw, 64px)); }
 .cvhero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
 .cvl { display: grid; gap: clamp(12px, 2.2vh, 20px); align-content: center; }
 .cv .eyebrow { display: inline-flex; align-items: center; gap: 9px; justify-self: start; font: 600 11.5px var(--mono); letter-spacing: 1.4px; text-transform: uppercase;
@@ -373,6 +373,7 @@ main > section:not(.hidden) { flex: 1 0 auto; }
 .appfoot .fcred strong { color: var(--text); font-weight: 600; }
 .appfoot .fcred i { font-style: normal; margin: 0 4px; color: var(--faint); }
 .appfoot a.hl { color: var(--accent); text-decoration: none; } .appfoot a.hl:hover { opacity: .8; }
+.appfoot.cvbar { width: 100%; margin: 0; padding: 16px max(clamp(18px, 4vw, 64px), calc((100% - 1240px) / 2)); border-top: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 70%, transparent); backdrop-filter: blur(10px); }
 @media (max-width: 700px) { .appfoot { flex-direction: column; text-align: center; gap: 6px; } .appfoot .fcred { font-size: 11px; } }
 
 /* phone and tablet: the sidebar becomes a slide-in menu under a slim top bar */
@@ -437,7 +438,6 @@ main > section:not(.hidden) { flex: 1 0 auto; }
         <div class="go"><button class="primary" id="enter" type="button">Open the dashboard
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
           <a class="ghost" href="https://github.com/HalcyonVector/Triageguard" target="_blank" rel="noopener">Source on GitHub</a></div>
-        <div class="by"><span class="av">SB</span><span>Built by <b>Sagnik Basu</b> · <a href="https://github.com/HalcyonVector" target="_blank" rel="noopener">@HalcyonVector</a></span></div>
       </div>
       <div class="hexwin" aria-hidden="true">
         <div class="bar"><i></i><i></i><i></i><span>memory.raw · process heap · what each detector looks for</span><b id="hexstat">scanning…</b></div>
@@ -446,6 +446,14 @@ main > section:not(.hidden) { flex: 1 0 auto; }
       </div>
     </div>
   </div>
+  <footer class="appfoot cvbar">
+    <div class="fbrand"><span id="ftlogo2"></span><b>Triage<span>Guard</span></b></div>
+    <div class="fcred">Built by <strong>Sagnik</strong> · <a class="hl" href="https://github.com/HalcyonVector" target="_blank" rel="noopener">@HalcyonVector</a>
+      <i>·</i> Dumps from public forensics datasets, synthetic keys only
+      <i>·</i> <a class="hl" href="#" data-go="methods" data-cover="1">Methods</a>
+      <i>·</i> <a class="hl" href="https://github.com/HalcyonVector/Triageguard" target="_blank" rel="noopener">Source</a>
+      <i>·</i> <a class="hl" href="https://github.com/HalcyonVector/Triageguard/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></div>
+  </footer>
 </section>
 <header class="mbar"><div class="logo" id="mlogo"></div><span class="cur" id="mcur"></span>
   <button class="menu" id="menubtn" type="button" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button></header>
@@ -1276,7 +1284,8 @@ function cover(open) {
 }
 $("enter").onclick = () => cover(false);
 $("ftlogo").innerHTML = $("sidelogo").querySelector("svg").outerHTML;
-document.querySelectorAll(".appfoot [data-go]").forEach((a) => a.onclick = (e) => { e.preventDefault(); setMenu(false); show(a.dataset.go); });
+document.querySelectorAll(".appfoot [data-go]").forEach((a) => a.onclick = (e) => { e.preventDefault(); setMenu(false); cover(false); show(a.dataset.go); });
+$("ftlogo2").innerHTML = $("ftlogo").innerHTML;
 $("sidelogo").onclick = () => cover(true);
 $("sidelogo").onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); cover(true); } };
 $("tocover").onclick = (e) => { e.preventDefault(); cover(true); };
