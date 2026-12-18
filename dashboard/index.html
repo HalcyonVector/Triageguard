@@ -71,9 +71,9 @@ main { padding: 28px 36px 70px; max-width: 1260px; width: 100%; min-width: 0; }
 .pill.all { color: var(--accent2); border-color: color-mix(in srgb, var(--accent2) 40%, transparent); background: color-mix(in srgb, var(--accent2) 8%, transparent); }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; min-width: 0; backdrop-filter: blur(6px); }
 .grid { display: grid; gap: 14px; }
-.g4 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
-.g3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-.g2 { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+.g4 { grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); }
+.g3 { grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
+.g2 { grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); }
 .split { display: grid; gap: 14px; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
 h2 { margin: 28px 0 12px; font: 600 12.5px var(--mono); letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
 h3 { margin: 0 0 10px; font-size: 16px; font-weight: 600; }
@@ -307,23 +307,110 @@ dialog::backdrop { background: rgba(3,6,12,.6); backdrop-filter: blur(3px); }
 .logbox { font: 12px/1.5 var(--mono); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; height: 220px; overflow: auto; white-space: pre-wrap; word-break: break-all; color: var(--muted); margin: 0; }
 .dlg .btns { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
 
+/* cover page: shown on first load, the board is one click away */
+.cover { position: fixed; inset: 0; z-index: 40; overflow-y: auto; display: grid; place-items: center; padding: 40px 20px;
+  background: radial-gradient(900px 560px at 20% 10%, var(--glow1), transparent 62%), radial-gradient(800px 600px at 90% 90%, var(--glow2), transparent 60%),
+    linear-gradient(var(--line2) 1px, transparent 1px), linear-gradient(90deg, var(--line2) 1px, transparent 1px), var(--bg);
+  background-size: auto, auto, 48px 48px, 48px 48px, auto; transition: opacity .3s ease, visibility .3s; }
+.cover.gone { opacity: 0; visibility: hidden; pointer-events: none; }
+.cv { width: min(880px, 100%); display: grid; gap: 28px; }
+.cv .course { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; font: 600 11.5px var(--mono); letter-spacing: 1.4px; text-transform: uppercase; color: var(--faint); }
+.cv .course b { color: var(--accent); font-weight: 600; }
+.cv .brand { display: flex; gap: 20px; align-items: center; }
+.cv .brand svg { flex: none; width: clamp(56px, 12vw, 84px); height: auto; }
+.cv h1 { margin: 0; font: 700 clamp(40px, 9vw, 76px)/1 var(--sans); letter-spacing: -2px; }
+.cv h1 span { color: var(--accent); font-weight: 600; }
+.cv .tagline { margin: 8px 0 0; font: 500 clamp(15px, 2.6vw, 20px)/1.4 var(--sans); color: var(--accent2); }
+.cv .lede { margin: 0; color: var(--muted); font-size: clamp(14.5px, 2vw, 16.5px); line-height: 1.65; max-width: 68ch; }
+.cv .facts { display: flex; flex-wrap: wrap; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.cv .facts div { flex: 1 1 150px; background: color-mix(in srgb, var(--bg2) 92%, transparent); padding: 14px 16px; }
+.cv .facts b { display: block; font: 700 26px/1.1 var(--mono); font-variant-numeric: tabular-nums; }
+.cv .facts span { font-size: 12.5px; color: var(--muted); }
+.cv .team { display: flex; }
+.cv .member { padding-right: 26px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; gap: 14px; align-items: center; }
+.cv .member .av { flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font: 700 15px var(--mono); color: var(--ink-on-accent); background: linear-gradient(135deg, var(--accent), var(--accent2)); }
+.cv .member b { display: block; font-size: 15.5px; } .cv .member a { color: var(--accent); text-decoration: none; } .cv .member span { font: 12.5px var(--mono); color: var(--faint); }
+.cv .go { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.cv .go .primary { padding: 12px 22px; font-size: 15px; border-radius: 999px; }
+.cv .go a.ghost { text-decoration: none; border-radius: 999px; padding: 12px 18px; }
+.cv .scope { font-size: 12.5px; color: var(--faint); margin: 0; }
+
+/* phone and tablet: the sidebar becomes a slide-in menu under a slim top bar */
+.mbar { display: none; }
+.scrim { display: none; }
 @media (max-width: 960px) {
   .app { grid-template-columns: 1fr; }
-  .side { position: static; height: auto; padding: 16px; gap: 14px; }
-  nav { flex-direction: row; flex-wrap: wrap; } nav button { width: auto; }
-  #dumps { flex-direction: row !important; flex-wrap: wrap; } .dumpbtn { width: auto; }
-  .side .foot { margin-top: 0; }
+  .mbar { display: flex; position: sticky; top: 0; z-index: 25; align-items: center; gap: 10px; padding: 10px 14px;
+    background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .mbar .logo { flex: none; padding: 0; gap: 9px; } .mbar .logo svg { width: 26px; height: 29px; } .mbar .logo .word { font-size: 16px; }
+  .mbar .cur { flex: 1; text-align: right; min-width: 0; font: 12px var(--mono); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mbar .menu { flex: none; margin-left: auto; display: inline-flex; align-items: center; gap: 7px; font: 600 13px var(--sans); color: var(--text); background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 7px 12px; cursor: pointer; }
+  .mbar .menu svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
+  .side { position: fixed; top: 0; left: 0; bottom: 0; z-index: 30; width: min(300px, 86vw); height: 100%; transform: translateX(-102%); transition: transform .22s ease;
+    background: var(--bg2); box-shadow: 20px 0 50px rgba(0,0,0,.4); }
+  body.menu-open .side { transform: none; }
+  .scrim { display: block; position: fixed; inset: 0; z-index: 29; background: rgba(3,6,12,.55); opacity: 0; pointer-events: none; transition: opacity .2s; }
+  body.menu-open .scrim { opacity: 1; pointer-events: auto; }
+  body.menu-open { overflow: hidden; }
   main { padding: 20px 16px 60px; }
   .split { grid-template-columns: 1fr; }
   .row2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 1180px) {
+  /* five KPIs wrap instead of squeezing; borders come from the gap */
+  .card.kpis { display: flex; flex-wrap: wrap; gap: 1px; padding: 0; background: var(--line2); overflow: hidden; }
+  .kpi { flex: 1 1 150px; border-left: 0; background: color-mix(in srgb, var(--bg2) 94%, transparent); }
+}
+@media (max-width: 600px) {
+  .top h1 { font-size: 23px; }
+  .topright { width: 100%; }
+  .g4, .g3, .g2, .tactics, .stages { grid-template-columns: 1fr; }
+  .kpi { flex-basis: 40%; }
+  .kpi { padding: 13px 14px; } .kpi .v { font-size: 22px; }
+  .card { padding: 15px 15px; }
+  .dumpcard .score { font-size: 32px; }
+  .verdict .big { font-size: 48px; }
+  .stat .num { font-size: 26px; }
+  .strip { gap: 14px 20px; }
+  /* wide tables scroll sideways inside their card instead of squeezing to one word per line */
+  .tablewrap > table:not(.cmat), .report table { min-width: 600px; }
+  .tablewrap { -webkit-overflow-scrolling: touch; }
+  .mbar .cur { display: none; }
+  .drawer dl { grid-template-columns: 1fr; gap: 2px 0; } .drawer dd { margin-bottom: 8px; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .rmstat { min-width: 0; flex: 1 1 120px; }
+  .cv .brand { gap: 14px; } .cv { gap: 22px; }
+  .cv .facts div { flex-basis: 40%; }
+  .cv .course .sep { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
+<section class="cover" id="cover" aria-label="Project cover">
+  <div class="cv">
+    <div class="course"><b>Open source</b><span class="sep">·</span><span>Memory forensics</span><span class="sep">·</span><span>Applied cryptography</span></div>
+    <div><div class="brand"><span id="cvlogo"></span><div><h1>Triage<span>Guard</span></h1>
+      <p class="tagline">Memory forensics and crypto malware triage</p></div></div></div>
+    <p class="lede">TriageGuard takes a memory dump, and optionally a network capture, and works out what happened. It pulls processes, injected code and network
+      connections out with Volatility 3, identifies the ciphers in memory with a confidence for each, tests every RSA key for weakness, decodes leaked tokens,
+      and writes an analyst report where every claim cites a finding. The LLM that writes the report is red-teamed with prompt injection and defended.</p>
+    <div class="facts" id="cvfacts"></div>
+    <div class="team">
+      <div class="member"><span class="av">SB</span><div><b>Sagnik Basu</b><span>author · <a href="https://github.com/HalcyonVector" target="_blank" rel="noopener">@HalcyonVector</a></span></div></div>
+    </div>
+    <div class="go"><button class="primary" id="enter" type="button">Open the dashboard
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <a class="ghost" href="https://github.com/HalcyonVector/Triageguard" target="_blank" rel="noopener">Source on GitHub</a></div>
+    <p class="scope">Public datasets and synthetic keys only. No malware is executed.</p>
+  </div>
+</section>
+<header class="mbar"><div class="logo" id="mlogo"></div><span class="cur" id="mcur"></span>
+  <button class="menu" id="menubtn" type="button" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button></header>
+<div class="scrim" id="scrim"></div>
 <div class="app">
-  <aside class="side">
-    <div class="logo">
+  <aside class="side" id="side">
+    <div class="logo" id="sidelogo" role="button" tabindex="0" title="Back to the cover page" style="cursor:pointer">
       <svg viewBox="0 0 34 38" aria-hidden="true">
         <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--accent)"/><stop offset="1" style="stop-color:var(--accent2)"/></linearGradient></defs>
         <path d="M17 1.5 L31.5 7 V18.5 C31.5 27.5 25.5 33.5 17 36.5 C8.5 33.5 2.5 27.5 2.5 18.5 V7 Z" fill="none" stroke="url(#lg)" stroke-width="2.2" stroke-linejoin="round"/>
@@ -349,7 +436,7 @@ dialog::backdrop { background: rgba(3,6,12,.6); backdrop-filter: blur(3px); }
       </nav></div>
     <div><div class="label">Memory dump</div><div id="dumps" style="display:flex;flex-direction:column;gap:6px"></div></div>
     <div class="foot">
-      <span>Public datasets and synthetic keys only.<br><a href="https://github.com/HalcyonVector/Triageguard" target="_blank" rel="noopener">Source on GitHub</a></span>
+      <span>Public datasets and synthetic keys only.<br><a href="#" id="tocover">Cover page</a> · <a href="https://github.com/HalcyonVector/Triageguard" target="_blank" rel="noopener">Source on GitHub</a></span>
     </div>
   </aside>
   <main>
@@ -422,6 +509,7 @@ function renderHeader() {
   $("scope").className = "pill" + (scope === "all" ? " all" : "");
   $("scope").textContent = scope === "all" ? `${D.dumps.length} DUMPS` : (dump().meta.os || "").toUpperCase() || "DUMP";
   document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("on", b.dataset.tab === tab));
+  $("mcur").textContent = scope === "dump" ? `${name} · ${dump().meta.title || dump().id}` : name;
 }
 function renderDumpViews() { renderSide(); renderHeader(); renderSummary(); renderCrypto(); renderAttack(); renderFindings(); renderReport(); renderBoard(); }
 function bindPicker(root) {
@@ -1096,10 +1184,40 @@ function show(t) {
 }
 document.querySelectorAll("nav button[data-tab]").forEach((b) => b.onclick = () => show(b.dataset.tab));
 
+/* ---------- phone menu and cover page ---------- */
+const setMenu = (open) => { document.body.classList.toggle("menu-open", open); $("menubtn").setAttribute("aria-expanded", open); };
+$("menubtn").onclick = () => setMenu(!document.body.classList.contains("menu-open"));
+$("scrim").onclick = () => setMenu(false);
+$("side").addEventListener("click", (e) => { if (e.target.closest("button[data-tab], .dumpbtn")) setMenu(false); });
+$("mlogo").innerHTML = $("sidelogo").innerHTML.replace("<small>memory · crypto triage</small>", "");
+$("cvlogo").innerHTML = $("sidelogo").querySelector("svg").outerHTML;
+function cover(open) {
+  $("cover").classList.toggle("gone", !open);
+  document.body.style.overflow = open ? "hidden" : "";
+  if (open) { setMenu(false); $("enter").focus({preventScroll: true}); }
+  try { sessionStorage.setItem("tg-cover", open ? "" : "seen"); } catch (e) {}
+}
+function renderCover() {
+  const all = D.dumps.flatMap((d) => d.findings), keys = recovered(all).length;
+  const ciphers = new Set(all.filter((f) => f.kind === "algorithm").map((f) => (f.title.match(/^(.+?) identified/) || [])[1]).filter((c) => c && c !== "generic"));
+  const last = D.rounds[D.rounds.length - 1];
+  $("cvfacts").innerHTML = [[D.dumps.length, "memory dumps analysed"], [all.length, "findings, each with a citation id"],
+    [ciphers.size, "cipher families identified"], [keys, "keys recovered from memory"],
+    ...(last ? [[`${last.stats.unflagged}/${last.stats.n}`, "prompt-injection attacks got through"]] : [])]
+    .map(([v, k]) => `<div><b>${v}</b><span>${k}</span></div>`).join("");
+}
+$("enter").onclick = () => cover(false);
+$("sidelogo").onclick = () => cover(true);
+$("sidelogo").onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); cover(true); } };
+$("tocover").onclick = (e) => { e.preventDefault(); cover(true); };
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+try { if (sessionStorage.getItem("tg-cover") === "seen") cover(false); else cover(true); } catch (e) { cover(true); }
+
 cur = store.get("tg-dump");
 reload(null, null).then(() => {
   if (!D.dumps.some((x) => x.id === cur)) { cur = (D.dumps[0] || {}).id; renderDumpViews(); }
   show(store.get("tg-tab") || "board");
+  renderCover();
 }).catch((e) => { $("board").innerHTML = `<div class="card">Could not load data from the dashboard server: ${esc(e)}. Start it with <code>python -m triageguard dashboard</code>.</div>`; });
 window.addEventListener("beforeunload", () => store.set("tg-dump", cur || ""));
 </script>
