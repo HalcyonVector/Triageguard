@@ -308,29 +308,29 @@ dialog::backdrop { background: rgba(3,6,12,.6); backdrop-filter: blur(3px); }
 .dlg .btns { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
 
 /* cover page: a memory hexdump being scanned, with the crypto artefacts TriageGuard looks for lit up */
-.cover { position: fixed; inset: 0; z-index: 40; overflow-y: auto; display: flex; flex-direction: column; align-items: center; padding: 0 clamp(18px, 4vw, 64px);
+.cover { position: fixed; inset: 0; z-index: 40; overflow-y: auto; display: grid; place-items: center; padding: clamp(16px, 3vh, 40px) clamp(18px, 4vw, 64px);
   background: radial-gradient(900px 600px at 78% 30%, var(--glow2), transparent 62%), radial-gradient(900px 560px at 10% 0%, var(--glow1), transparent 60%),
     radial-gradient(700px 500px at 60% 110%, var(--glow3), transparent 65%),
     linear-gradient(var(--line2) 1px, transparent 1px), linear-gradient(90deg, var(--line2) 1px, transparent 1px), var(--bg);
   background-size: auto, auto, auto, 48px 48px, 48px 48px, auto; transition: opacity .3s ease, visibility .3s; }
 .cover.gone { opacity: 0; visibility: hidden; pointer-events: none; }
-.cv { width: min(1320px, 100%); flex: 1 0 auto; display: grid; align-content: center; gap: 34px; padding: 56px 0 48px; }
+.cv { width: min(1240px, 100%); display: grid; gap: 24px; }
 .cvhero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
-.cvl { display: grid; gap: 22px; align-content: center; }
+.cvl { display: grid; gap: clamp(12px, 2.2vh, 20px); align-content: center; }
 .cv .eyebrow { display: inline-flex; align-items: center; gap: 9px; justify-self: start; font: 600 11.5px var(--mono); letter-spacing: 1.4px; text-transform: uppercase;
   color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); background: color-mix(in srgb, var(--accent) 7%, transparent); border-radius: 999px; padding: 6px 13px; }
 .cv .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); animation: blink 1.6s steps(2) infinite; }
 @keyframes blink { 50% { opacity: .25; } }
 .cv .brand { display: flex; gap: 18px; align-items: center; }
-.cv .brand svg { flex: none; width: clamp(52px, 7vw, 76px); height: auto; filter: drop-shadow(0 0 18px color-mix(in srgb, var(--accent) 35%, transparent)); }
-.cv h1 { margin: 0; font: 700 clamp(40px, 6vw, 72px)/1 var(--sans); letter-spacing: -2px; }
+.cv .brand svg { flex: none; width: clamp(40px, min(5.5vw, 7vh), 64px); height: auto; filter: drop-shadow(0 0 18px color-mix(in srgb, var(--accent) 35%, transparent)); }
+.cv h1 { margin: 0; font: 700 clamp(34px, min(5vw, 7.5vh), 62px)/1 var(--sans); letter-spacing: -2px; }
 .cv h1 span { color: var(--accent); font-weight: 600; }
-.cv .tagline { margin: 0; font: 500 clamp(17px, 2vw, 22px)/1.35 var(--sans); color: var(--text); text-wrap: balance; }
+.cv .tagline { margin: 0; font: 500 clamp(16px, min(1.7vw, 2.6vh), 21px)/1.35 var(--sans); color: var(--text); text-wrap: balance; }
 .cv .tagline em { font-style: normal; color: var(--accent2); }
-.cv .lede { margin: 0; color: var(--muted); font-size: clamp(14.5px, 1.2vw, 16px); line-height: 1.65; max-width: 60ch; }
+.cv .lede { margin: 0; color: var(--muted); font-size: clamp(13.5px, min(1.1vw, 1.8vh), 15.5px); line-height: 1.6; max-width: 60ch; }
 .cv .go { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
-.cv .go .primary { padding: 12px 22px; font-size: 15px; border-radius: 999px; }
-.cv .go a.ghost { text-decoration: none; border-radius: 999px; padding: 12px 18px; }
+.cv .go .primary { padding: 11px 20px; font-size: 15px; border-radius: 999px; }
+.cv .go a.ghost { text-decoration: none; border-radius: 999px; padding: 11px 18px; }
 .cv .by { display: flex; align-items: center; gap: 11px; font-size: 13.5px; color: var(--muted); }
 .cv .by .av { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: 700 12.5px var(--mono); color: var(--ink-on-accent); background: linear-gradient(135deg, var(--accent), var(--accent2)); }
 .cv .by b { color: var(--text); font-weight: 600; } .cv .by a { color: var(--accent); text-decoration: none; font-family: var(--mono); font-size: 12.5px; }
@@ -340,7 +340,7 @@ dialog::backdrop { background: rgba(3,6,12,.6); backdrop-filter: blur(3px); }
 .hexwin .bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--line); font: 11.5px var(--mono); color: var(--faint); }
 .hexwin .bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--panel2); } .hexwin .bar i:first-child { background: color-mix(in srgb, var(--bad) 70%, transparent); }
 .hexwin .bar span { margin-left: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .hexwin .bar b { margin-left: auto; color: var(--accent); font-weight: 600; white-space: nowrap; }
-.hex { position: relative; padding: 10px 0; font: 12.5px/1.75 var(--mono); color: color-mix(in srgb, var(--muted) 60%, transparent); white-space: pre; overflow: hidden; }
+.hex { position: relative; padding: 8px 0; font: clamp(10.5px, min(0.85vw, 1.55vh), 12.5px)/1.65 var(--mono); color: color-mix(in srgb, var(--muted) 60%, transparent); white-space: pre; overflow: hidden; }
 .hex .row { display: grid; grid-template-columns: 9ch auto minmax(0, 1fr); gap: 2ch; padding: 0 16px; position: relative; }
 .hex .off { color: color-mix(in srgb, var(--faint) 70%, transparent); }
 .hex .asc { color: color-mix(in srgb, var(--faint) 55%, transparent); overflow: hidden; }
@@ -353,30 +353,27 @@ dialog::backdrop { background: rgba(3,6,12,.6); backdrop-filter: blur(3px); }
   border-bottom: 1px solid var(--accent); animation: scan 3.4s cubic-bezier(.45,.05,.55,.95) forwards; }
 @keyframes scan { from { transform: translateY(-50px); opacity: 1; } 92% { opacity: 1; } to { transform: translateY(var(--h, 460px)); opacity: 0; } }
 .hits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border-top: 1px solid var(--line); }
-.hits div { background: color-mix(in srgb, var(--bg2) 96%, transparent); padding: 10px 14px; display: grid; gap: 2px; opacity: 0; animation: lit .5s ease forwards; animation-delay: var(--d); }
+.hits div { background: color-mix(in srgb, var(--bg2) 96%, transparent); padding: 8px 14px; display: grid; gap: 2px; opacity: 0; animation: lit .5s ease forwards; animation-delay: var(--d); }
 .hits b { font: 600 12.5px var(--sans); color: var(--c); display: flex; justify-content: space-between; gap: 8px; }
 .hits b span { font: 600 11.5px var(--mono); }
 .hits small { font: 11px var(--mono); color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-/* footer */
-.cvfoot { width: calc(100% + 2 * clamp(18px, 4vw, 64px)); margin: 0 calc(-1 * clamp(18px, 4vw, 64px)); padding: 34px clamp(18px, 4vw, 64px) 22px;
-  border-top: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(8px); }
-.cvfoot .fin, .cvfoot .fbot { width: min(1320px, 100%); margin: 0 auto; }
-.cvfoot .fin { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 28px 40px; }
-.fbrand { display: flex; gap: 14px; align-items: flex-start; }
-.fbrand svg { flex: none; width: 34px; height: 38px; }
-.fbrand b { font: 700 18px var(--sans); } .fbrand b span { color: var(--accent); font-weight: 600; }
-.fbrand p { margin: 6px 0 0; color: var(--faint); font-size: 13px; line-height: 1.6; max-width: 46ch; }
-.fcol { display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; }
-.fcol h4 { margin: 0 0 3px; font: 600 10.5px var(--mono); letter-spacing: 1.4px; text-transform: uppercase; color: var(--faint); }
-.fcol a { color: var(--muted); text-decoration: none; justify-self: start; width: fit-content; } .fcol a:hover { color: var(--accent); }
-.fcol span { color: var(--text); }
-.cvfoot .fbot { display: flex; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line2); font: 11.5px var(--mono); color: var(--faint); }
-@media (max-width: 800px) { .cvfoot .fin { grid-template-columns: repeat(3, minmax(0, 1fr)); } .fbrand { grid-column: 1 / -1; } }
-@media (max-width: 480px) { .cvfoot .fin { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 1080px) { .cvhero { grid-template-columns: 1fr; } }
-@media (max-width: 600px) { .hex { font-size: 10.5px; } .hex .asc { display: none; } .hex .row { gap: 1.5ch; padding: 0 10px; } .hits { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .hex { font-size: 10.5px; } .hex .asc { display: none; } .hex .row { gap: 1.5ch; padding: 0 10px; } .hits { display: none; } .cv .lede { font-size: 13.5px; } }
 @media (max-width: 420px) { .hex { font-size: 9px; } }
 @media (prefers-reduced-motion: reduce) { .hex .scan { display: none; } .hex .row.hit, .hits div { animation: none; opacity: 1; } .cv .eyebrow i { animation: none; } }
+
+/* app footer: one slim row under every tab */
+main { display: flex; flex-direction: column; min-height: 100vh; }
+main > section:not(.hidden) { flex: 1 0 auto; }
+.appfoot { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 24px; }
+.appfoot .fbrand { display: flex; align-items: center; gap: 9px; }
+.appfoot .fbrand svg { width: 20px; height: 22px; }
+.appfoot .fbrand b { font: 700 15px var(--sans); } .appfoot .fbrand b span { color: var(--accent); font-weight: 600; }
+.appfoot .fcred { font-size: 12px; color: var(--muted); line-height: 1.7; }
+.appfoot .fcred strong { color: var(--text); font-weight: 600; }
+.appfoot .fcred i { font-style: normal; margin: 0 4px; color: var(--faint); }
+.appfoot a.hl { color: var(--accent); text-decoration: none; } .appfoot a.hl:hover { opacity: .8; }
+@media (max-width: 700px) { .appfoot { flex-direction: column; text-align: center; gap: 6px; } .appfoot .fcred { font-size: 11px; } }
 
 /* phone and tablet: the sidebar becomes a slide-in menu under a slim top bar */
 .mbar { display: none; }
@@ -449,15 +446,6 @@ dialog::backdrop { background: rgba(3,6,12,.6); backdrop-filter: blur(3px); }
       </div>
     </div>
   </div>
-  <footer class="cvfoot">
-    <div class="fin">
-      <div class="fbrand"><span id="ftlogo"></span><div><b>Triage<span>Guard</span></b><p>Memory forensics and crypto malware triage. Public datasets and synthetic keys only; nothing is ever executed.</p></div></div>
-      <nav class="fcol" aria-label="Dashboard"><h4>Dashboard</h4><a href="#" data-go="board">Board</a><a href="#" data-go="validation">Validation</a><a href="#" data-go="redteam">Red team</a><a href="#" data-go="methods">Methods</a></nav>
-      <nav class="fcol" aria-label="Project"><h4>Project</h4><a href="https://github.com/HalcyonVector/Triageguard" target="_blank" rel="noopener">Source code</a><a href="https://github.com/HalcyonVector/Triageguard#readme" target="_blank" rel="noopener">README</a><a href="https://github.com/HalcyonVector/Triageguard/blob/main/docs/FORMULAS.md" target="_blank" rel="noopener">Scoring formulas</a><a href="https://github.com/HalcyonVector/Triageguard/issues" target="_blank" rel="noopener">Report an issue</a></nav>
-      <nav class="fcol" aria-label="Author"><h4>Author</h4><span>Sagnik Basu</span><a href="https://github.com/HalcyonVector" target="_blank" rel="noopener">@HalcyonVector</a></nav>
-    </div>
-    <div class="fbot"><span>© 2026 Sagnik Basu · MIT License</span><span>Built with Volatility 3, YARA, pefile and pyshark</span></div>
-  </footer>
 </section>
 <header class="mbar"><div class="logo" id="mlogo"></div><span class="cur" id="mcur"></span>
   <button class="menu" id="menubtn" type="button" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button></header>
@@ -505,6 +493,14 @@ dialog::backdrop { background: rgba(3,6,12,.6); backdrop-filter: blur(3px); }
     <section id="redteam" class="hidden"></section>
     <section id="validation" class="hidden"></section>
     <section id="methods" class="hidden"></section>
+    <footer class="appfoot">
+      <div class="fbrand"><span id="ftlogo"></span><b>Triage<span>Guard</span></b></div>
+      <div class="fcred">Built by <strong>Sagnik</strong> · <a class="hl" href="https://github.com/HalcyonVector" target="_blank" rel="noopener">@HalcyonVector</a>
+        <i>·</i> Dumps from public forensics datasets, synthetic keys only
+        <i>·</i> <a class="hl" href="#" data-go="methods">Methods</a>
+        <i>·</i> <a class="hl" href="https://github.com/HalcyonVector/Triageguard" target="_blank" rel="noopener">Source</a>
+        <i>·</i> <a class="hl" href="https://github.com/HalcyonVector/Triageguard/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></div>
+    </footer>
   </main>
 </div>
 <aside class="drawer" id="drawer" aria-label="Finding details"></aside>
@@ -1251,24 +1247,24 @@ function buildHex() {
   const B = (h) => h.split(" ").map((v) => parseInt(v, 16));
   const A = (t) => [...t].map((c) => c.charCodeAt(0));
   const HITS = [
-    [2, A("expand 32-byte k"), "var(--accent)", "ChaCha20 constant", "99%", "sigma, 16 bytes"],
-    [6, B("63 7c 77 7b f2 6b 6f c5 30 01 67 2b fe d7 ab 76"), "var(--accent2)", "AES S-box", "100%", "FIPS-197 table, row 0"],
-    [10, B("30 82 04 a4 02 01 00 02 82 01 01 00 c3 5e 91 0f"), "var(--bad)", "RSA-2048 private key", "rebuilt", "PKCS#1 DER header"],
-    [14, A("eyJhbGciOiJub25l"), "var(--exposure)", "JWT, alg none", "RFC 8725", "unsigned token header"],
+    [1, A("expand 32-byte k"), "var(--accent)", "ChaCha20 constant", "99%", "sigma, 16 bytes"],
+    [4, B("63 7c 77 7b f2 6b 6f c5 30 01 67 2b fe d7 ab 76"), "var(--accent2)", "AES S-box", "100%", "FIPS-197 table, row 0"],
+    [7, B("30 82 04 a4 02 01 00 02 82 01 01 00 c3 5e 91 0f"), "var(--bad)", "RSA-2048 private key", "rebuilt", "PKCS#1 DER header"],
+    [10, A("eyJhbGciOiJub25l"), "var(--exposure)", "JWT, alg none", "RFC 8725", "unsigned token header"],
   ];
   const rows = [], base = 0x7ff6a2c10000;
-  for (let r = 0; r < 17; r++) {
+  for (let r = 0; r < 12; r++) {
     const hit = HITS.find((h) => h[0] === r);
     const bytes = hit ? hit[1] : Array.from({length: 16}, () => (r % 5 === 3 ? rnd() & 0x1f : rnd()));
     const hex = bytes.map((v) => v.toString(16).padStart(2, "0"));
     const asc = bytes.map((v) => v >= 32 && v < 127 ? String.fromCharCode(v) : ".").join("");
     const off = (base + r * 16).toString(16).slice(-9);
-    const d = hit ? `${0.35 + (r / 17) * 3}s` : "0s";
+    const d = hit ? `${0.35 + (r / 12) * 3}s` : "0s";
     rows.push(`<div class="row${hit ? " hit" : ""}"${hit ? ` style="--c:${hit[2]};--d:${d}"` : ""}><span class="off">${off}</span><span>${hex.slice(0, 8).join(" ")}  ${hex.slice(8).join(" ")}</span><span class="asc">${esc(asc)}</span></div>`);
   }
   $("hex").innerHTML = rows.join("") + '<div class="scan"></div>';
   $("hex").style.setProperty("--h", $("hex").offsetHeight + "px");
-  $("hits").innerHTML = HITS.map(([r, , c, name, conf, note]) => `<div style="--c:${c};--d:${0.35 + (r / 17) * 3 + 0.2}s"><b>${name}<span>${conf}</span></b><small>${note} · row ${r}</small></div>`).join("");
+  $("hits").innerHTML = HITS.map(([r, , c, name, conf, note]) => `<div style="--c:${c};--d:${0.35 + (r / 12) * 3 + 0.2}s"><b>${name}<span>${conf}</span></b><small>${note} · row ${r}</small></div>`).join("");
   setTimeout(() => { $("hexstat").textContent = "4 artefacts found"; }, 3500);
 }
 buildHex();
@@ -1280,7 +1276,7 @@ function cover(open) {
 }
 $("enter").onclick = () => cover(false);
 $("ftlogo").innerHTML = $("sidelogo").querySelector("svg").outerHTML;
-document.querySelectorAll(".cvfoot [data-go]").forEach((a) => a.onclick = (e) => { e.preventDefault(); cover(false); show(a.dataset.go); });
+document.querySelectorAll(".appfoot [data-go]").forEach((a) => a.onclick = (e) => { e.preventDefault(); setMenu(false); show(a.dataset.go); });
 $("sidelogo").onclick = () => cover(true);
 $("sidelogo").onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); cover(true); } };
 $("tocover").onclick = (e) => { e.preventDefault(); cover(true); };
