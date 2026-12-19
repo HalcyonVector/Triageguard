@@ -426,7 +426,7 @@ main > section:not(.hidden) { flex: 1 0 auto; }
     </div>
   </div>
   <footer class="appfoot cvbar">
-    <div class="fbrand"><span id="ftlogo2"></span><b>Triage<span>Guard</span></b></div>
+    <div class="fbrand"><b>Triage<span>Guard</span></b></div>
     <div class="fcred">Built by <strong>Sagnik</strong> · <a class="hl" href="https://github.com/HalcyonVector" target="_blank" rel="noopener">@HalcyonVector</a>
       <i>·</i> Dumps from public forensics datasets, synthetic keys only
       <i>·</i> <a class="hl" href="#" data-go="methods" data-cover="1">Methods</a>
@@ -481,7 +481,7 @@ main > section:not(.hidden) { flex: 1 0 auto; }
     <section id="validation" class="hidden"></section>
     <section id="methods" class="hidden"></section>
     <footer class="appfoot">
-      <div class="fbrand"><span id="ftlogo"></span><b>Triage<span>Guard</span></b></div>
+      <div class="fbrand"><b>Triage<span>Guard</span></b></div>
       <div class="fcred">Built by <strong>Sagnik</strong> · <a class="hl" href="https://github.com/HalcyonVector" target="_blank" rel="noopener">@HalcyonVector</a>
         <i>·</i> Dumps from public forensics datasets, synthetic keys only
         <i>·</i> <a class="hl" href="#" data-go="methods">Methods</a>
@@ -1261,9 +1261,7 @@ function cover(open) {
   try { sessionStorage.setItem("tg-cover", open ? "" : "seen"); } catch (e) {}
 }
 $("enter").onclick = () => cover(false);
-$("ftlogo").innerHTML = $("sidelogo").querySelector("svg").outerHTML;
 document.querySelectorAll(".appfoot [data-go]").forEach((a) => a.onclick = (e) => { e.preventDefault(); setMenu(false); cover(false); show(a.dataset.go); });
-$("ftlogo2").innerHTML = $("ftlogo").innerHTML;
 $("sidelogo").onclick = () => cover(true);
 $("sidelogo").onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); cover(true); } };
 $("tocover").onclick = (e) => { e.preventDefault(); cover(true); };
