@@ -762,11 +762,15 @@ function poll() {
     else if (j.status === "done") reload(null, null);
   }).catch(() => { pollTimer = setTimeout(poll, 4000); });
 }
-// GitHub Pages has no server: fall back to the data.json the site build writes, read-only
+// GitHub Pages has no server: the site build sets STATIC, and the page reads the data.json next to it, read-only
 let STATIC = false;
+function getStatic() {
+  return fetch("data.json").then((r) => { if (!r.ok) throw new Error(r.status); STATIC = true; $("addbtn").style.display = "none"; return r.json(); });
+}
 function getData() {
+  if (STATIC) return getStatic();
   return fetch("/api/data").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .catch(() => fetch("data.json").then((r) => { if (!r.ok) throw new Error(r.status); STATIC = true; $("addbtn").style.display = "none"; return r.json(); }));
+    .catch(getStatic);
 }
 function reload(selectId, goTab) {
   return getData().then((d) => {

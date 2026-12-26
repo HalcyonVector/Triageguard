@@ -273,7 +273,10 @@ def build_site(results_dir="results", out="site"):
     """A static, read-only copy of the dashboard (page + data.json) for GitHub Pages."""
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    shutil.copy(PAGE, out / "index.html")
+    page, live = _read(PAGE), "let STATIC = false;"
+    if live not in page:
+        raise RuntimeError("dashboard page has no STATIC flag to set")
+    (out / "index.html").write_text(page.replace(live, "let STATIC = true;", 1), encoding="utf-8")
     (out / "data.json").write_text(json.dumps(load(results_dir)), encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")
     return out
