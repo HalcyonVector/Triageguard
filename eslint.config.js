@@ -2,7 +2,7 @@ import js from "@eslint/js";
 import globals from "globals";
 
 export default [
-  { ignores: ["site/**"] },
+  { ignores: [".venv/**", "site/**"] },
   js.configs.recommended,
   {
     files: ["dashboard/js/**/*.js"],
