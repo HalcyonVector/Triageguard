@@ -166,6 +166,7 @@ def test_report_command_without_a_key_says_so(tmp_path, monkeypatch):
 
     monkeypatch.delenv("GROQ_API_KEY", raising=False)
     monkeypatch.delenv("TRIAGEGUARD_LLM_URL", raising=False)
+    monkeypatch.setattr(cli, "load_env_file", lambda: None)  # the developer's own .env may hold a key
     with pytest.raises(SystemExit) as e:
         cli.main(["report", str(tmp_path / "x.db"), "--out", str(tmp_path / "r.md")])
     assert "GROQ_API_KEY" in str(e.value)

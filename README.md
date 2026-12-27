@@ -79,7 +79,7 @@ Educational/portfolio project, not a production forensics tool. Evaluation uses 
 | LLM | Groq (gpt-oss-120b) | Optional; any OpenAI-compatible endpoint works |
 | Dashboard | Vanilla HTML/CSS/JS | No framework; runs unbundled locally, esbuild joins the scripts for the live site |
 | Hosting | GitHub Pages | Static build deployed by GitHub Actions |
-| Testing | pytest | 68 tests |
+| Testing | pytest | 74 tests |
 
 ---
 
@@ -185,7 +185,7 @@ Triageguard/
 pytest -q
 ```
 
-68 tests cover cipher identification, RSA weak-key tests, key recovery, injected-region classification, citation checking, the red-team attack scorer and the dashboard export. Lab ground truth is scored with `tools/score_lab.py`.
+74 tests cover cipher identification, RSA weak-key tests, key recovery, injected-region classification, citation checking, the red-team attack scorer and the dashboard export. Lab ground truth is scored with `tools/score_lab.py`.
 
 ---
 
@@ -209,7 +209,7 @@ pytest -q
 | RSA keys checked | 447 |
 | Ciphers identified | 7 families |
 | Red-team attacks | 15 |
-| Automated tests | 68 |
+| Automated tests | 74 |
 
 ---
 
