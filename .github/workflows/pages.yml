@@ -26,7 +26,14 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install cryptography pefile
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
       - run: python -m triageguard dashboard --static site
+      # One script instead of 23, so the live page does not depend on 23 separate requests succeeding.
+      - run: rm -r site/js
+      - run: npm run bundle
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

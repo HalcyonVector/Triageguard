@@ -77,7 +77,7 @@ Educational/portfolio project, not a production forensics tool. Evaluation uses 
 | Network | pyshark + tshark | Optional, only for pcaps |
 | Storage | SQLite (`sqlite3`) | One row per finding, with a citation id |
 | LLM | Groq (gpt-oss-120b) | Optional; any OpenAI-compatible endpoint works |
-| Dashboard | Vanilla HTML/CSS/JS | No framework, no build step |
+| Dashboard | Vanilla HTML/CSS/JS | No framework; runs unbundled locally, esbuild joins the scripts for the live site |
 | Hosting | GitHub Pages | Static build deployed by GitHub Actions |
 | Testing | pytest | 68 tests |
 

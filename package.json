@@ -4,10 +4,12 @@
   "type": "module",
   "scripts": {
     "lint": "eslint . && prettier --check .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "bundle": "esbuild dashboard/js/main.js --bundle --format=esm --target=es2022 --outfile=site/js/main.js"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
+    "esbuild": "^0.28.2",
     "eslint": "^9.39.5",
     "globals": "^17.15.1",
     "prettier": "^3.10.3"
