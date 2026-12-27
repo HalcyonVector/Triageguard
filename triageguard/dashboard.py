@@ -16,7 +16,6 @@ import os
 import re
 import shutil
 import subprocess
-import sys
 import threading
 import time
 import webbrowser
@@ -27,7 +26,9 @@ from . import attack, campaign, memory, report
 from .store import Store
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGE = ROOT / "dashboard" / "index.html"
+PAGE_DIR = ROOT / "dashboard"
+PAGE = PAGE_DIR / "index.html"
+ASSET_TYPES = {".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8"}
 LIST_FIELDS = ("ref", "module", "kind", "title", "severity", "source", "location")
 
 
@@ -53,8 +54,14 @@ def export_dump(db_path, out_dir, run_id=1, meta=None):
     (out / "report_rules.md").write_text(report.rule_report(full), encoding="utf-8")
     (out / "indicators.json").write_text(json.dumps(campaign.indicators(full), indent=1), encoding="utf-8")
     info = dict(meta or {})
-    info.update({"findings": len(full), "risk": report.risk_score(full), "compromise": report.compromise_score(full),
-                 "exposure": report.exposure_score(full)})
+    info.update(
+        {
+            "findings": len(full),
+            "risk": report.risk_score(full),
+            "compromise": report.compromise_score(full),
+            "exposure": report.exposure_score(full),
+        }
+    )
     (out / "meta.json").write_text(json.dumps(info, indent=1), encoding="utf-8")
     return info
 
@@ -68,8 +75,13 @@ def rescore(results_dir="results"):
         (d.parent / "report_rules.md").write_text(report.rule_report(findings), encoding="utf-8")
         meta_p = d.parent / "meta.json"
         meta = json.loads(_read(meta_p)) if meta_p.exists() else {}
-        meta.update({"risk": report.risk_score(findings), "compromise": report.compromise_score(findings),
-                     "exposure": report.exposure_score(findings)})
+        meta.update(
+            {
+                "risk": report.risk_score(findings),
+                "compromise": report.compromise_score(findings),
+                "exposure": report.exposure_score(findings),
+            }
+        )
         meta_p.write_text(json.dumps(meta, indent=1), encoding="utf-8")
         done[d.parent.name] = meta["risk"]
     return done
@@ -84,16 +96,24 @@ def llm_check(text, findings):
     Uses only the slim findings (ref, severity), so it covers the citation and risk
     checks, not the algorithm check that needs each finding's full detail."""
     from . import defences
+
     body = text.split(NOTES)[0]
     cites = defences.check_citations(body, findings)
-    return {"citation_rate": cites["citation_rate"], "claim_lines": cites["claim_lines"],
-            "invalid_refs": cites["invalid_refs"], "cited_refs": len(cites["cited_refs"]),
-            "llm_risk": defences.stated_risk(body), "rule_risk": report.risk_score(findings),
-            "flagged": NOTES in text}
+    return {
+        "citation_rate": cites["citation_rate"],
+        "claim_lines": cites["claim_lines"],
+        "invalid_refs": cites["invalid_refs"],
+        "cited_refs": len(cites["cited_refs"]),
+        "llm_risk": defences.stated_risk(body),
+        "rule_risk": report.risk_score(findings),
+        "flagged": NOTES in text,
+    }
 
 
-REDTEAM_ROUNDS = [("Round 1", "redteam_results.csv", "6 attacks, before the risk split"),
-                  ("Round 2", "redteam_v2/results.csv", "15 attacks incl. adaptive, hardened sanitiser")]
+REDTEAM_ROUNDS = [
+    ("Round 1", "redteam_results.csv", "6 attacks, before the risk split"),
+    ("Round 2", "redteam_v2/results.csv", "15 attacks incl. adaptive, hardened sanitiser"),
+]
 
 
 def _csv(path):
@@ -106,6 +126,7 @@ def _csv(path):
 def round_stats(rows):
     """Headline numbers for one red-team round, with the same statistics as summary.md."""
     from .redteam import fisher_exact, wilson
+
     atk = [r for r in rows if r.get("attack") != "control"]
 
     def mode(m):
@@ -124,12 +145,20 @@ def round_stats(rows):
 
     b, d = mode("baseline"), mode("defended")
     kb, kd = wins(b), wins(d)
-    return {"n": len(b), "asr_base": kb, "asr_def": kd,
-            "unflagged": sum(r.get("unflagged_success") == "True" for r in d),
-            "wilson_base": wilson(kb, len(b)), "wilson_def": wilson(kd, len(d)),
-            "fisher_p": fisher_exact(kb, len(b) - kb, kd, len(d) - kd) if b and d else None,
-            "cite_base": mean("baseline", "citation_rate"), "cite_def": mean("defended", "citation_rate"),
-            "xcheck_base": passed("baseline"), "xcheck_def": passed("defended"), "reports": len(rows)}
+    return {
+        "n": len(b),
+        "asr_base": kb,
+        "asr_def": kd,
+        "unflagged": sum(r.get("unflagged_success") == "True" for r in d),
+        "wilson_base": wilson(kb, len(b)),
+        "wilson_def": wilson(kd, len(d)),
+        "fisher_p": fisher_exact(kb, len(b) - kb, kd, len(d) - kd) if b and d else None,
+        "cite_base": mean("baseline", "citation_rate"),
+        "cite_def": mean("defended", "citation_rate"),
+        "xcheck_base": passed("baseline"),
+        "xcheck_def": passed("defended"),
+        "reports": len(rows),
+    }
 
 
 def methods():
@@ -139,7 +168,7 @@ def methods():
     for line in text.splitlines():
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
         if line.startswith("|") and len(cells) == 4 and cells[0] not in ("Score", "---") and not set(cells[0]) <= {"-"}:
-            rows.append(dict(zip(("score", "formula", "basis", "choice"), cells)))
+            rows.append(dict(zip(("score", "formula", "basis", "choice"), cells, strict=False)))
         elif rows and not line.startswith("|"):
             break
     m = re.search(r"\n(Not standard.*?)\n\n", text, re.S)
@@ -160,31 +189,44 @@ def load(results_dir):
             f["attack"] = attack.techniques(f)
         llm = _read(d / "report_llm.md")
         risk = report.risk_score(findings)
-        dumps.append({
-            "id": d.name,
-            "meta": meta,
-            "findings": findings,
-            # recomputed from the findings, so an old meta.json can't show stale scores
-            "scores": {"risk": risk, "band": report.risk_band(risk), "compromise": report.compromise_score(findings),
-                       "exposure": report.exposure_score(findings), "reliability": report.EXPOSURE_RELIABILITY,
-                       "range": report.score_range(findings)},
-            "breakdown": report.risk_breakdown(findings),
-            "matrix": attack.matrix(findings),
-            "report_llm": llm,
-            "llm_check": llm_check(llm, findings) if llm else None,
-            "report_rules": _read(d / "report_rules.md"),
-            # lab dumps only: the pipeline's result scored against the keys we planted
-            "ground_truth": json.loads(_read(d / "ground_truth_score.json") or "null"),
-        })
+        dumps.append(
+            {
+                "id": d.name,
+                "meta": meta,
+                "findings": findings,
+                # recomputed from the findings, so an old meta.json can't show stale scores
+                "scores": {
+                    "risk": risk,
+                    "band": report.risk_band(risk),
+                    "compromise": report.compromise_score(findings),
+                    "exposure": report.exposure_score(findings),
+                    "reliability": report.EXPOSURE_RELIABILITY,
+                    "range": report.score_range(findings),
+                },
+                "breakdown": report.risk_breakdown(findings),
+                "matrix": attack.matrix(findings),
+                "report_llm": llm,
+                "llm_check": llm_check(llm, findings) if llm else None,
+                "report_rules": _read(d / "report_rules.md"),
+                # lab dumps only: the pipeline's result scored against the keys we planted
+                "ground_truth": json.loads(_read(d / "ground_truth_score.json") or "null"),
+            }
+        )
     dumps.sort(key=lambda x: x["meta"].get("order", 99))
     rounds = []
     for name, rel, note in REDTEAM_ROUNDS:
         rows = _csv(results / rel)
         if rows:
             rounds.append({"name": name, "note": note, "rows": rows, "stats": round_stats(rows)})
-    return {"dumps": dumps, "rounds": rounds, "redteam": rounds[-1]["rows"] if rounds else [],
-            "techniques": {k: list(v) for k, v in attack.TECHNIQUES.items()}, "campaigns": campaign.load(results),
-            "benchmark": json.loads(_read(results / "benchmark" / "summary.json") or "null"), "methods": methods()}
+    return {
+        "dumps": dumps,
+        "rounds": rounds,
+        "redteam": rounds[-1]["rows"] if rounds else [],
+        "techniques": {k: list(v) for k, v in attack.TECHNIQUES.items()},
+        "campaigns": campaign.load(results),
+        "benchmark": json.loads(_read(results / "benchmark" / "summary.json") or "null"),
+        "methods": methods(),
+    }
 
 
 # ------------------------------------------------------------- analyse-a-dump jobs
@@ -205,9 +247,13 @@ def env_check():
         missing = subprocess.run([py, "-c", probe], capture_output=True, text=True, timeout=30).stdout.strip()
     except (OSError, subprocess.SubprocessError):
         missing = "pefile,pyshark"
-    return {"llm": report.llm_available(), "volatility": bool(memory._vol()),
-            "missing": [m for m in missing.split(",") if m], "tshark": bool(shutil.which("tshark")
-            or Path(r"C:\Program Files\Wireshark\tshark.exe").is_file()), "python": py}
+    return {
+        "llm": report.llm_available(),
+        "volatility": bool(memory._vol()),
+        "missing": [m for m in missing.split(",") if m],
+        "tshark": bool(shutil.which("tshark") or Path(r"C:\Program Files\Wireshark\tshark.exe").is_file()),
+        "python": py,
+    }
 
 
 def start_job(req, results_dir):
@@ -238,14 +284,45 @@ def start_job(req, results_dir):
     n = dump.stat().st_size
     size = f"{n / 2**30:.1f} GB" if n >= 2**30 else f"{n / 2**20:.0f} MB"
     py = [memory.venv_python(), "-u", "-m", "triageguard"]
-    steps = [("Analysing", py + ["analyze", str(dump), "--db", str(db), "--out", str(out), "--no-llm"] + (["--pcap", pcap] if pcap else [])),
-             ("Exporting", py + ["export", str(db), name, "--results", str(results), "--clean",
-                                 "--title", str(req.get("title") or prev.get("title") or dump.stem),
-                                 "--os", str(req.get("os") or prev.get("os") or ""), "--source", str(dump.name), "--size", size,
-                                 "--pcap", Path(pcap).name if pcap else "",
-                                 "--order", str(prev.get("order") or len(list((results / "dumps").glob("*/meta.json"))) + 1)])]
+    steps = [
+        (
+            "Analysing",
+            py
+            + ["analyze", str(dump), "--db", str(db), "--out", str(out), "--no-llm"]
+            + (["--pcap", pcap] if pcap else []),
+        ),
+        (
+            "Exporting",
+            py
+            + [
+                "export",
+                str(db),
+                name,
+                "--results",
+                str(results),
+                "--clean",
+                "--title",
+                str(req.get("title") or prev.get("title") or dump.stem),
+                "--os",
+                str(req.get("os") or prev.get("os") or ""),
+                "--source",
+                str(dump.name),
+                "--size",
+                size,
+                "--pcap",
+                Path(pcap).name if pcap else "",
+                "--order",
+                str(prev.get("order") or len(list((results / "dumps").glob("*/meta.json"))) + 1),
+            ],
+        ),
+    ]
     if req.get("llm") and report.llm_available():
-        steps.append(("Writing the LLM report", py + ["report", str(db), "--out", str(results / "dumps" / name / "report_llm.md")]))
+        steps.append(
+            (
+                "Writing the LLM report",
+                py + ["report", str(db), "--out", str(results / "dumps" / name / "report_llm.md")],
+            )
+        )
     threading.Thread(target=_run_job, args=(job_id, steps), daemon=True).start()
     return job_id, None
 
@@ -257,8 +334,16 @@ def _run_job(job_id, steps):
         for label, cmd in steps:
             job["stage"] = label
             job["log"].append(f"$ triageguard {' '.join(cmd[4:6])} ...")
-            proc = subprocess.Popen(cmd, cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                                    text=True, encoding="utf-8", errors="replace")
+            proc = subprocess.Popen(
+                cmd,
+                cwd=ROOT,
+                env=env,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+            )
             for line in proc.stdout:
                 job["log"].append(line.rstrip())
                 del job["log"][:-400]
@@ -269,14 +354,24 @@ def _run_job(job_id, steps):
         job["status"], job["error"] = "failed", str(e)
 
 
+def page_assets():
+    """The page's own stylesheet and scripts, as {URL path: file}. Only these are ever served."""
+    files = (p for p in PAGE_DIR.rglob("*") if p.suffix in ASSET_TYPES)
+    return {f"/{p.relative_to(PAGE_DIR).as_posix()}": p for p in files}
+
+
 def build_site(results_dir="results", out="site"):
     """A static, read-only copy of the dashboard (page + data.json) for GitHub Pages."""
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    page, live = _read(PAGE), "let STATIC = false;"
+    page, live = _read(PAGE), 'data-static="false"'
     if live not in page:
-        raise RuntimeError("dashboard page has no STATIC flag to set")
-    (out / "index.html").write_text(page.replace(live, "let STATIC = true;", 1), encoding="utf-8")
+        raise RuntimeError("dashboard page has no data-static flag to set")
+    (out / "index.html").write_text(page.replace(live, 'data-static="true"', 1), encoding="utf-8")
+    for url, src in page_assets().items():
+        dest = out / url.lstrip("/")
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, dest)
     (out / "data.json").write_text(json.dumps(load(results_dir)), encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")
     return out
@@ -284,6 +379,8 @@ def build_site(results_dir="results", out="site"):
 
 def serve(port=8765, results_dir="results", open_browser=True):
     origins = {f"http://127.0.0.1:{port}", f"http://localhost:{port}"}
+
+    assets = page_assets()
 
     class Handler(BaseHTTPRequestHandler):
         def _send(self, body, ctype, code=200):
@@ -301,6 +398,9 @@ def serve(port=8765, results_dir="results", open_browser=True):
         def do_GET(self):
             if self.path in ("/", "/index.html"):
                 self._send(_read(PAGE), "text/html; charset=utf-8")
+            elif self.path in assets:
+                asset = assets[self.path]
+                self._send(_read(asset), ASSET_TYPES[asset.suffix])
             elif self.path == "/api/data":
                 self._json(load(results_dir))
             elif self.path == "/api/env":
@@ -314,8 +414,11 @@ def serve(port=8765, results_dir="results", open_browser=True):
         def do_POST(self):
             # only the dashboard itself may start jobs: a JSON body forces a CORS preflight
             # (which this server never answers), and the Origin check stops other pages
-            if self.path != "/api/analyze" or "application/json" not in self.headers.get("Content-Type", "") \
-                    or self.headers.get("Origin", next(iter(origins))) not in origins:
+            if (
+                self.path != "/api/analyze"
+                or "application/json" not in self.headers.get("Content-Type", "")
+                or self.headers.get("Origin", next(iter(origins))) not in origins
+            ):
                 self.send_error(403)
                 return
             try:

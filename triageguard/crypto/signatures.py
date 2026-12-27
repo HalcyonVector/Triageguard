@@ -42,7 +42,6 @@ def _limbs(x, bits, n, signed=False):
     """A field element as the limb array a 25519 implementation keeps in its code:
     radix 2^51 (n=5 uint64, 64-bit builds) or radix 2^25.5 (n=10 int32, alternating 26
     and 25 bits, values centred on zero as in ref10 and OpenSSL's curve25519.c)."""
-    p = 2**255 - 19
     if not signed:
         return b"".join(((x >> (bits * i)) & ((1 << bits) - 1)).to_bytes(8, "little") for i in range(n))
     out, shift = [], 0
@@ -62,8 +61,8 @@ def _limbs(x, bits, n, signed=False):
 
 
 _P25519 = 2**255 - 19
-_D25519 = (-121665 * pow(121666, -1, _P25519)) % _P25519   # Ed25519 d (RFC 8032 section 5.1)
-_SQRTM1 = pow(2, (_P25519 - 1) // 4, _P25519)              # sqrt(-1) mod p, used to decode points
+_D25519 = (-121665 * pow(121666, -1, _P25519)) % _P25519  # Ed25519 d (RFC 8032 section 5.1)
+_SQRTM1 = pow(2, (_P25519 - 1) // 4, _P25519)  # sqrt(-1) mod p, used to decode points
 
 
 def _api(algo, name, weight, kind="api"):
@@ -98,14 +97,24 @@ SIGNATURES = [
     _api("ChaCha20/Salsa20", "xchacha20", 0.3, "string"),
     # ---------------- AES-GCM ----------------
     Sig("AES-GCM", "GHASH rem_8bit table", _h("0000c201 84034602 0807ca06 8c044e05"), 0.6),
-    Sig("AES-GCM", "GHASH rem_4bit table (64-bit)", _h("0000000000000000000000000000201c00000000000040380000000000006024"), 0.6),
+    Sig(
+        "AES-GCM",
+        "GHASH rem_4bit table (64-bit)",
+        _h("0000000000000000000000000000201c00000000000040380000000000006024"),
+        0.6,
+    ),
     _api("AES-GCM", "ChainingModeGCM", 0.7),
     _api("AES-GCM", "aes-256-gcm", 0.5, "string"),
     _api("AES-GCM", "aes-128-gcm", 0.5, "string"),
     _api("AES-GCM", "AES-GCM", 0.4, "string"),
     # ---------------- ECC ----------------
     Sig("Curve25519", "p = 2^255-19 (LE)", b"\xed" + b"\xff" * 30 + b"\x7f", 0.6),
-    Sig("Curve25519", "Ed25519 d constant (LE)", _h("a3785913ca4deb75abd841414d0a700098e879777940c78c73fe6f2bee6c0352"), 0.7),
+    Sig(
+        "Curve25519",
+        "Ed25519 d constant (LE)",
+        _h("a3785913ca4deb75abd841414d0a700098e879777940c78c73fe6f2bee6c0352"),
+        0.7,
+    ),
     # OpenSSL and ref10-style code keep field constants as limbs, never as 32 plain bytes,
     # so X25519 processes showed only strings until these were added
     Sig("Curve25519", "Ed25519 d as 10 int32 limbs (ref10, OpenSSL)", _limbs(_D25519, 0, 10, signed=True), 0.7),
@@ -122,8 +131,15 @@ SIGNATURES = [
     _api("ECC P-256", "ECDH_P256", 0.4),
     _api("ECC P-256", "ECDSA_P256", 0.4),
     _api("ECC P-256", "prime256v1", 0.4, "string"),
-    Sig("ECC secp256k1", "secp256k1 order n (BE)", _h("fffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141"), 0.7),
-    Sig("ECC secp256k1", "secp256k1 p (BE)", _h("fffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f"), 0.6),
+    Sig(
+        "ECC secp256k1",
+        "secp256k1 order n (BE)",
+        _h("fffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141"),
+        0.7,
+    ),
+    Sig(
+        "ECC secp256k1", "secp256k1 p (BE)", _h("fffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f"), 0.6
+    ),
     _api("ECC secp256k1", "secp256k1", 0.4, "string"),
     # ---------------- RSA ----------------
     Sig("RSA", "rsaEncryption OID", _h("06092a864886f70d010101"), 0.5),

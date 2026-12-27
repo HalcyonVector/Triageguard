@@ -67,8 +67,11 @@ def cng_blob(n, e, bits):
 
 
 def der_spki(n, e):
-    return rsa.RSAPublicNumbers(e, n).public_key().public_bytes(
-        serialization.Encoding.DER, serialization.PublicFormat.SubjectPublicKeyInfo)
+    return (
+        rsa.RSAPublicNumbers(e, n)
+        .public_key()
+        .public_bytes(serialization.Encoding.DER, serialization.PublicFormat.SubjectPublicKeyInfo)
+    )
 
 
 def b64url(obj):
@@ -77,7 +80,9 @@ def b64url(obj):
 
 def build():
     parts = []
-    pad = lambda n=4096: parts.append(b"\x00" * n)
+
+    def pad(n=4096):
+        parts.append(b"\x00" * n)
 
     # crypto constants as they would sit in a loaded binary's .rdata
     parts.append(bytes.fromhex("637c777bf26b6fc53001672bfed7ab76ca82c97dfa5947f0add4a2af9ca472c0"))  # AES S-box start
@@ -85,7 +90,7 @@ def build():
     parts.append(b"\x00\x00\x00\x00expand 32-byte k\x00\x00\x00\x00")  # ChaCha20 sigma
     pad()
     parts.append(b"\xed" + b"\xff" * 30 + b"\x7f")  # Curve25519 prime
-    parts.append("x25519".encode())
+    parts.append(b"x25519")
     pad()
     parts.append(bytes.fromhex("0000c201840346020807ca068c044e05"))  # GHASH rem_8bit
     parts.append("ChainingModeGCM".encode("utf-16le") + b"\x00\x00")
@@ -93,7 +98,9 @@ def build():
 
     # RSA keys
     good = rsa.generate_private_key(public_exponent=65537, key_size=2048)
-    parts.append(good.public_key().public_bytes(serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo))
+    parts.append(
+        good.public_key().public_bytes(serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo)
+    )
     pad()
     p, q = prime(256), prime(256)
     parts.append(capi_blob(p * q, 3, 512))  # 512-bit, e=3
@@ -104,7 +111,7 @@ def build():
     parts.append(cng_blob(shared * prime(512), 65537, 1024))
     pad()
     p = prime(1024)
-    parts.append(der_spki(p * next_prime(p + 2 ** 20), 65537))  # close primes, Fermat-factorable
+    parts.append(der_spki(p * next_prime(p + 2**20), 65537))  # close primes, Fermat-factorable
     pad()
     n = prime(1024) * prime(1024)
     parts.append(der_spki(n, 65537))  # same modulus, two exponents

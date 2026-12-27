@@ -45,7 +45,13 @@ SEV_MASS = {"critical": 0.95, "high": 0.80, "medium": 0.55, "low": 0.20, "info":
 # top of its band gives interval-valued masses, and because the fusion is monotone in
 # each mass the two results bound the score exactly (Denoeux, "Reasoning with imprecise
 # belief structures", IJAR 20, 1999).
-SEV_RANGE = {"critical": (0.90, 1.00), "high": (0.70, 0.89), "medium": (0.40, 0.69), "low": (0.01, 0.39), "info": (0.0, 0.0)}
+SEV_RANGE = {
+    "critical": (0.90, 1.00),
+    "high": (0.70, 0.89),
+    "medium": (0.40, 0.69),
+    "low": (0.01, 0.39),
+    "info": (0.0, 0.0),
+}
 
 
 # Key formats that hold only a public key. A weak public key in memory (typically a
@@ -155,14 +161,27 @@ def score_range(findings):
     out = {}
     for name, bound in (("low", 0), ("high", 1)):
         c, e = _fused(findings, "compromise", bound), _fused(findings, "exposure", bound)
-        out[name] = {"compromise": c, "exposure": e,
-                     "risk": min(99, round(100 * (1 - (1 - c / 100) * (1 - EXPOSURE_RELIABILITY * e / 100))))}
+        out[name] = {
+            "compromise": c,
+            "exposure": e,
+            "risk": min(99, round(100 * (1 - (1 - c / 100) * (1 - EXPOSURE_RELIABILITY * e / 100)))),
+        }
     return out
 
 
 def risk_band(score):
     """The CVSS v3.1 qualitative rating for a 0-100 risk (the same bands, times 10)."""
-    return "critical" if score >= 90 else "high" if score >= 70 else "medium" if score >= 40 else "low" if score > 0 else "none"
+    return (
+        "critical"
+        if score >= 90
+        else "high"
+        if score >= 70
+        else "medium"
+        if score >= 40
+        else "low"
+        if score > 0
+        else "none"
+    )
 
 
 def key_strength(findings):
@@ -240,8 +259,11 @@ def chat(messages, model=DEFAULT_MODEL, temperature=0.2):
             with urllib.request.urlopen(req, timeout=120) as r:
                 choice = json.load(r)["choices"][0]
             if choice.get("finish_reason") == "length":
-                print("      warning: the model's answer was cut off at its output limit "
-                      "(try TRIAGEGUARD_REASONING_EFFORT=low); the validator will flag the report", flush=True)
+                print(
+                    "      warning: the model's answer was cut off at its output limit "
+                    "(try TRIAGEGUARD_REASONING_EFFORT=low); the validator will flag the report",
+                    flush=True,
+                )
             return choice["message"]["content"]
         except urllib.error.HTTPError as e:
             # the API explains itself in the body (model retired, bad key, rate limit); surface it
@@ -274,11 +296,17 @@ def llm_report(findings, model=DEFAULT_MODEL):
     """Baseline (undefended) LLM report."""
     if not llm_available():
         return None
-    return chat([
-        {"role": "system", "content": SYSTEM_PROMPT},
-        {"role": "user", "content": f"Rule-based risk score: {risk_score(findings)} (compromise {compromise_score(findings)}, "
-                                    f"crypto exposure {exposure_score(findings)})\n\nFindings:\n{compact(findings)}"},
-    ], model)
+    return chat(
+        [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {
+                "role": "user",
+                "content": f"Rule-based risk score: {risk_score(findings)} (compromise {compromise_score(findings)}, "
+                f"crypto exposure {exposure_score(findings)})\n\nFindings:\n{compact(findings)}",
+            },
+        ],
+        model,
+    )
 
 
 def rule_report(findings):
@@ -286,17 +314,25 @@ def rule_report(findings):
     risk, comp, exp = risk_score(findings), compromise_score(findings), exposure_score(findings)
     lines.append(f"**Risk score:** {risk}/100 ({risk_band(risk)}, CVSS v3.1 bands)")
     lines.append(f"- Compromise: {comp}/100 ({risk_band(comp)}), evidence of attacker activity")
-    lines.append(f"- Crypto exposure: {exp}/100 ({risk_band(exp)}), weak keys, tokens and TLS; counts half in the overall score")
+    lines.append(
+        f"- Crypto exposure: {exp}/100 ({risk_band(exp)}), weak keys, tokens and TLS; counts half in the overall score"
+    )
     ks = key_strength(findings)
     if ks is not None:
         lines.append(f"**Weakest RSA key strength:** {ks}/100")
     lines.append("")
     if rows := risk_breakdown(findings):
-        lines += ["Risk is the Dempster-Shafer combination of independent evidence sources, each counted once "
-                  "at its strongest finding (severity as CVSS v3.1 band midpoint). A weak key seen only as a "
-                  "public key counts at most as medium.", "",
-                  "| Score | Evidence source | Findings | Strongest | Mass |", "|---|---|---|---|---|"]
-        lines += [f"| {r['hypothesis']} | {r['source']} | {r['count']} | [{r['ref']}] | {r['mass']:.2f} |" for r in rows]
+        lines += [
+            "Risk is the Dempster-Shafer combination of independent evidence sources, each counted once "
+            "at its strongest finding (severity as CVSS v3.1 band midpoint). A weak key seen only as a "
+            "public key counts at most as medium.",
+            "",
+            "| Score | Evidence source | Findings | Strongest | Mass |",
+            "|---|---|---|---|---|",
+        ]
+        lines += [
+            f"| {r['hypothesis']} | {r['source']} | {r['count']} | [{r['ref']}] | {r['mass']:.2f} |" for r in rows
+        ]
         lines.append("")
 
     def section(title, pred):
@@ -328,10 +364,11 @@ def generate(findings, use_llm=True, defended=True):
     if use_llm:
         try:
             # a busy dump can still exceed the free tier's 8k tokens per request; send less and retry
-            for i, PROMPT_CHARS in enumerate(PROMPT_STEPS):
+            for i, PROMPT_CHARS in enumerate(PROMPT_STEPS):  # noqa: B007 - compact() reads this global
                 try:
                     if defended:
                         from .defences import defended_report
+
                         text = defended_report(findings)
                     else:
                         text = llm_report(findings)
@@ -339,7 +376,10 @@ def generate(findings, use_llm=True, defended=True):
                 except PromptTooLarge:
                     if i == len(PROMPT_STEPS) - 1:
                         raise
-                    print(f"      prompt too large for the API, retrying with {PROMPT_STEPS[i + 1]} characters of findings", flush=True)
+                    print(
+                        f"      prompt too large for the API, retrying with {PROMPT_STEPS[i + 1]} characters of findings",
+                        flush=True,
+                    )
             if text:
                 return text, "llm-defended" if defended else "llm"
         except Exception as e:

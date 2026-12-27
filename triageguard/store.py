@@ -35,8 +35,10 @@ class Store:
         self.n = 0
 
     def start_run(self, dump, pcap=None):
-        cur = self.db.execute("INSERT INTO runs (started, dump, pcap) VALUES (?, ?, ?)",
-                              (datetime.now(timezone.utc).isoformat(), str(dump), str(pcap) if pcap else None))
+        cur = self.db.execute(
+            "INSERT INTO runs (started, dump, pcap) VALUES (?, ?, ?)",
+            (datetime.now(timezone.utc).isoformat(), str(dump), str(pcap) if pcap else None),
+        )
         self.run_id = cur.lastrowid
         self.n = 0
         return self.run_id
@@ -46,15 +48,27 @@ class Store:
         ref = f"F{self.n}"
         self.db.execute(
             "INSERT INTO findings (run_id, ref, module, kind, title, severity, source, location, data) VALUES (?,?,?,?,?,?,?,?,?)",
-            (self.run_id, ref, module, kind, title, severity, str(source), str(location), json.dumps(data, default=str)))
+            (
+                self.run_id,
+                ref,
+                module,
+                kind,
+                title,
+                severity,
+                str(source),
+                str(location),
+                json.dumps(data, default=str),
+            ),
+        )
         return ref
 
     def findings(self, run_id=None):
         rows = self.db.execute(
             "SELECT ref, module, kind, title, severity, source, location, data FROM findings WHERE run_id=? ORDER BY id",
-            (run_id or self.run_id,)).fetchall()
+            (run_id or self.run_id,),
+        ).fetchall()
         keys = ("ref", "module", "kind", "title", "severity", "source", "location", "data")
-        return [dict(zip(keys, r[:-1] + (json.loads(r[-1]),))) for r in rows]
+        return [dict(zip(keys, r[:-1] + (json.loads(r[-1]),), strict=False)) for r in rows]
 
     def commit(self):
         self.db.commit()

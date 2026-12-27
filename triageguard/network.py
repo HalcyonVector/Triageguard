@@ -59,15 +59,19 @@ def parse(pcap):
                 # only the ServerHello says what was actually negotiated
                 if types and any(f.show == "2" for f in types.all_fields):
                     # TLS 1.3 keeps 0x0303 in the legacy field; the real version is in an extension
-                    ver = t.get_field_value("handshake_extensions_supported_version") or t.get_field_value("handshake_version")
+                    ver = t.get_field_value("handshake_extensions_supported_version") or t.get_field_value(
+                        "handshake_version"
+                    )
                     tls_versions[TLS_NAMES.get(ver, ver)] += 1
                     suites[t.get_field("handshake_ciphersuite").showname_value] += 1
     finally:
         cap.close()
 
     return {
-        "conversations": [{"client": c, "server": s, "proto": p, "port": port, "packets": n}
-                          for (c, s, p, port), n in convs.most_common(50)],
+        "conversations": [
+            {"client": c, "server": s, "proto": p, "port": port, "packets": n}
+            for (c, s, p, port), n in convs.most_common(50)
+        ],
         "dns_queries": sorted(dns)[:200],
         "tls_sni": sorted(sni),
         "tls_versions": dict(tls_versions),

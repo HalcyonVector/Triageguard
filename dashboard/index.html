@@ -1,1284 +1,283 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TriageGuard</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%234fd1c0'/%3E%3Cstop offset='1' stop-color='%238fa3f5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='38' height='38' rx='7' fill='%23070b14'/%3E%3Cg transform='translate(2)'%3E%3Cpath d='M17 2.5L30.5 7.5V18.5C30.5 27 25 32.5 17 35.5C9 32.5 3.5 27 3.5 18.5V7.5Z' fill='none' stroke='url(%23g)' stroke-width='3.2' stroke-linejoin='round'/%3E%3Cpath d='M9 11h4v4H9zM15 11h4v4h-4zM21 11h4v4h-4zM9 17h4v4H9zM21 17h4v4h-4zM9 23h4v4H9zM15 23h4v4h-4z' fill='%239aa5bf' opacity='.6'/%3E%3Cpath d='M15 17h4v4h-4z' fill='%23ff5c74'/%3E%3Cpath d='M21 23h4v4h-4z' fill='%234fd1c0'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap">
-<style>
-/* Layout: sticky sidebar (views + dump picker) and a main column. The home view is a
-   comparison board across dumps; each dump's pages use the analyst-console look. */
-:root {
-  --bg: #070b14; --bg2: #0c1222; --glow1: rgba(79,209,192,0.16); --glow2: rgba(122,108,240,0.16); --glow3: rgba(255,92,116,0.10);
-  --panel: rgba(17,24,39,0.72); --panel2: rgba(255,255,255,0.06); --line: rgba(148,163,196,0.16); --line2: rgba(148,163,196,0.08);
-  --text: #e3e8f3; --muted: #9aa5bf; --faint: #7a86a3;
-  --accent: #4fd1c0; --accent2: #8fa3f5; --warn: #e8c25a; --bad: #ff5c74; --good: #5fd38d;
-  --critical: #ff5c74; --high: #ff9a4d; --medium: #e8c25a; --low: #5fa3ea; --info: #7d8aa7;
-  --compromise: #ff6b81; --exposure: #f2b33d; --ink-on-accent: #04110f;
-  --sans: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
-  --mono: "JetBrains Mono", "Cascadia Code", "SF Mono", Consolas, "Liberation Mono", monospace;
-  color-scheme: dark;
-}
-* { box-sizing: border-box; }
-/* scrollbars in the app's colours: a slim slate thumb that turns teal on hover */
-* { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--muted) 35%, transparent) transparent; }
-::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--muted) 30%, transparent); border-radius: 999px; border: 2px solid transparent; background-clip: padding-box; }
-::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--accent) 55%, transparent); background-clip: padding-box; }
-::-webkit-scrollbar-corner { background: transparent; }
-html { background: var(--bg); }
-body {
-  margin: 0; min-height: 100vh; color: var(--text); font: 15px/1.5 var(--sans);
-  background:
-    linear-gradient(var(--line2) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line2) 1px, transparent 1px),
-    linear-gradient(160deg, var(--bg) 0%, var(--bg2) 55%, var(--bg) 100%);
-  background-size: 48px 48px, 48px 48px, auto;
-  background-attachment: fixed;
-}
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.app { display: grid; grid-template-columns: 250px minmax(0, 1fr); min-height: 100vh; }
-.side { position: sticky; top: 0; height: 100vh; padding: 24px 16px; display: flex; flex-direction: column; gap: 20px;
-  border-right: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 70%, transparent); backdrop-filter: blur(10px); overflow-y: auto; }
-.logo { display: flex; gap: 11px; align-items: center; padding: 2px 4px; }
-.logo svg { flex: none; width: 34px; height: 38px; }
-.logo .word { font: 700 18px/1.1 var(--sans); letter-spacing: -.3px; }
-.logo .word span { color: var(--accent); font-weight: 600; }
-.logo small { display: block; color: var(--faint); font: 10px var(--mono); letter-spacing: 1.2px; text-transform: uppercase; margin-top: 3px; }
-.label { font: 600 10.5px var(--mono); letter-spacing: 1.5px; text-transform: uppercase; color: var(--faint); margin-bottom: 8px; }
-nav { display: flex; flex-direction: column; gap: 2px; }
-nav button, .dumpbtn { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; cursor: pointer; font: inherit; font-size: 14px;
-  color: var(--muted); background: transparent; border: 1px solid transparent; border-radius: 9px; padding: 8px 11px; transition: background .15s, color .15s; }
-nav button:hover, .dumpbtn:hover { color: var(--text); background: var(--panel2); }
-nav button.on { color: var(--text); background: var(--panel2); border-color: var(--line); box-shadow: inset 2px 0 0 var(--accent); }
-nav button svg { flex: none; width: 16px; height: 16px; stroke: var(--accent); fill: none; stroke-width: 1.8; }
-.dumpbtn { flex-direction: column; align-items: stretch; gap: 4px; }
-.dumpbtn.on { color: var(--text); background: var(--panel2); border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
-.dumpbtn .t { font-weight: 600; font-size: 13.5px; }
-.dumpbtn .s { display: flex; justify-content: space-between; font: 11.5px var(--mono); color: var(--faint); }
-.side .foot a { color: var(--muted); }
-.side .foot { margin-top: auto; font-size: 11.5px; color: var(--faint); line-height: 1.5; display: grid; gap: 10px; }
-main { --mp: clamp(20px, 2.5vw, 48px); padding: 28px var(--mp) 0; width: 100%; min-width: 0; }
-.top { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 20px; }
-.top h1 { margin: 0; font-size: 28px; letter-spacing: -.4px; font-weight: 650; text-wrap: balance; }
-.top .sub { color: var(--muted); font-size: 14px; margin-top: 4px; }
-.pill { display: inline-flex; align-items: center; gap: 8px; font: 11.5px var(--mono); letter-spacing: .6px; color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); border-radius: 999px; padding: 5px 12px; background: color-mix(in srgb, var(--accent) 8%, transparent); }
-.pill.all { color: var(--accent2); border-color: color-mix(in srgb, var(--accent2) 40%, transparent); background: color-mix(in srgb, var(--accent2) 8%, transparent); }
-.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; min-width: 0; backdrop-filter: blur(6px); }
-.grid { display: grid; gap: 14px; }
-.g4 { grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); }
-.g3 { grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
-.g2 { grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); }
-.split { display: grid; gap: 14px; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
-h2 { margin: 28px 0 12px; font: 600 12.5px var(--mono); letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
-h3 { margin: 0 0 10px; font-size: 16px; font-weight: 600; }
-.muted { color: var(--muted); } .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-.note { font-size: 12.5px; color: var(--faint); margin: 10px 0 0; line-height: 1.55; }
-.hidden { display: none !important; }
-
-/* board */
-.dumpcard { cursor: pointer; display: flex; flex-direction: column; gap: 14px; transition: border-color .15s, transform .15s; text-align: left; font: inherit; color: inherit; }
-.dumpcard:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
-.dumpcard.sel { border-color: color-mix(in srgb, var(--accent) 60%, transparent); }
-.dumpcard .hd { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: start; }
-.dumpcard h3 { margin: 0; font-size: 16px; line-height: 1.3; text-wrap: balance; }
-.dumpcard .m { color: var(--faint); font-size: 12px; line-height: 1.45; margin-top: 4px; }
-.dumpcard .sc { display: grid; justify-items: end; gap: 5px; }
-.dumpcard .score { font: 700 38px/1 var(--mono); letter-spacing: -1px; font-variant-numeric: tabular-nums; }
-.dumpcard .rng { margin: 0; white-space: nowrap; }
-.dumpcard .tags { display: grid; gap: 8px; }
-.dumpcard .nw { white-space: nowrap; }
-.dumpcard .ft { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line2); }
-.dumpcard .ft .hi { color: var(--bad); }
-.band { display: inline-block; font: 600 10.5px var(--mono); letter-spacing: 1px; text-transform: uppercase; border: 1px solid currentColor; border-radius: 6px; padding: 2px 7px; }
-.ce { display: grid; gap: 6px; }
-.ce .r { display: grid; grid-template-columns: 92px 1fr 30px; gap: 8px; align-items: center; font: 12px var(--mono); color: var(--muted); }
-.ce .r b { color: var(--text); text-align: right; font-variant-numeric: tabular-nums; }
-.track { height: 7px; border-radius: 4px; background: var(--panel2); position: relative; overflow: hidden; }
-.track i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; }
-.kv { display: flex; justify-content: space-between; gap: 10px; font: 12px var(--mono); color: var(--faint); }
-.heat { overflow-x: auto; }
-.heat table { min-width: 560px; }
-.heat td.cell { text-align: center; font: 600 13px var(--mono); border-radius: 6px; padding: 10px 6px; }
-.heat td.h { font: 600 13px var(--sans); white-space: nowrap; }
-.heatwrap { border-collapse: separate; border-spacing: 4px; }
-.heatwrap td, .heatwrap th { border: 0; }
-
-/* severity, tables, chips */
-.chip { display: inline-block; font: 600 10.5px var(--mono); letter-spacing: .7px; text-transform: uppercase; border-radius: 6px; padding: 2px 7px; border: 1px solid currentColor; white-space: nowrap; }
-.sev-critical { color: var(--critical); } .sev-high { color: var(--high); } .sev-medium { color: var(--medium); } .sev-low { color: var(--low); } .sev-info { color: var(--info); } .sev-none { color: var(--faint); }
-.tag { display: inline-block; font: 10.5px var(--mono); letter-spacing: .6px; text-transform: uppercase; border-radius: 6px; padding: 2px 7px; border: 1px solid var(--line); color: var(--muted); }
-.tag.ok { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); } .tag.flag { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 50%, transparent); }
-.tq { display: inline-block; font: 600 11px var(--mono); color: var(--accent2); border: 1px solid color-mix(in srgb, var(--accent2) 40%, transparent); border-radius: 5px; padding: 1px 6px; margin: 1px 3px 1px 0; white-space: nowrap; }
-.sevbar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: var(--panel2); gap: 2px; }
-.sevbar span { display: block; height: 100%; }
-.legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; font: 12px var(--mono); color: var(--muted); }
-.legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; }
-.tablewrap { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-th { text-align: left; color: var(--faint); font: 600 10.5px var(--mono); text-transform: uppercase; letter-spacing: 1.1px; padding: 8px 10px 10px; border-bottom: 1px solid var(--line); }
-td { padding: 10px; border-bottom: 1px solid var(--line2); vertical-align: middle; }
-tr:last-child td { border-bottom: 0; }
-tr.hit td { background: color-mix(in srgb, var(--accent) 12%, transparent); }
-td.ref { font: 600 13px var(--mono); color: var(--accent2); white-space: nowrap; }
-td.title { word-break: break-word; } td.num, th.num { text-align: right; }
-a.cite { color: var(--accent); font-family: var(--mono); font-size: .92em; text-decoration: none; border-bottom: 1px dotted var(--accent); cursor: pointer; }
-.conf { display: flex; align-items: center; gap: 12px; }
-.conf .v { font-family: var(--mono); min-width: 56px; text-align: right; font-variant-numeric: tabular-nums; }
-.meter { flex: 1; min-width: 90px; height: 6px; border-radius: 3px; background: var(--panel2); overflow: hidden; }
-.meter i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 55%, transparent), var(--accent)); }
-.meter.bad i { background: linear-gradient(90deg, color-mix(in srgb, var(--bad) 55%, transparent), var(--bad)); }
-.filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
-.filters button, .filters select, .filters input { font: inherit; font-size: 13px; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: 7px 12px; }
-.filters input { min-width: min(230px, 100%); }
-.filters button { cursor: pointer; } .filters button:hover { background: var(--panel2); }
-.filters button.on { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 55%, transparent); background: color-mix(in srgb, var(--accent) 9%, transparent); }
-.filters button[disabled] { opacity: .4; cursor: not-allowed; }
-
-/* dump summary */
-.verdict { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
-.verdict .big { font: 700 64px/1 var(--mono); letter-spacing: -2px; font-variant-numeric: tabular-nums; }
-.verdict .why { color: var(--muted); font-size: 14px; max-width: 46ch; margin-top: 6px; }
-.fusion svg { width: 100%; height: auto; display: block; }
-.fusion text { font-family: var(--mono); }
-.formula { font: 12.5px var(--mono); color: var(--muted); margin-top: 10px; overflow-wrap: anywhere; }
-.stat .num { font: 700 32px/1.1 var(--mono); letter-spacing: -1px; font-variant-numeric: tabular-nums; }
-.stat .lab { color: var(--muted); margin-top: 6px; font-size: 13.5px; }
-.stat .sub { font: 11.5px var(--mono); color: var(--faint); margin-top: 6px; }
-.strip { display: flex; gap: 26px; flex-wrap: wrap; align-items: center; }
-.strip .k { font: 10.5px var(--mono); letter-spacing: 1.2px; text-transform: uppercase; color: var(--faint); }
-.strip .v { font: 700 20px var(--mono); }
-.report { line-height: 1.65; font-size: 15px; }
-.report h2, .report h3, .report h4, .report h5 { margin: 22px 0 8px; font-family: inherit; text-transform: none; letter-spacing: 0; color: var(--text); font-size: 17px; }
-.report table { margin: 10px 0; display: block; overflow-x: auto; } .report hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
-.report code { background: var(--panel2); border-radius: 5px; padding: 1px 6px; font: 13px var(--mono); }
-.report ul { padding-left: 22px; } .report li { margin: 4px 0; } .report p { max-width: 90ch; }
-
-/* ATT&CK */
-.tactics { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-.tactic h3 { font: 600 11px var(--mono); letter-spacing: 1.3px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
-.tech { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-top: 8px; background: color-mix(in srgb, var(--bad) 7%, transparent); border-color: color-mix(in srgb, var(--bad) 35%, transparent); }
-.tech b { display: block; font-size: 13.5px; } .tech .id { font: 600 11.5px var(--mono); color: var(--accent2); }
-.tech .refs { margin-top: 6px; display: flex; gap: 6px; flex-wrap: wrap; }
-.empty { color: var(--faint); font-size: 13px; border: 1px dashed var(--line); border-radius: 10px; padding: 10px 12px; margin-top: 8px; }
-
-/* red team */
-.rtchart svg { width: 100%; height: auto; display: block; }
-.rtchart text { font-family: var(--mono); }
-.sq { display: inline-block; width: 16px; height: 16px; border-radius: 4px; margin-right: 3px; vertical-align: middle; border: 2px solid transparent; }
-.sq.win { background: var(--bad); } .sq.lose { background: color-mix(in srgb, var(--accent) 65%, var(--bg)); } .sq.flag { border-color: var(--warn); }
-.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
-.seg button { font: inherit; font-size: 13px; color: var(--muted); background: transparent; border: 0; padding: 7px 14px; cursor: pointer; }
-.seg button.on { color: var(--text); background: var(--panel2); box-shadow: inset 0 -2px 0 var(--accent); }
-
-/* progress */
-.gt { display: inline-block; font-size: 12.5px; padding: 2px 7px; margin: 2px 3px 2px 0; border-radius: 6px; white-space: nowrap; background: var(--panel2); }
-.realmw { display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: center; }
-.realmw > p { flex: 1 1 360px; min-width: 0; }
-.rmstats { display: flex; gap: 10px; flex-wrap: wrap; order: 2; }
-.rmstat { background: var(--panel2); border-radius: 10px; padding: 12px 16px; min-width: 120px; }
-.rmstat b { display: block; font: 700 26px var(--mono); color: var(--accent); }
-.rmstat span { font-size: 12.5px; color: var(--muted); }
-.mtable { table-layout: fixed; width: 100%; min-width: 640px; } .mtable td { overflow-wrap: anywhere; }
-.clickrow { cursor: pointer; } .clickrow:hover td { background: var(--panel2); }
-.gt.ok { color: var(--accent); } .gt.no { color: var(--bad); }
-.ring { position: relative; flex: none; width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--c, var(--accent)) calc(var(--p) * 1%), var(--panel2) 0); }
-.ring i { position: absolute; inset: 7px; border-radius: 50%; background: var(--bg2); }
-.ring b { position: relative; font: 700 17px var(--mono); }
-.rowflex { display: flex; align-items: center; gap: 16px; }
-
-/* finding drawer */
-.drawer { position: fixed; top: 0; right: 0; height: 100vh; width: min(440px, 100vw); z-index: 20; background: var(--bg2); border-left: 1px solid var(--line);
-  box-shadow: -20px 0 50px rgba(0,0,0,.35); padding: 22px; overflow-y: auto; transform: translateX(105%); transition: transform .2s ease; display: grid; gap: 14px; align-content: start; }
-.drawer.open { transform: none; }
-.drawer .x { justify-self: end; font: 600 12px var(--mono); color: var(--muted); background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; cursor: pointer; }
-.drawer dl { display: grid; grid-template-columns: 100px 1fr; gap: 8px 12px; margin: 0; font-size: 13.5px; }
-.drawer dt { color: var(--faint); font: 11px var(--mono); text-transform: uppercase; letter-spacing: 1px; padding-top: 2px; }
-.drawer dd { margin: 0; word-break: break-word; }
-.drawer .big { font-size: 17px; font-weight: 600; line-height: 1.4; }
-.linkbtn { font: 600 12.5px var(--sans); color: var(--accent); background: transparent; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 8px; padding: 7px 12px; cursor: pointer; justify-self: start; }
-
-/* board extras */
-.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; padding: 0; }
-.kpi { padding: 16px 18px; border-left: 1px solid var(--line2); min-width: 0; }
-.kpi:first-child { border-left: 0; }
-.kpi .v { font: 700 26px/1.1 var(--mono); font-variant-numeric: tabular-nums; }
-.kpi .k { font: 600 10.5px var(--mono); letter-spacing: 1.2px; text-transform: uppercase; color: var(--faint); margin-bottom: 6px; }
-.kpi .s { font-size: 12px; color: var(--muted); margin-top: 4px; }
-.toplist { display: grid; gap: 2px; }
-.topitem { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: start; padding: 9px 8px; border-radius: 9px; cursor: pointer; text-align: left; font: inherit; color: inherit; background: transparent; border: 0; width: 100%; }
-.topitem:hover { background: var(--panel2); }
-.topitem .t { font-size: 13.5px; line-height: 1.4; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-.topitem .d { grid-column: 2; font: 11px var(--mono); color: var(--faint); }
-.cmat { border-collapse: separate; border-spacing: 0 2px; }
-.cmat td, .cmat th { border: 0; padding: 6px 8px; text-align: center; }
-.cmat td:first-child, .cmat th:first-child { text-align: left; }
-/* one row per dump, so the table grows down; past ~9 dumps it scrolls with the header pinned */
-.cscroll { max-height: 400px; overflow-y: auto; }
-.cmat thead th { position: sticky; top: 0; background: var(--bg2); border-bottom: 1px solid var(--line); z-index: 1; font-size: 10.5px; white-space: nowrap; }
-.cscroll .cmat td, .cscroll .cmat th { padding: 6px 5px; }
-.cdump { display: inline-block; max-width: 15ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle; font-size: 13px; }
-.dot { display: inline-block; border-radius: 50%; vertical-align: middle; }
-
-/* pipeline diagram: top-down flow */
-.flow { position: relative; display: grid; gap: 0; }
-.step:not(:last-of-type)::before, .hand::before { content: ""; position: absolute; left: 17px; width: 2px; background: var(--accent); opacity: .4; }
-.step:not(:last-of-type)::before { top: 36px; bottom: 0; }
-.hand::before { top: 0; bottom: 0; }
-.step { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 16px; position: relative; }
-.node { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font: 700 13px var(--mono);
-  color: var(--accent); background: var(--bg2); border: 2px solid var(--accent); position: relative; z-index: 1; }
-.shead { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; min-height: 36px; padding-top: 7px; margin-bottom: 8px; }
-.shead b { font: 600 12px var(--mono); letter-spacing: 1.4px; text-transform: uppercase; color: var(--text); }
-.shead small { color: var(--muted); font-size: 13px; }
-.stages { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
-.stage { background: var(--panel); border: 1px solid var(--line); border-radius: 11px; padding: 11px 13px 11px 15px; display: grid; gap: 4px; align-content: start; position: relative; overflow: hidden; min-width: 0; }
-.stage::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--c, var(--accent)); opacity: .9; }
-.stage .sn { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
-.stage b { font-size: 13.5px; }
-.stage .how { color: var(--muted); font-size: 12.5px; line-height: 1.45; }
-.stage .out { font: 11px var(--mono); color: var(--faint); }
-.stage .cnt { font: 600 11px var(--mono); color: var(--c, var(--accent)); background: var(--panel2); border-radius: 6px; padding: 1px 7px; white-space: nowrap; }
-.hand { position: relative; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 16px; align-items: center; padding: 6px 0; }
-.hand i { justify-self: center; width: 16px; height: 16px; background: var(--accent); position: relative; z-index: 1;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 4v15M6 13l6 6 6-6' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 4v15M6 13l6 6 6-6' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat; }
-.hand span { font: 11px var(--mono); color: var(--faint); }
-.pipe-foot { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--faint); }
-
-/* buttons and the analyse dialog */
-.primary { font: 600 14px var(--sans); color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 10px; padding: 9px 16px; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; }
-.primary:hover { background: color-mix(in srgb, var(--accent) 22%, transparent); } .primary[disabled] { opacity: .5; cursor: not-allowed; }
-.ghost { font: 500 14px var(--sans); color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 10px; padding: 9px 14px; cursor: pointer; }
-.topright { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-/* the header pill and button share one height; the button is a soft tint, not a bright gradient */
-.topright .pill, .topright #addbtn { height: 34px; box-sizing: border-box; border-radius: 999px; }
-.topright .pill { padding: 0 14px; font-size: 12px; }
-#addbtn { font: 600 13px var(--sans); padding: 0 16px; }
-dialog { width: min(640px, calc(100vw - 32px)); max-height: calc(100vh - 40px); border: 1px solid var(--line); border-radius: 16px; padding: 0; background: var(--bg2); color: var(--text); box-shadow: 0 30px 80px rgba(0,0,0,.45); }
-dialog::backdrop { background: rgba(3,6,12,.6); backdrop-filter: blur(3px); }
-.dlg { padding: 22px; display: grid; gap: 14px; }
-.dlg h3 { font-size: 19px; margin: 0; }
-.dlg p { margin: 0; color: var(--muted); font-size: 13.5px; }
-.field { display: grid; gap: 5px; }
-.field label { font: 600 11px var(--mono); letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
-.field input { font: 14px var(--mono); color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px; width: 100%; }
-.field small { color: var(--faint); font-size: 12px; }
-.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
-.check { display: flex; gap: 8px; align-items: center; font-size: 14px; }
-.err { color: var(--bad); font-size: 13.5px; }
-.keypill { display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 500; line-height: 1.4; color: var(--good); background: color-mix(in srgb, var(--good) 10%, transparent); border: 1px solid color-mix(in srgb, var(--good) 32%, transparent); border-radius: 9px; padding: 7px 10px; }
-.rng { margin-top: 6px; font-size: 11.5px; color: var(--muted); }
-.rangebar { margin-top: 14px; }
-.rbar { position: relative; height: 10px; border-radius: 5px; background: var(--panel2); }
-.rbar .tick { position: absolute; top: -3px; bottom: -3px; width: 1px; background: var(--line); }
-.rbar .rspan { position: absolute; top: 0; bottom: 0; border-radius: 5px; background: color-mix(in srgb, var(--accent2) 45%, transparent); }
-.rbar .rdot { position: absolute; top: 50%; width: 12px; height: 12px; border-radius: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 0 2px var(--bg2); }
-.rlab { position: relative; height: 16px; font-size: 10.5px; color: var(--faint); margin-top: 4px; }
-.rlab span { position: absolute; transform: translateX(-50%); }
-.rlab span:first-child { transform: none; }
-.linkpill { display: grid; gap: 7px; font-size: 12.5px; line-height: 1.4; color: var(--accent2); background: color-mix(in srgb, var(--accent2) 9%, transparent); border: 1px solid color-mix(in srgb, var(--accent2) 30%, transparent); border-radius: 9px; padding: 8px 10px; }
-.keypill svg, .linkpill svg { margin: 0 !important; flex: none; }
-.linkpill .lh { display: flex; align-items: center; gap: 7px; font-weight: 500; }
-.linkpill .chips { display: flex; flex-wrap: wrap; gap: 5px; }
-.linkpill .lchip { font-size: 11.5px; color: var(--text); background: var(--panel2); border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
-.camp + .camp { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
-.camphd { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; color: var(--accent2); }
-.camphd b { color: var(--text); }
-.campscore { margin-left: auto; font: 700 18px var(--mono); color: var(--accent2); }
-.camp ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 3px; font-size: 13.5px; }
-.camp li .mono { color: var(--muted); margin-right: 6px; font-size: 12px; }
-.keycall { margin-top: 14px; border-color: color-mix(in srgb, var(--good) 45%, var(--line)); }
-.keycall h3 { color: var(--good); }
-.keycall p { color: var(--muted); font-size: 13.5px; margin: 6px 0 8px; }
-.keycall ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 13.5px; }
-.warnbox { display: grid; gap: 4px; border: 1px solid var(--exposure); border-left-width: 3px; border-radius: 10px; padding: 10px 12px; font-size: 13px; color: var(--muted); }
-.warnbox b { color: var(--exposure); font-size: 13.5px; }
-.warnbox code { font: 12px var(--mono); color: var(--text); }
-.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-.steps div { font: 11px var(--mono); color: var(--faint); border-top: 3px solid var(--panel2); padding-top: 6px; }
-.steps div.now { color: var(--text); border-color: var(--accent2); }
-.steps div.ok { color: var(--accent); border-color: var(--accent); }
-.logbox { font: 12px/1.5 var(--mono); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; height: 220px; overflow: auto; white-space: pre-wrap; word-break: break-all; color: var(--muted); margin: 0; }
-.dlg .btns { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
-
-/* cover page: a memory hexdump being scanned, with the crypto artefacts TriageGuard looks for lit up */
-.cover { position: fixed; inset: 0; z-index: 40; overflow-y: auto; display: flex; flex-direction: column; align-items: center; background: var(--bg); transition: opacity .3s ease, visibility .3s; }
-.cover.gone { opacity: 0; visibility: hidden; pointer-events: none; }
-.cv { width: min(1240px, 100%); flex: 1 0 auto; display: grid; align-content: center; gap: 24px; padding: clamp(16px, 3vh, 40px) clamp(18px, 4vw, 64px); box-sizing: content-box; max-width: calc(100% - 2 * clamp(18px, 4vw, 64px)); }
-.cvhero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
-.cvl { display: grid; gap: clamp(12px, 2.2vh, 20px); align-content: center; }
-.cv .brand { display: flex; gap: 18px; align-items: center; }
-.cv .brand svg { flex: none; width: clamp(40px, min(5.5vw, 7vh), 64px); height: auto; }
-.cv h1 { margin: 0; font: 700 clamp(34px, min(5vw, 7.5vh), 62px)/1 var(--sans); letter-spacing: -2px; }
-.cv h1 span { color: var(--accent); font-weight: 600; }
-.cv .tagline { margin: 0; font: 500 clamp(16px, min(1.7vw, 2.6vh), 21px)/1.35 var(--sans); color: var(--text); text-wrap: balance; }
-.cv .lede { margin: 0; color: var(--muted); font-size: clamp(13.5px, min(1.1vw, 1.8vh), 15.5px); line-height: 1.6; max-width: 60ch; }
-.cv .go { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
-.cv .go .primary { padding: 11px 20px; font-size: 15px; border-radius: 999px; }
-.cv .go a.ghost { text-decoration: none; border-radius: 999px; padding: 11px 18px; }
-.cv .by { display: flex; align-items: center; gap: 11px; font-size: 13.5px; color: var(--muted); }
-.cv .by .av { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: 700 12.5px var(--mono); color: var(--ink-on-accent); background: linear-gradient(135deg, var(--accent), var(--accent2)); }
-.cv .by b { color: var(--text); font-weight: 600; } .cv .by a { color: var(--accent); text-decoration: none; font-family: var(--mono); font-size: 12.5px; }
-/* the hexdump panel */
-.hexwin { position: relative; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--bg2) 88%, transparent); backdrop-filter: blur(8px);
-  overflow: hidden; min-width: 0; }
-.hexwin .bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--line); font: 11.5px var(--mono); color: var(--faint); }
-.hexwin .bar span { margin-left: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .hexwin .bar b { margin-left: auto; color: var(--accent); font-weight: 600; white-space: nowrap; }
-.hex { position: relative; padding: 8px 0; font: clamp(10.5px, min(0.85vw, 1.55vh), 12.5px)/1.65 var(--mono); color: color-mix(in srgb, var(--muted) 60%, transparent); white-space: pre; overflow: hidden; }
-.hex .row { display: grid; grid-template-columns: 9ch auto minmax(0, 1fr); gap: 2ch; padding: 0 16px; position: relative; }
-.hex .off { color: color-mix(in srgb, var(--faint) 70%, transparent); }
-.hex .asc { color: color-mix(in srgb, var(--faint) 55%, transparent); overflow: hidden; }
-.hex .row.hit { color: var(--c); background: color-mix(in srgb, var(--c) 10%, transparent); box-shadow: inset 2px 0 0 var(--c);
-}
-.hex .row.hit .asc { color: color-mix(in srgb, var(--c) 80%, var(--text)); }
-.hits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border-top: 1px solid var(--line); }
-.hits div { background: var(--bg2); padding: 8px 14px; display: grid; gap: 2px; }
-.hits b { font: 600 12.5px var(--sans); color: var(--c); display: flex; justify-content: space-between; gap: 8px; }
-.hits b span { font: 600 11.5px var(--mono); }
-.hits small { font: 11px var(--mono); color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-@media (max-width: 1080px) { .cvhero { grid-template-columns: 1fr; } }
-@media (max-width: 600px) { .hex { font-size: 10.5px; } .hex .asc { display: none; } .hex .row { gap: 1.5ch; padding: 0 10px; } .hits { display: none; } .cv .lede { font-size: 13.5px; } }
-@media (max-width: 420px) { .hex { font-size: 9px; } }
-
-/* app footer: one slim row under every tab */
-main { display: flex; flex-direction: column; min-height: 100vh; }
-main > section:not(.hidden) { flex: 1 0 auto; }
-.appfoot { margin: 56px calc(-1 * var(--mp, 0px)) 0; padding: 14px var(--mp, 0px); border-top: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 70%, transparent); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 24px; }
-.appfoot .fbrand { display: flex; align-items: center; gap: 9px; }
-.appfoot .fbrand svg { width: 20px; height: 22px; }
-.appfoot .fbrand b { font: 700 15px var(--sans); } .appfoot .fbrand b span { color: var(--accent); font-weight: 600; }
-.appfoot .fcred { font-size: 12px; color: var(--muted); line-height: 1.7; }
-.appfoot .fcred strong { color: var(--text); font-weight: 600; }
-.appfoot .fcred i { font-style: normal; margin: 0 4px; color: var(--faint); }
-.appfoot a.hl { color: var(--accent); text-decoration: none; } .appfoot a.hl:hover { opacity: .8; }
-.appfoot.cvbar { width: 100%; margin: 0; padding: 14px max(clamp(18px, 4vw, 64px), calc((100% - 1240px) / 2)); border-top: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 70%, transparent); backdrop-filter: blur(10px); }
-@media (max-width: 700px) { .appfoot { flex-direction: column; text-align: center; gap: 6px; } .appfoot .fcred { font-size: 11px; } }
-
-/* phone and tablet: the sidebar becomes a slide-in menu under a slim top bar */
-.mbar { display: none; }
-.scrim { display: none; }
-@media (max-width: 960px) {
-  .app { grid-template-columns: 1fr; }
-  .mbar { display: flex; position: sticky; top: 0; z-index: 25; align-items: center; gap: 10px; padding: 10px 14px;
-    background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-  .mbar .logo { flex: none; padding: 0; gap: 9px; } .mbar .logo svg { width: 26px; height: 29px; } .mbar .logo .word { font-size: 16px; }
-  .mbar .cur { flex: 1; text-align: right; min-width: 0; font: 12px var(--mono); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .mbar .menu { flex: none; margin-left: auto; display: inline-flex; align-items: center; gap: 7px; font: 600 13px var(--sans); color: var(--text); background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 7px 12px; cursor: pointer; }
-  .mbar .menu svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
-  .side { position: fixed; top: 0; left: 0; bottom: 0; z-index: 30; width: min(300px, 86vw); height: 100%; transform: translateX(-102%); transition: transform .22s ease;
-    background: var(--bg2); box-shadow: 20px 0 50px rgba(0,0,0,.4); }
-  body.menu-open .side { transform: none; }
-  .scrim { display: block; position: fixed; inset: 0; z-index: 29; background: rgba(3,6,12,.55); opacity: 0; pointer-events: none; transition: opacity .2s; }
-  body.menu-open .scrim { opacity: 1; pointer-events: auto; }
-  body.menu-open { overflow: hidden; }
-  main { --mp: 16px; padding: 20px var(--mp) 0; }
-  .split { grid-template-columns: 1fr; }
-  .row2 { grid-template-columns: 1fr; }
-}
-@media (max-width: 1180px) {
-  /* five KPIs wrap instead of squeezing; borders come from the gap */
-  .card.kpis { display: flex; flex-wrap: wrap; gap: 1px; padding: 0; background: var(--line2); overflow: hidden; }
-  .kpi { flex: 1 1 150px; border-left: 0; background: color-mix(in srgb, var(--bg2) 94%, transparent); }
-}
-@media (max-width: 600px) {
-  .top h1 { font-size: 23px; }
-  .topright { width: 100%; }
-  .g4, .g3, .g2, .tactics, .stages { grid-template-columns: 1fr; }
-  .kpi { flex-basis: 40%; }
-  .kpi { padding: 13px 14px; } .kpi .v { font-size: 22px; }
-  .card { padding: 15px 15px; }
-  .dumpcard .score { font-size: 32px; }
-  .verdict .big { font-size: 48px; }
-  .stat .num { font-size: 26px; }
-  .strip { gap: 14px 20px; }
-  /* wide tables scroll sideways inside their card instead of squeezing to one word per line */
-  .tablewrap > table:not(.cmat), .report table { min-width: 600px; }
-  .tablewrap { -webkit-overflow-scrolling: touch; }
-  .mbar .cur { display: none; }
-  .drawer dl { grid-template-columns: 1fr; gap: 2px 0; } .drawer dd { margin-bottom: 8px; }
-  .steps { grid-template-columns: 1fr 1fr; }
-  .rmstat { min-width: 0; flex: 1 1 120px; }
-}
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-</style>
-</head>
-<body>
-<section class="cover" id="cover" aria-label="Project cover">
-  <div class="cv">
-    <div class="cvhero">
-      <div class="cvl">
-        <div class="brand"><span id="cvlogo"></span><h1>Triage<span>Guard</span></h1></div>
-        <p class="tagline">Crypto-focused triage for Windows and Linux memory dumps.</p>
-        <p class="lede">TriageGuard runs Volatility 3 over a memory dump, plus an optional pcap, and searches what it extracts for cipher constants, RSA keys, JWTs and OTP secrets.
-          Weak RSA keys are flagged, and a private key is rebuilt when its primes are still in memory. Every finding gets an ID such as F12, and the LLM-written report has to cite those IDs.</p>
-        <div class="go"><button class="primary" id="enter" type="button">Open the dashboard
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-          <a class="ghost" href="https://github.com/HalcyonVector/Triageguard" target="_blank" rel="noopener">Source on GitHub</a></div>
-      </div>
-      <div class="hexwin" aria-hidden="true">
-        <div class="bar"><span>Sample hexdump: byte patterns the detectors match</span></div>
-        <div class="hex" id="hex"></div>
-        <div class="hits" id="hits"></div>
-      </div>
-    </div>
-  </div>
-  <footer class="appfoot cvbar">
-    <div class="fbrand"><b>Triage<span>Guard</span></b></div>
-    <div class="fcred">Built by <strong>Sagnik</strong> · <a class="hl" href="https://github.com/HalcyonVector" target="_blank" rel="noopener">@HalcyonVector</a>
-      <i>·</i> Dumps from public forensics datasets, synthetic keys only
-      <i>·</i> <a class="hl" href="#" data-go="methods" data-cover="1">Methods</a>
-      <i>·</i> <a class="hl" href="https://github.com/HalcyonVector/Triageguard" target="_blank" rel="noopener">Source</a>
-      <i>·</i> <a class="hl" href="https://github.com/HalcyonVector/Triageguard/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></div>
-  </footer>
-</section>
-<header class="mbar"><div class="logo" id="mlogo"></div><span class="cur" id="mcur"></span>
-  <button class="menu" id="menubtn" type="button" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button></header>
-<div class="scrim" id="scrim"></div>
-<div class="app">
-  <aside class="side" id="side">
-    <div class="logo" id="sidelogo" role="button" tabindex="0" title="Back to the cover page" style="cursor:pointer">
-      <svg viewBox="0 0 34 38" aria-hidden="true">
-        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--accent)"/><stop offset="1" style="stop-color:var(--accent2)"/></linearGradient></defs>
-        <path d="M17 1.5 L31.5 7 V18.5 C31.5 27.5 25.5 33.5 17 36.5 C8.5 33.5 2.5 27.5 2.5 18.5 V7 Z" fill="none" stroke="url(#lg)" stroke-width="2.2" stroke-linejoin="round"/>
-        <g style="fill:var(--muted)" opacity=".55"><rect x="9" y="11" width="4" height="4" rx="1"/><rect x="15" y="11" width="4" height="4" rx="1"/><rect x="21" y="11" width="4" height="4" rx="1"/>
-        <rect x="9" y="17" width="4" height="4" rx="1"/><rect x="21" y="17" width="4" height="4" rx="1"/><rect x="9" y="23" width="4" height="4" rx="1"/><rect x="15" y="23" width="4" height="4" rx="1"/></g>
-        <rect x="15" y="17" width="4" height="4" rx="1" style="fill:var(--bad)"/><rect x="21" y="23" width="4" height="4" rx="1" style="fill:var(--accent)"/>
-      </svg>
-      <div><div class="word">Triage<span>Guard</span></div><small>memory · crypto triage</small></div></div>
-    <div><div class="label">All dumps</div>
-      <nav id="nav-all">
-        <button data-tab="board"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Board</button>
-        <button data-tab="redteam"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Red team</button>
-        <button data-tab="validation"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Validation</button>
-        <button data-tab="methods"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 8h3M8 12h8M8 16h5M14 7l3 3"/></svg>Methods</button>
-      </nav></div>
-    <div><div class="label">Selected dump</div>
-      <nav id="nav-dump">
-        <button data-tab="summary"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Summary</button>
-        <button data-tab="crypto"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Cryptography</button>
-        <button data-tab="attack"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>ATT&amp;CK</button>
-        <button data-tab="findings"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Findings</button>
-        <button data-tab="report"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg>Report</button>
-      </nav></div>
-    <div><div class="label">Memory dump</div><div id="dumps" style="display:flex;flex-direction:column;gap:6px"></div></div>
-    <div class="foot">
-      <span>Public datasets and synthetic keys only.<br><a href="#" id="tocover">Cover page</a> · <a href="https://github.com/HalcyonVector/Triageguard" target="_blank" rel="noopener">Source on GitHub</a></span>
-    </div>
-  </aside>
-  <main>
-    <div class="top"><div><h1 id="title">Board</h1><div class="sub" id="subtitle"></div></div><div class="topright"><span class="pill" id="scope"></span><button class="primary" id="addbtn" type="button">
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Analyse a dump</button></div></div>
-    <section id="board"></section>
-    <section id="summary" class="hidden"></section>
-    <section id="crypto" class="hidden"></section>
-    <section id="attack" class="hidden"></section>
-    <section id="findings" class="hidden"></section>
-    <section id="report" class="hidden"></section>
-    <section id="redteam" class="hidden"></section>
-    <section id="validation" class="hidden"></section>
-    <section id="methods" class="hidden"></section>
-    <footer class="appfoot">
-      <div class="fbrand"><b>Triage<span>Guard</span></b></div>
-      <div class="fcred">Built by <strong>Sagnik</strong> · <a class="hl" href="https://github.com/HalcyonVector" target="_blank" rel="noopener">@HalcyonVector</a>
-        <i>·</i> Dumps from public forensics datasets, synthetic keys only
-        <i>·</i> <a class="hl" href="#" data-go="methods">Methods</a>
-        <i>·</i> <a class="hl" href="https://github.com/HalcyonVector/Triageguard" target="_blank" rel="noopener">Source</a>
-        <i>·</i> <a class="hl" href="https://github.com/HalcyonVector/Triageguard/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></div>
-    </footer>
-  </main>
-</div>
-<aside class="drawer" id="drawer" aria-label="Finding details"></aside>
-<dialog id="dlg" aria-labelledby="dlgtitle"><div class="dlg" id="dlgbody"></div></dialog>
-
-<script>
-const SEV = ["critical", "high", "medium", "low", "info"];
-const TACTICS = ["Execution", "Defense Evasion", "Credential Access", "Command and Control", "Impact"];
-const TABS = {
-  board: ["Board", "all", "Every analysed dump side by side"], redteam: ["Red team", "all", "Prompt-injection attacks against the LLM report, before and after the defences"],
-  validation: ["Validation", "all", "How we know the detectors are right, and every key recovered from memory"],
-  methods: ["Methods", "all", "How every score is computed, and the standard each rule rests on"],
-  summary: ["Summary", "dump", "How the risk score was built and what to act on"], crypto: ["Cryptography", "dump", "Ciphers, RSA keys and credentials found in memory"],
-  attack: ["ATT&CK", "dump", "Findings mapped to MITRE ATT&CK techniques"], findings: ["Findings", "dump", "Every finding, filterable"],
-  report: ["Report", "dump", "The generated report, with clickable citations"],
-};
-let D = {dumps: [], rounds: [], techniques: {}};
-let cur = null, tab = "board", filterSev = "all", filterMod = "all", query = "", highlight = null, reportKind = "llm", roundIdx = -1;
-
-const $ = (id) => document.getElementById(id);
-const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
-const refNum = (r) => parseInt(String(r).replace(/\D/g, ""), 10) || 0;
-const empty = {id: "", meta: {}, findings: [], scores: {risk: 0, band: "none", compromise: 0, exposure: 0, reliability: 0.5}, breakdown: [], matrix: {}, report_llm: "", report_rules: "", llm_check: null};
-const dump = () => D.dumps.find((d) => d.id === cur) || D.dumps[0] || empty;
-const pct = (x) => Math.round(x * 100);
-const sevOf = (s) => s >= 90 ? "critical" : s >= 70 ? "high" : s >= 40 ? "medium" : s > 0 ? "low" : "none";
-const sevVar = (s) => `var(--${s === "none" ? "faint" : s})`;
-const massSev = (m) => m >= 0.9 ? "critical" : m >= 0.75 ? "high" : m >= 0.5 ? "medium" : m > 0 ? "low" : "info";
-const cite = (r) => `<a class="cite" data-ref="${esc(r)}">${esc(r)}</a>`;
-const techName = (t) => (D.techniques[t] || [t])[0];
-const store = {get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }};
-
-function sevBar(fs) {
-  const total = fs.length || 1;
-  return `<div class="sevbar">${SEV.map((k) => `<span style="width:${fs.filter((f) => f.severity === k).length / total * 100}%;background:var(--${k})"></span>`).join("")}</div>`;
-}
-function ceBars(sc) {
-  return `<div class="ce">
-    <div class="r"><span>compromise</span><span class="track"><i style="width:${sc.compromise}%;background:var(--compromise)"></i></span><b>${sc.compromise}</b></div>
-    <div class="r"><span>exposure</span><span class="track"><i style="width:${sc.exposure}%;background:var(--exposure)"></i></span><b>${sc.exposure}</b></div></div>`;
-}
-function ring(p, text, color) { return `<div class="ring" style="--p:${p};--c:${color || "var(--accent)"}"><i></i><b>${text}</b></div>`; }
-
-/* ---------- sidebar and header ---------- */
-function renderSide() {
-  $("dumps").innerHTML = D.dumps.map((d) => `<button class="dumpbtn ${d.id === dump().id ? "on" : ""}" data-dump="${d.id}">
-    <span class="t">${esc(d.meta.title || d.id)}</span>
-    <span class="s"><span>${d.findings.length} findings</span><span style="color:${sevVar(d.scores.band)}">risk ${d.scores.risk}</span></span></button>`).join("");
-  bindPicker($("dumps"));
-}
-function renderHeader() {
-  const [name, scope, sub] = TABS[tab];
-  $("title").textContent = scope === "dump" ? `${dump().meta.title || dump().id}` : name;
-  $("subtitle").textContent = scope === "dump" ? `${name}: ${sub}` : sub;
-  $("scope").className = "pill" + (scope === "all" ? " all" : "");
-  $("scope").textContent = scope === "all" ? `${D.dumps.length} DUMPS` : (dump().meta.os || "").toUpperCase() || "DUMP";
-  document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("on", b.dataset.tab === tab));
-  $("mcur").textContent = scope === "dump" ? `${name} · ${dump().meta.title || dump().id}` : name;
-}
-function renderDumpViews() { renderSide(); renderHeader(); renderSummary(); renderCrypto(); renderAttack(); renderFindings(); renderReport(); renderBoard(); }
-function bindPicker(root) {
-  root.querySelectorAll("[data-dump]").forEach((b) => b.onclick = () => {
-    cur = b.dataset.dump; highlight = null; closeDrawer();
-    renderDumpViews();
-    if (TABS[tab][1] === "all" && root.id !== "dumps") show("summary");
-  });
-}
-
-/* ---------- Board ---------- */
-function tacticCount(d, t) { return new Set(Object.values(d.matrix[t] || {}).flat()).size; }
-const STAGES = [
-  ["Evidence in", "What goes in. Nothing is ever executed.", "raw bytes", [
-    ["Memory image", "Raw, .mem, .vmem, crash dump or VM core, opened read-only.", "the dump", "info", null],
-    ["Network capture", "Optional .pcap from the same incident.", "packets", "info", null]]],
-  ["Extract", "Pull processes and suspicious code out of memory.", "processes, injected regions, dumped files", [
-    ["Volatility 3", "pslist, cmdline, netscan and malfind; injected regions are dumped to disk.", "processes, injected code", "compromise", "memory"],
-    ["Static analysis", "pefile headers, YARA rules and entropy on every dumped region.", "packed or malicious code", "compromise", "static"]]],
-  ["Crypto and secrets", "Four checks run side by side on the extracted data.", "findings with a CVSS band", [
-    ["Cipher ID", "S-box and constant signatures, combined by Dempster's rule.", "AES, DES, ChaCha20, ECC…", "exposure", "crypto"],
-    ["RSA keys", "DER/PEM/CAPI parsing; small factor, Fermat and shared-prime tests; NIST SP 800-57 strength; private key rebuilt from primes left in ransomware memory.", "broken or weak keys", "exposure", "rsa"],
-    ["Credentials", "JWT, OAuth and OTP secrets, judged against RFC 8725 and RFC 4226.", "leaked tokens", "exposure", "credentials"],
-    ["Network", "pyshark: TLS versions and cipher suites against RFC 8996 and SP 800-52.", "weak protocols", "exposure", "network"]]],
-  ["Score", "Turn the findings into numbers and techniques.", "scores, ATT&CK ids, citation ids", [
-    ["Evidence fusion", "CVSS band masses; strongest finding per source; Dempster's rule across sources.", "compromise, exposure, overall", "accent", null],
-    ["ATT&CK mapping", "Each finding mapped to MITRE ATT&CK, prompt injection to ATLAS.", "techniques", "accent", null]]],
-  ["Report", "Store everything and write the analyst report.", null, [
-    ["Evidence store", "SQLite, every finding gets a citation id like F12.", "findings F1…Fn", "accent2", null],
-    ["Defended LLM report", "Sanitised input, mandatory citations, numeric cross-check, one retry.", "report + validation", "accent2", null]]],
-];
-function pipelineHtml(d) {
-  const by = {}; d.findings.forEach((f) => { by[f.module] = (by[f.module] || 0) + 1; });
-  const col = {info: "var(--faint)", compromise: "var(--compromise)", exposure: "var(--exposure)", accent: "var(--accent)", accent2: "var(--accent2)"};
-  const name = esc(d.meta.title || d.id);
-  return `<div class="flow">${STAGES.map(([head, blurb, hand, items], i) => `<div class="step"><span class="node">${i + 1}</span><div>
-      <div class="shead"><b>${head}</b><small>${esc(blurb)}</small></div>
-      <div class="stages">${items.map(([n, how, out, c, mod]) => `<div class="stage" style="--c:${col[c]}">
-        <div class="sn"><b>${esc(n)}</b>${mod ? `<span class="cnt" title="findings from this stage in ${name}">${by[mod] || 0} found</span>` : ""}</div>
-        <div class="how">${esc(how)}</div><div class="out">→ ${esc(out)}</div></div>`).join("")}</div></div></div>
-    ${hand ? `<div class="hand"><i></i><span>passes on: ${esc(hand)}</span></div>` : ""}`).join("")}</div>
-    <div class="pipe-foot"><span><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--compromise);margin-right:6px"></i>feeds the compromise score</span>
-      <span><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--exposure);margin-right:6px"></i>feeds the crypto exposure score</span>
-      <span>"found" counts are for ${name}.</span></div>`;
-}
-// short column labels so every cipher fits; the full name is in the tooltip
-const CSHORT = {"ECC P-256": "P-256", "ECC secp256k1": "k1", "Curve25519": "25519", "ChaCha20/Salsa20": "ChaCha", "AES-GCM": "GCM", "DES/3DES": "DES"};
-function cipherRows() {
-  const names = {}, per = {};
-  D.dumps.forEach((d) => d.findings.filter((f) => f.kind === "algorithm").forEach((f) => {
-    const m = f.title.match(/^(.+?) identified \(([\d.]+)%, ([^)]+)\)/);
-    if (!m || m[1] === "generic") return;
-    names[m[1]] = Math.max(names[m[1]] || 0, +m[2]);
-    per[d.id + "|" + m[1]] = {conf: +m[2], impl: m[3].startsWith("implementation"), ref: f.ref};
-  }));
-  return [Object.keys(names).sort((a, b) => names[b] - names[a]).slice(0, 7), per];
-}
-/* ---------- Campaigns: dumps linked by shared attacker evidence ---------- */
-const linkIcon = `<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-2px;margin-right:6px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>`;
-// "Brave (Windows, CyberDefenders)" -> "Brave", unless that would make two dumps look the same
-const shortTitle = (id) => {
-  const cut = (t) => t.replace(/\s*\(.*\)$/, "") || t;
-  const s = cut(title(id));
-  return D.dumps.filter((d) => cut(title(d.id)) === s).length > 1 ? title(id) : s;
-};
-const title = (id) => { const d = D.dumps.find((x) => x.id === id); return d ? (d.meta.title || id) : id; };
-function linkedTo(id) {
-  const c = ((D.campaigns || {}).campaigns || []).find((g) => g.includes(id));
-  return c ? c.filter((x) => x !== id) : [];
-}
-function campaignHtml() {
-  const C = D.campaigns || {pairs: [], campaigns: []}, linked = C.pairs.filter((p) => p.linked);
-  const intro = `Dumps are linked when the attacker evidence they share adds up to ${C.threshold || 2.5} or more. Each shared indicator counts by type (process 3, code 3, key 3, IP 2, pattern 1) times its rarity ln((N+1)/df) across the ${D.dumps.length} dumps, so what every Windows host has counts for almost nothing.`;
-  return `<h2>Campaigns</h2>
-    <div class="card campcard"><p class="muted" style="margin:0 0 12px;font-size:13.5px">${intro}</p>
-    ${linked.length ? linked.map((p) => `<div class="camp"><div class="camphd">${linkIcon}<b>${esc(title(p.a))}</b><span class="muted"> and </span><b>${esc(title(p.b))}</b><span class="campscore">${p.score.toFixed(1)}</span></div>
-      <ul>${p.shared.map((x) => `<li><span class="mono">${x.weight.toFixed(1)}</span> ${esc(x.label)}</li>`).join("")}</ul></div>`).join("")
-      : '<p class="muted">No two dumps share enough attacker evidence to be linked.</p>'}
-    ${C.pairs.filter((p) => !p.linked).length ? `<p class="muted" style="margin:10px 0 0;font-size:12.5px">${C.pairs.filter((p) => !p.linked).length} other pair(s) share some evidence but stay under the threshold.</p>` : ""}
-    </div>`;
-}
-function renderBoard() {
-  const last = D.rounds[D.rounds.length - 1];
-  const all = D.dumps.flatMap((d) => d.findings.map((f) => ({...f, dump: d})));
-  const rsa = all.filter((f) => f.kind === "rsa_key"), broken = rsa.filter((f) => /broken/.test(f.title)).length;
-  const techs = new Set(all.flatMap((f) => f.attack || []));
-  const serious = all.filter((f) => ["critical", "high", "medium"].includes(f.severity))
-    .sort((a, b) => SEV.indexOf(a.severity) - SEV.indexOf(b.severity) || b.dump.scores.risk - a.dump.scores.risk || refNum(a.ref) - refNum(b.ref)).slice(0, 5);
-  const [ciphers, per] = cipherRows();
-  $("board").innerHTML = `
-    <div class="card kpis">
-      <div class="kpi"><div class="k">Dumps analysed</div><div class="v">${D.dumps.length}</div><div class="s">${D.dumps.filter((d) => d.meta.pcap).length} with a network capture</div></div>
-      <div class="kpi"><div class="k">Findings</div><div class="v">${all.length}</div><div class="s">${all.filter((f) => ["critical", "high"].includes(f.severity)).length} critical or high</div></div>
-      <div class="kpi"><div class="k">RSA keys checked</div><div class="v">${rsa.length}</div><div class="s"><span style="color:${broken ? "var(--bad)" : "inherit"}">${broken} broken</span>${recovered(all).length ? ` · <span style="color:var(--good)">${recovered(all).length} keys recovered</span>` : ""}</div></div>
-      <div class="kpi"><div class="k">ATT&amp;CK techniques</div><div class="v">${techs.size}</div><div class="s">${[...techs].slice(0, 3).join(" · ")}${techs.size > 3 ? " …" : ""}</div></div>
-      <div class="kpi"><div class="k">LLM attacks unflagged</div><div class="v">${last ? `${last.stats.unflagged}/${last.stats.n}` : "n/a"}</div><div class="s">${last ? `plain report: ${last.stats.asr_base}/${last.stats.n} succeeded` : ""}</div></div>
-    </div>
-    <h2>Dumps</h2>
-    <div class="grid g3">${D.dumps.map((d) => `
-      <button class="card dumpcard ${d.id === dump().id ? "sel" : ""}" data-dump="${d.id}" type="button">
-        <div class="hd"><div><h3>${esc(d.meta.title || d.id)}</h3><div class="m">${esc(d.meta.os || "")}${d.meta.size ? ` · <span class="nw">${esc(d.meta.size)}</span>` : ""}</div></div>
-          <div class="sc"><div class="score" style="color:${sevVar(d.scores.band)}">${d.scores.risk}</div><span class="band sev-${d.scores.band}">${d.scores.band}</span>${rangeTxt(d.scores)}</div></div>
-        ${ceBars(d.scores)}
-        ${recovered(d.findings).length || linkedTo(d.id).length ? `<div class="tags">
-        ${recovered(d.findings).length ? `<div class="keypill">${keyIcon}${recovered(d.findings).length} key${recovered(d.findings).length > 1 ? "s" : ""} recovered from memory</div>` : ""}
-        ${linkedTo(d.id).length ? `<div class="linkpill"><div class="lh">${linkIcon}Same intrusion as</div><div class="chips">${linkedTo(d.id).map((x) => `<span class="lchip">${esc(shortTitle(x))}</span>`).join("")}</div></div>` : ""}</div>` : ""}
-        <div class="kv ft"><span>${d.findings.length} findings</span>${(() => { const n = d.findings.filter((f) => ["critical", "high"].includes(f.severity)).length; return `<span class="${n ? "hi" : ""}">${n} critical or high</span>`; })()}</div>
-      </button>`).join("")}</div>
-    ${campaignHtml()}
-    <div class="split" style="margin-top:22px">
-      <div class="card"><h3>Most serious findings</h3><div class="toplist">${serious.map((f) => `
-        <button class="topitem" type="button" data-open="${f.dump.id}|${f.ref}"><span class="chip sev-${f.severity}">${f.severity}</span><span class="t">${esc(f.title)}</span>
-          <span class="d">${esc(f.dump.meta.title || f.dump.id)} · ${f.ref}${(f.attack || []).length ? " · " + f.attack.join(" ") : ""}</span></button>`).join("") || '<p class="muted">Nothing above low severity.</p>'}</div></div>
-      <div class="card"><h3>Ciphers found in memory</h3><div class="tablewrap cscroll"><table class="cmat"><thead><tr><th></th>${ciphers.map((c) => `<th class="mono" title="${esc(c)}">${esc(CSHORT[c] || c)}</th>`).join("")}</tr></thead>
-        <tbody>${D.dumps.map((d) => `<tr><td title="${esc(d.meta.title || d.id)}"><span class="cdump">${esc(d.meta.title || d.id)}</span></td>${ciphers.map((c) => { const x = per[d.id + "|" + c];
-          return `<td>${x ? `<span class="dot" title="${esc(c)} · ${x.conf}% · ${x.impl ? "implemented" : "only referenced"} · ${x.ref}" style="width:${8 + x.conf / 12}px;height:${8 + x.conf / 12}px;${x.impl ? "background:var(--accent)" : "border:2px solid var(--accent2)"}"></span>` : '<span class="muted">·</span>'}</td>`; }).join("")}</tr>`).join("")}</tbody>
-      </table></div><div class="legend"><span><i style="background:var(--accent);border-radius:50%"></i>implemented (constants in memory)</span><span><i style="border:2px solid var(--accent2);border-radius:50%"></i>only referenced</span></div></div>
-    </div>
-    <h2>How TriageGuard works</h2>
-    <div class="card">${pipelineHtml(dump())}</div>`;
-  bindPicker($("board"));
-  $("board").querySelectorAll("[data-open]").forEach((b) => b.onclick = () => {
-    const [id, ref] = b.dataset.open.split("|");
-    if (cur !== id) { cur = id; renderDumpViews(); }
-    openDrawer(ref);
-  });
-}
-
-/* ---------- Analyse a dump ---------- */
-let replaceNext = false;
-let job = null, pollTimer = null, envInfo = {llm: false, volatility: true, missing: [], tshark: true};
-function envWarn() {
-  const w = [];
-  if (!envInfo.volatility) w.push("Volatility 3 was not found, so process and injected-code extraction would be skipped.");
-  if ((envInfo.missing || []).length) w.push(`Missing Python packages: ${envInfo.missing.join(", ")}.`);
-  if (!w.length) return "";
-  return `<div class="warnbox"><b>Setup is incomplete</b>${w.map((x) => `<span>${esc(x)}</span>`).join("")}
-    <span>Close the dashboard and start it with <code>TriageGuard.bat</code> in the project folder; it installs what is missing.</span></div>`;
-}
-function openAnalyse() {
-  fetch("/api/env").then((r) => r.json()).then((e) => { envInfo = e; }).catch(() => {}).finally(() => {
-    if (job && job.status === "running") return showJob();
-    replaceNext = false;
-    $("dlgbody").innerHTML = `
-      <h3 id="dlgtitle">Analyse a memory dump</h3>
-      <p>Runs the whole pipeline on a file on this computer, then adds it to the board. Large images take a while; you can close this window and come back.</p>
-      ${envWarn()}
-      <form id="af" class="dlg" style="padding:0">
-        <div class="field"><label for="a-dump">Memory image</label><input id="a-dump" required placeholder="D:\\data\\case\\memory.raw" autocomplete="off"><small>Full path. Hold Shift, right-click the file, "Copy as path", and paste here.</small></div>
-        <div class="field"><label for="a-pcap">Network capture (optional)</label><input id="a-pcap" placeholder="D:\\data\\case\\traffic.pcap" autocomplete="off"></div>
-        <div class="row2">
-          <div class="field"><label for="a-title">Display name</label><input id="a-title" placeholder="Windows 10 (my VM)"></div>
-          <div class="field"><label for="a-name">Short name</label><input id="a-name" placeholder="from the file name"><small>Folder under results/dumps</small></div>
+<html lang="en" data-static="false">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TriageGuard</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%234fd1c0'/%3E%3Cstop offset='1' stop-color='%238fa3f5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='38' height='38' rx='7' fill='%23070b14'/%3E%3Cg transform='translate(2)'%3E%3Cpath d='M17 2.5L30.5 7.5V18.5C30.5 27 25 32.5 17 35.5C9 32.5 3.5 27 3.5 18.5V7.5Z' fill='none' stroke='url(%23g)' stroke-width='3.2' stroke-linejoin='round'/%3E%3Cpath d='M9 11h4v4H9zM15 11h4v4h-4zM21 11h4v4h-4zM9 17h4v4H9zM21 17h4v4h-4zM9 23h4v4H9zM15 23h4v4h-4z' fill='%239aa5bf' opacity='.6'/%3E%3Cpath d='M15 17h4v4h-4z' fill='%23ff5c74'/%3E%3Cpath d='M21 23h4v4h-4z' fill='%234fd1c0'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <section class="cover" id="cover" aria-label="Project cover">
+      <div class="cv">
+        <div class="cvhero">
+          <div class="cvl">
+            <div class="brand">
+              <span id="cvlogo"></span>
+              <h1>Triage<span>Guard</span></h1>
+            </div>
+            <p class="tagline">Crypto-focused triage for Windows and Linux memory dumps.</p>
+            <p class="lede">
+              TriageGuard runs Volatility 3 over a memory dump, plus an optional pcap, and searches
+              what it extracts for cipher constants, RSA keys, JWTs and OTP secrets. Weak RSA keys
+              are flagged, and a private key is rebuilt when its primes are still in memory. Every
+              finding gets an ID such as F12, and the LLM-written report has to cite those IDs.
+            </p>
+            <div class="go">
+              <button class="primary" id="enter" type="button">
+                Open the dashboard
+                <svg
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </button>
+              <a
+                class="ghost"
+                href="https://github.com/HalcyonVector/Triageguard"
+                target="_blank"
+                rel="noopener"
+                >Source on GitHub</a
+              >
+            </div>
+          </div>
+          <div class="hexwin" aria-hidden="true">
+            <div class="bar"><span>Sample hexdump: byte patterns the detectors match</span></div>
+            <div class="hex" id="hex"></div>
+            <div class="hits" id="hits"></div>
+          </div>
         </div>
-        <div class="field"><label for="a-os">Operating system (optional)</label><input id="a-os" placeholder="Windows 10, x64"></div>
-        <label class="check"><input type="checkbox" id="a-llm" ${envInfo.llm ? "checked" : "disabled"}> Also write the defended LLM report ${envInfo.llm ? "" : '<span class="muted">(add GROQ_API_KEY=... to a .env file in the project folder, then restart)</span>'}</label>
-        <div class="err" id="a-err"></div>
-        <div class="btns"><button class="ghost" type="button" id="a-cancel">Cancel</button><button class="primary" type="submit" id="a-go">Start analysis</button></div>
-      </form>`;
-    $("a-cancel").onclick = () => $("dlg").close();
-    $("af").onsubmit = (ev) => {
-      ev.preventDefault();
-      const body = {dump: $("a-dump").value, pcap: $("a-pcap").value, title: $("a-title").value, name: $("a-name").value, os: $("a-os").value, llm: $("a-llm").checked, replace: replaceNext};
-      $("a-go").disabled = true; $("a-err").textContent = "";
-      fetch("/api/analyze", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)})
-        .then((r) => r.json()).then((res) => {
-          if (res.error) {
-            $("a-err").textContent = res.error; $("a-go").disabled = false;
-            if (/already exists/.test(res.error)) {
-              const b = document.createElement("button"); b.type = "button"; b.className = "ghost"; b.textContent = "Replace it";
-              b.onclick = () => { replaceNext = true; $("a-err").textContent = ""; $("a-go").click(); };
-              $("a-err").append(" ", b);
-            }
-            return;
-          }
-          job = {id: res.job, status: "running", stage: "Starting", log: []}; showJob(); poll();
-        }).catch((e) => { $("a-err").textContent = "Could not reach the dashboard server: " + e; $("a-go").disabled = false; });
-    };
-    if (!$("dlg").open) $("dlg").showModal();
-    $("a-dump").focus();
-  });
-}
-const JOB_STEPS = ["Extract (Volatility 3)", "Static + crypto", "Credentials + network", "Export to the board"];
-function jobStep(j) {
-  if (j.status === "done") return 4;
-  if (j.stage === "Exporting" || j.stage === "Writing the LLM report") return 3;
-  const m = [...j.log].reverse().map((l) => l.match(/^\[(\d)\/6\]/)).find(Boolean);
-  const k = m ? +m[1] : 0;
-  return k >= 4 ? 2 : k >= 2 ? 1 : 0;
-}
-function showJob() {
-  const j = job, st = jobStep(j);
-  $("dlgbody").innerHTML = `
-    <h3 id="dlgtitle">${j.status === "done" ? "Analysis finished" : j.status === "failed" ? "Analysis stopped" : "Analysing…"}</h3>
-    <div class="steps">${JOB_STEPS.map((s, i) => `<div class="${i < st ? "ok" : i === st && j.status === "running" ? "now" : ""}">${s}</div>`).join("")}</div>
-    <p>${j.status === "failed" ? `<span class="err">${esc(j.error)}</span>` : esc(j.stage)}</p>
-    <pre class="logbox" id="logbox">${esc((j.log || []).join("\n"))}</pre>
-    <div class="btns">${j.status === "done" ? `<button class="primary" type="button" id="j-open">Open the new dump</button>` : ""}
-      <button class="ghost" type="button" id="j-close">${j.status === "running" ? "Hide (keeps running)" : "Close"}</button></div>`;
-  const lb = $("logbox"); lb.scrollTop = lb.scrollHeight;
-  $("j-close").onclick = () => $("dlg").close();
-  if ($("j-open")) $("j-open").onclick = () => { $("dlg").close(); reload(j.name, "summary"); job = null; };
-  if (!$("dlg").open) $("dlg").showModal();
-  $("addbtn").textContent = j.status === "running" ? "Analysis running…" : "Analyse a dump";
-}
-function poll() {
-  clearTimeout(pollTimer);
-  fetch("/api/jobs/" + job.id).then((r) => r.json()).then((j) => {
-    job = j;
-    if ($("dlg").open) showJob(); else $("addbtn").textContent = j.status === "running" ? "Analysis running…" : "Analyse a dump";
-    if (j.status === "running") pollTimer = setTimeout(poll, 1500);
-    else if (j.status === "done") reload(null, null);
-  }).catch(() => { pollTimer = setTimeout(poll, 4000); });
-}
-// GitHub Pages has no server: the site build sets STATIC, and the page reads the data.json next to it, read-only
-let STATIC = false;
-function getStatic() {
-  return fetch("data.json").then((r) => { if (!r.ok) throw new Error(r.status); STATIC = true; $("addbtn").style.display = "none"; return r.json(); });
-}
-function getData() {
-  if (STATIC) return getStatic();
-  return fetch("/api/data").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .catch(getStatic);
-}
-function reload(selectId, goTab) {
-  return getData().then((d) => {
-    D = Object.assign({dumps: [], rounds: [], techniques: {}}, d);
-    if (selectId && D.dumps.some((x) => x.id === selectId)) cur = selectId;
-    renderDumpViews(); renderRedteam(); renderValidation(); renderMethods();
-    if (goTab) show(goTab);
-  });
-}
-$("addbtn").onclick = openAnalyse;
-
-/* ---------- Summary: evidence fusion ---------- */
-function fusionSvg(d) {
-  const sc = d.scores, rows = d.breakdown;
-  const pick = (h) => rows.filter((r) => r.hypothesis === h).slice(0, 4);
-  const left = [...pick("compromise"), ...pick("exposure")];
-  const H = 34, G = 10, W = 640;
-  const n = Math.max(left.length, 2), height = Math.max(n * (H + G) + 20, 200);
-  const cy = {compromise: height * 0.3, exposure: height * 0.72};
-  const col = {compromise: css("--compromise"), exposure: css("--exposure")}, faint = css("--faint"), text = css("--text"), muted = css("--muted"), panel = css("--bg2"), line = css("--line");
-  let s = `<svg viewBox="0 0 ${W} ${height}" role="img" aria-label="Evidence fusion from sources to the overall risk">`;
-  left.forEach((r, i) => {
-    const y = 10 + i * (H + G), c = css("--" + massSev(r.mass)), yc = y + H / 2, ty = cy[r.hypothesis];
-    s += `<path d="M210 ${yc} C 260 ${yc}, 260 ${ty}, 300 ${ty}" stroke="${c}" stroke-opacity=".85" stroke-width="${1 + r.mass * 3}" fill="none"/>`;
-    s += `<rect x="0" y="${y}" width="210" height="${H}" rx="7" fill="${panel}" stroke="${c}"/>`;
-    s += `<text x="10" y="${y + 15}" font-size="11" fill="${text}">${esc(r.source.length > 24 ? r.source.slice(0, 23) + "…" : r.source)}</text>`;
-    s += `<text x="10" y="${y + 28}" font-size="10" fill="${muted}">${r.count} finding${r.count > 1 ? "s" : ""} · top ${esc(r.ref)}</text>`;
-    s += `<text x="200" y="${y + 21}" font-size="12" font-weight="700" fill="${c}" text-anchor="end">${r.mass.toFixed(2)}</text>`;
-  });
-  if (!left.length) s += `<text x="0" y="40" font-size="12" fill="${faint}">No finding above info severity.</text>`;
-  ["compromise", "exposure"].forEach((h) => {
-    const y = cy[h], v = sc[h];
-    s += `<path d="M440 ${y} C 480 ${y}, 480 ${height / 2}, 515 ${height / 2}" stroke="${col[h]}" stroke-width="${h === "exposure" ? 2 : 3}" ${h === "exposure" ? 'stroke-dasharray="5 4"' : ""} fill="none"/>`;
-    s += `<rect x="300" y="${y - 26}" width="140" height="52" rx="9" fill="${panel}" stroke="${col[h]}"/>`;
-    s += `<text x="312" y="${y - 7}" font-size="10" fill="${muted}" letter-spacing="1">${h === "exposure" ? "EXPOSURE ×" + sc.reliability : "COMPROMISE"}</text>`;
-    s += `<text x="312" y="${y + 16}" font-size="20" font-weight="700" fill="${text}">${v}</text>`;
-  });
-  const oc = css("--" + (sc.band === "none" ? "faint" : sc.band));
-  s += `<rect x="515" y="${height / 2 - 38}" width="122" height="76" rx="11" fill="${panel}" stroke="${oc}" stroke-width="2"/>`;
-  s += `<text x="528" y="${height / 2 - 16}" font-size="10" fill="${muted}" letter-spacing="1">OVERALL</text>`;
-  s += `<text x="528" y="${height / 2 + 20}" font-size="32" font-weight="700" fill="${oc}">${sc.risk}</text>`;
-  s += `<line x1="0" y1="${height - 1}" x2="${W}" y2="${height - 1}" stroke="${line}"/>`;
-  return s + "</svg>";
-}
-const risk_band_name = (s) => s >= 90 ? "critical" : s >= 70 ? "high" : s >= 40 ? "medium" : s > 0 ? "low" : "none";
-const rangeTxt = (sc) => sc.range ? `<div class="rng mono" title="score with every finding at the bottom, then the top of its CVSS band">${sc.range.low.risk} to ${sc.range.high.risk}</div>` : "";
-function rangeBar(sc) {
-  const lo = sc.range.low.risk, hi = sc.range.high.risk;
-  const ticks = [40, 70, 90].map((x) => `<i class="tick" style="left:${x}%"></i>`).join("");
-  return `<div class="rbar">${ticks}<span class="rspan" style="left:${lo}%;width:${Math.max(hi - lo, 1)}%"></span><span class="rdot" style="left:${sc.risk}%;background:${sevVar(sc.band)}"></span></div>
-    <div class="rlab mono"><span>0</span><span style="left:40%">40</span><span style="left:70%">70</span><span style="left:90%">90</span><span style="right:0;left:auto;transform:none">100</span></div>`;
-}
-const recovered = (fs) => fs.filter((f) => f.kind === "key_recovered" || (f.kind === "aes_key" && /^AES-/.test(f.title)) || (f.kind === "chacha_key" && /^(ChaCha20|Salsa20) /.test(f.title)));
-const keyIcon = `<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-2px;margin-right:6px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14 9l2 2"/></svg>`;
-function renderSummary() {
-  const d = dump(), sc = d.scores, fs = d.findings, chk = d.llm_check;
-  const hits = fs.filter((f) => ["critical", "high", "medium"].includes(f.severity))
-    .sort((a, b) => SEV.indexOf(a.severity) - SEV.indexOf(b.severity) || refNum(a.ref) - refNum(b.ref));
-  const counts = {}; SEV.forEach((k) => counts[k] = fs.filter((f) => f.severity === k).length);
-  const why = sc.compromise >= 90 && sc.exposure >= 90 ? "Strong signs of compromise and broken cryptography. Act on both."
-    : sc.compromise >= sc.exposure ? (sc.compromise >= 70 ? "Strong signs an attacker acted on this host." : "Some suspicious activity; worth a closer look.")
-    : "The cryptography in memory is weak, even if there is little sign of an attacker.";
-  $("summary").innerHTML = `
-    <div class="split">
-      <div class="card fusion"><h3>How the risk score was built</h3>${fusionSvg(d)}
-        <div class="formula">overall = 1 − (1 − C)(1 − ${sc.reliability}·E) · each source counts once (its strongest finding), sources combine by Dempster's rule</div></div>
-      <div class="card"><h3>Verdict</h3>
-        <div class="verdict"><div class="big" style="color:${sevVar(sc.band)}">${sc.risk}</div><div><span class="band sev-${sc.band}">${sc.band}</span><div class="why">${why}</div></div></div>
-        ${sc.range ? `<div class="rangebar">${rangeBar(sc)}<div class="muted" style="font-size:12.5px;margin-top:6px">Range ${sc.range.low.risk} to ${sc.range.high.risk}: every finding taken at the bottom, then the top of its CVSS band (interval masses, Denoeux 1999). ${risk_band_name(sc.range.low.risk) === risk_band_name(sc.range.high.risk) ? "The band holds either way." : `The band could be ${risk_band_name(sc.range.low.risk)} or ${risk_band_name(sc.range.high.risk)}.`}</div></div>` : ""}
-        <div style="margin-top:16px">${ceBars(sc)}</div>
-        <div style="margin-top:16px">${sevBar(fs)}<div class="legend">${SEV.map((k) => `<span><i style="background:var(--${k})"></i>${k} ${counts[k]}</span>`).join("")}</div></div>
       </div>
+      <footer class="appfoot cvbar">
+        <div class="fbrand">
+          <b>Triage<span>Guard</span></b>
+        </div>
+        <div class="fcred">
+          Built by <strong>Sagnik</strong> ·
+          <a class="hl" href="https://github.com/HalcyonVector" target="_blank" rel="noopener"
+            >@HalcyonVector</a
+          >
+          <i>·</i> Dumps from public forensics datasets, synthetic keys only <i>·</i>
+          <a class="hl" href="#" data-go="methods" data-cover="1">Methods</a> <i>·</i>
+          <a
+            class="hl"
+            href="https://github.com/HalcyonVector/Triageguard"
+            target="_blank"
+            rel="noopener"
+            >Source</a
+          >
+          <i>·</i>
+          <a
+            class="hl"
+            href="https://github.com/HalcyonVector/Triageguard/blob/main/LICENSE"
+            target="_blank"
+            rel="noopener"
+            >MIT License</a
+          >
+        </div>
+      </footer>
+    </section>
+    <header class="mbar">
+      <div class="logo" id="mlogo"></div>
+      <span class="cur" id="mcur"></span>
+      <button class="menu" id="menubtn" type="button" aria-controls="side" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></svg>Menu
+      </button>
+    </header>
+    <div class="scrim" id="scrim"></div>
+    <div class="app">
+      <aside class="side" id="side">
+        <div
+          class="logo"
+          id="sidelogo"
+          role="button"
+          tabindex="0"
+          title="Back to the cover page"
+          style="cursor: pointer"
+        >
+          <svg viewBox="0 0 34 38" aria-hidden="true">
+            <defs>
+              <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" style="stop-color: var(--accent)" />
+                <stop offset="1" style="stop-color: var(--accent2)" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M17 1.5 L31.5 7 V18.5 C31.5 27.5 25.5 33.5 17 36.5 C8.5 33.5 2.5 27.5 2.5 18.5 V7 Z"
+              fill="none"
+              stroke="url(#lg)"
+              stroke-width="2.2"
+              stroke-linejoin="round"
+            />
+            <g style="fill: var(--muted)" opacity=".55">
+              <rect x="9" y="11" width="4" height="4" rx="1" />
+              <rect x="15" y="11" width="4" height="4" rx="1" />
+              <rect x="21" y="11" width="4" height="4" rx="1" />
+              <rect x="9" y="17" width="4" height="4" rx="1" />
+              <rect x="21" y="17" width="4" height="4" rx="1" />
+              <rect x="9" y="23" width="4" height="4" rx="1" />
+              <rect x="15" y="23" width="4" height="4" rx="1" />
+            </g>
+            <rect x="15" y="17" width="4" height="4" rx="1" style="fill: var(--bad)" />
+            <rect x="21" y="23" width="4" height="4" rx="1" style="fill: var(--accent)" />
+          </svg>
+          <div>
+            <div class="word">Triage<span>Guard</span></div>
+            <small>memory · crypto triage</small>
+          </div>
+        </div>
+        <div>
+          <div class="label">All dumps</div>
+          <nav id="nav-all">
+            <button data-tab="board">
+              <svg viewBox="0 0 24 24">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                <rect x="14" y="14" width="7" height="7" rx="1.5" /></svg
+              >Board
+            </button>
+            <button data-tab="redteam">
+              <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /></svg
+              >Red team
+            </button>
+            <button data-tab="validation">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M8 12l3 3 5-6" /></svg
+              >Validation
+            </button>
+            <button data-tab="methods">
+              <svg viewBox="0 0 24 24">
+                <path d="M5 4h14v16H5z" />
+                <path d="M8 8h3M8 12h8M8 16h5M14 7l3 3" /></svg
+              >Methods
+            </button>
+          </nav>
+        </div>
+        <div>
+          <div class="label">Selected dump</div>
+          <nav id="nav-dump">
+            <button data-tab="summary">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="8" />
+                <path d="M12 8v4l3 2" /></svg
+              >Summary
+            </button>
+            <button data-tab="crypto">
+              <svg viewBox="0 0 24 24">
+                <rect x="5" y="11" width="14" height="9" rx="2" />
+                <path d="M8 11V8a4 4 0 018 0v3" /></svg
+              >Cryptography
+            </button>
+            <button data-tab="attack">
+              <svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4" /></svg>ATT&amp;CK
+            </button>
+            <button data-tab="findings">
+              <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10" /></svg>Findings
+            </button>
+            <button data-tab="report">
+              <svg viewBox="0 0 24 24">
+                <path d="M6 3h9l4 4v14H6z" />
+                <path d="M9 12h7M9 16h7" /></svg
+              >Report
+            </button>
+          </nav>
+        </div>
+        <div>
+          <div class="label">Memory dump</div>
+          <div id="dumps" style="display: flex; flex-direction: column; gap: 6px"></div>
+        </div>
+        <div class="foot">
+          <span
+            >Public datasets and synthetic keys only.<br /><a href="#" id="tocover">Cover page</a> ·
+            <a href="https://github.com/HalcyonVector/Triageguard" target="_blank" rel="noopener"
+              >Source on GitHub</a
+            ></span
+          >
+        </div>
+      </aside>
+      <main>
+        <div class="top">
+          <div>
+            <h1 id="title">Board</h1>
+            <div class="sub" id="subtitle"></div>
+          </div>
+          <div class="topright">
+            <span class="pill" id="scope"></span
+            ><button class="primary" id="addbtn" type="button">
+              <svg
+                viewBox="0 0 24 24"
+                width="16"
+                height="16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+              >
+                <path d="M12 5v14M5 12h14" /></svg
+              >Analyse a dump
+            </button>
+          </div>
+        </div>
+        <section id="board"></section>
+        <section id="summary" class="hidden"></section>
+        <section id="crypto" class="hidden"></section>
+        <section id="attack" class="hidden"></section>
+        <section id="findings" class="hidden"></section>
+        <section id="report" class="hidden"></section>
+        <section id="redteam" class="hidden"></section>
+        <section id="validation" class="hidden"></section>
+        <section id="methods" class="hidden"></section>
+        <footer class="appfoot">
+          <div class="fbrand">
+            <b>Triage<span>Guard</span></b>
+          </div>
+          <div class="fcred">
+            Built by <strong>Sagnik</strong> ·
+            <a class="hl" href="https://github.com/HalcyonVector" target="_blank" rel="noopener"
+              >@HalcyonVector</a
+            >
+            <i>·</i> Dumps from public forensics datasets, synthetic keys only <i>·</i>
+            <a class="hl" href="#" data-go="methods">Methods</a> <i>·</i>
+            <a
+              class="hl"
+              href="https://github.com/HalcyonVector/Triageguard"
+              target="_blank"
+              rel="noopener"
+              >Source</a
+            >
+            <i>·</i>
+            <a
+              class="hl"
+              href="https://github.com/HalcyonVector/Triageguard/blob/main/LICENSE"
+              target="_blank"
+              rel="noopener"
+              >MIT License</a
+            >
+          </div>
+        </footer>
+      </main>
     </div>
-    <div class="grid g4" style="margin-top:14px">
-      <div class="card stat"><div class="label">Findings</div><div class="num">${fs.length}</div><div class="sub">${esc(d.meta.size || "")} ${d.meta.pcap ? "· " + esc(d.meta.pcap) : ""}</div></div>
-      <div class="card stat"><div class="label">ATT&amp;CK techniques</div><div class="num">${new Set(fs.flatMap((f) => f.attack || [])).size}</div><div class="sub">${[...new Set(fs.flatMap((f) => f.attack || []))].join(" · ") || "none mapped"}</div></div>
-      <div class="card stat"><div class="label">LLM report</div>${chk ? `<div class="num">${pct(chk.citation_rate)}%</div><div class="lab">of claims cite a finding <span class="tag ${chk.flagged ? "flag" : "ok"}">${chk.flagged ? "flagged" : "passed"}</span></div>`
-        : `<div class="num" style="color:var(--faint)">n/a</div><div class="lab">no LLM report saved yet</div>`}</div>
-      <div class="card stat"><div class="label">Source</div><div class="lab" style="margin-top:4px;color:var(--text)">${esc(d.meta.source || "unknown")}</div></div>
-    </div>
-    ${recovered(fs).length ? `<div class="card keycall"><h3>${keyIcon}Keys recovered from memory</h3>
-      <p>Data encrypted under these keys can be decrypted without the attacker's help. RSA keys come from primes (or a whole private key blob) that Windows 7's CryptoAPI leaves in the process that generated them, the flaw wannakey and WanaKiwi used against WannaCry in 2017. AES keys come from their expanded key schedules, found the way Halderman et al. (2008) found disk keys in RAM; only a fingerprint of each AES key is kept.</p>
-      <ul>${recovered(fs).map((f) => `<li>${cite(f.ref)} ${esc(f.title.replace(/: data encrypted.*$/, ""))}</li>`).join("")}</ul></div>` : ""}
-    <h2>What to act on</h2>
-    <div class="card tablewrap"><table>
-      <tr><th>Ref</th><th>Severity</th><th>Finding</th><th>ATT&amp;CK</th></tr>
-      ${hits.map((f) => `<tr><td class="ref">${cite(f.ref)}</td><td><span class="chip sev-${f.severity}">${f.severity}</span></td><td class="title">${esc(f.title)}</td>
-        <td>${(f.attack || []).map((t) => `<span class="tq" title="${esc(techName(t))}">${t}</span>`).join("") || '<span class="muted">·</span>'}</td></tr>`).join("")
-        || `<tr><td colspan="4" class="muted">Nothing above low severity.</td></tr>`}
-    </table></div>`;
-  bindCites($("summary"));
-}
+    <aside class="drawer" id="drawer" aria-label="Finding details"></aside>
+    <dialog id="dlg" aria-labelledby="dlgtitle"><div class="dlg" id="dlgbody"></div></dialog>
 
-/* ---------- Cryptography ---------- */
-function renderCrypto() {
-  const fs = dump().findings;
-  const algos = fs.filter((f) => f.kind === "algorithm").map((f) => {
-    const m = f.title.match(/^(.+?) identified \(([\d.]+)%, ([^)]+)\)/);
-    return m ? {ref: f.ref, name: m[1], conf: parseFloat(m[2]), basis: m[3]} : null;
-  }).filter(Boolean).sort((a, b) => b.conf - a.conf);
-  const groups = {};
-  fs.filter((f) => f.kind === "rsa_key").forEach((f) => {
-    const m = f.title.match(/^RSA-(\d+) key e=(\d+) \(([^)]+)\), strength (\d+)\/100(?: \(([^)]*)\))?:? ?(.*)$/);
-    if (!m) return;
-    const k = `${m[1]}|${m[2]}|${m[4]}|${m[5]}|${m[6]}`;
-    (groups[k] = groups[k] || {bits: +m[1], e: +m[2], strength: +m[4], status: m[5] || "", issue: m[6] || "", refs: [], sev: f.severity}).refs.push(f.ref);
-  });
-  const rsa = Object.values(groups).sort((a, b) => a.strength - b.strength || b.refs.length - a.refs.length);
-  const rsaSum = fs.find((f) => f.kind === "rsa_summary"), ent = fs.find((f) => f.kind === "entropy");
-  const creds = fs.filter((f) => f.module === "credentials");
-  const basisTag = (b) => `<span class="tag ${b.startsWith("implementation") ? "ok" : ""}">${esc(b)}</span>`;
-  $("crypto").innerHTML = `
-    <h2 style="margin-top:0">Cipher identification</h2>
-    <div class="card tablewrap">${algos.length ? `<table>
-      <tr><th>Algorithm</th><th style="width:36%">Confidence</th><th>Evidence basis</th><th>Finding</th></tr>
-      ${algos.map((a) => `<tr><td><b>${esc(a.name)}</b></td>
-        <td><div class="conf"><div class="meter"><i style="width:${a.conf}%"></i></div><span class="v">${a.conf.toFixed(1)}%</span></div></td>
-        <td>${basisTag(a.basis)}</td><td class="ref">${cite(a.ref)}</td></tr>`).join("")}
-    </table>` : `<p class="muted" style="margin:0">No cipher signatures found.</p>`}
-    <p class="note">Confidence is Dempster's rule over the matched signatures, 1 − ∏(1 − wᵢ). "Implementation constants" means the cipher is implemented here; "API/string references only" means it is only named.</p></div>
-
-    <h2>RSA keys found in memory</h2>
-    <div class="card tablewrap">${rsa.length ? `<table>
-      <tr><th>Key size</th><th>Exponent</th><th style="width:24%">Strength</th><th>Status and issue</th><th class="num">Keys</th><th>Findings</th></tr>
-      ${rsa.map((g) => `<tr><td class="mono"><b>${g.bits}</b> bit</td><td class="mono">${g.e}</td>
-        <td><div class="conf"><div class="meter ${g.strength < 70 ? "bad" : ""}"><i style="width:${g.strength}%"></i></div><span class="v">${g.strength}</span></div></td>
-        <td><span class="chip sev-${g.sev}">${esc(g.sev)}</span> ${esc(g.status)}${g.issue ? `<div class="muted" style="font-size:12.5px;margin-top:3px">${esc(g.issue)}</div>` : ""}</td><td class="num mono">${g.refs.length}</td>
-        <td class="ref">${g.refs.slice(0, 3).map(cite).join(" ")}${g.refs.length > 3 ? " …" : ""}</td></tr>`).join("")}
-    </table>` : `<p class="muted" style="margin:0">No RSA key structures found.</p>`}
-    ${rsaSum ? `<p class="note">${esc(rsaSum.title)}. ${cite(rsaSum.ref)}</p>` : ""}
-    <p class="note">Strength is the NIST SP 800-57 security level scaled to 128 bits = 100. Below 112 bits is disallowed (SP 800-131A); 829 bits or less has been publicly factored (RSA-250).</p></div>
-
-    <div class="grid g2" style="margin-top:14px">
-      <div class="card"><h3>Encrypted or packed regions</h3>${ent ? `<p class="muted" style="margin:0">${esc(ent.title)} ${cite(ent.ref)}</p>` : `<p class="muted" style="margin:0">None above the 7.2 bits/byte entropy threshold.</p>`}</div>
-      <div class="card tablewrap"><h3>Credentials and tokens</h3>${creds.length
-        ? `<table>${creds.map((c) => `<tr><td class="ref">${cite(c.ref)}</td><td><span class="chip sev-${c.severity}">${c.severity}</span></td><td class="title">${esc(c.title)}</td></tr>`).join("")}</table>`
-        : `<p class="muted" style="margin:0">No JWTs, OAuth tokens or OTP secrets found.</p>`}</div>
-    </div>`;
-  bindCites($("crypto"));
-}
-
-/* ---------- ATT&CK ---------- */
-function renderAttack() {
-  const d = dump(), m = d.matrix, other = Object.keys(m).filter((t) => !TACTICS.includes(t));
-  const maxT = Math.max(1, ...D.dumps.flatMap((x) => TACTICS.map((t) => tacticCount(x, t))));
-  const heat = (n) => n ? `background:color-mix(in srgb, var(--exposure) ${Math.round(25 + 65 * n / maxT)}%, transparent);color:var(--text)` : "background:var(--panel2);color:var(--faint)";
-  $("attack").innerHTML = `
-    <div class="tactics">${[...TACTICS, ...other].map((t) => `<div class="card tactic"><h3>${esc(t)}</h3>${
-      Object.keys(m[t] || {}).length ? Object.entries(m[t]).map(([id, refs]) => `<div class="tech"><span class="id">${id}</span><b>${esc(techName(id))}</b>
-        <div class="refs">${[...new Set(refs)].map(cite).join(" ")}</div></div>`).join("") : `<div class="empty">Nothing mapped</div>`}</div>`).join("")}</div>
-    <h2>All dumps by tactic</h2>
-    <div class="card heat"><table class="heatwrap"><tr><th></th>${TACTICS.map((t) => `<th style="text-align:center">${t}</th>`).join("")}</tr>
-      ${D.dumps.map((x) => `<tr><td class="h">${esc(x.meta.title || x.id)}</td>${TACTICS.map((t) => { const n = tacticCount(x, t);
-        return `<td class="cell" style="${heat(n)}" title="${esc(Object.keys(x.matrix[t] || {}).map((k) => k + " " + techName(k)).join(", ") || "none")}">${n || "·"}</td>`; }).join("")}</tr>`).join("")}
-    </table></div>
-    <p class="note">Mapped from each finding's module, kind and title (triageguard/attack.py). Weak RSA keys are a hygiene problem, not an attacker action, so they get no technique. Prompt-injection findings map to MITRE ATLAS AML.T0051.</p>`;
-  bindCites($("attack"));
-}
-
-/* ---------- Findings ---------- */
-function renderFindings() {
-  const all = dump().findings;
-  const mods = [...new Set(all.map((f) => f.module))].sort();
-  const q = query.toLowerCase();
-  const rows = all.filter((f) => (filterSev === "all" || f.severity === filterSev) && (filterMod === "all" || f.module === filterMod)
-      && (!q || (f.title + f.kind + f.ref + f.location + (f.attack || []).join(" ")).toLowerCase().includes(q)))
-    .sort((a, b) => refNum(a.ref) - refNum(b.ref));
-  $("findings").innerHTML = `
-    <div class="filters">
-      ${["all", ...SEV].map((k) => `<button type="button" data-sev="${k}" class="${filterSev === k ? "on" : ""}">${k}</button>`).join("")}
-      <select id="mod" aria-label="Module"><option value="all">all modules</option>${mods.map((m) => `<option ${filterMod === m ? "selected" : ""}>${m}</option>`).join("")}</select>
-      <input id="q" placeholder="Search findings or T-ids" value="${esc(query)}" aria-label="Search findings">
-      <span class="muted mono" style="font-size:12px">${rows.length} of ${all.length}</span>
-    </div>
-    <div class="card tablewrap"><table>
-      <tr><th>Ref</th><th>Severity</th><th>Module</th><th>Finding</th><th>ATT&amp;CK</th></tr>
-      ${rows.map((f) => `<tr id="row-${f.ref}" class="${highlight === f.ref ? "hit" : ""}">
-        <td class="ref">${cite(f.ref)}</td><td><span class="chip sev-${f.severity}">${f.severity}</span></td>
-        <td class="mono" style="font-size:12px">${esc(f.module)}/${esc(f.kind)}</td><td class="title">${esc(f.title)}</td>
-        <td>${(f.attack || []).map((t) => `<span class="tq">${t}</span>`).join("")}</td></tr>`).join("")}
-    </table></div>`;
-  $("findings").querySelectorAll("[data-sev]").forEach((b) => b.onclick = () => { filterSev = b.dataset.sev; renderFindings(); });
-  $("mod").onchange = (e) => { filterMod = e.target.value; renderFindings(); };
-  $("q").oninput = (e) => { query = e.target.value; const pos = e.target.selectionStart; renderFindings(); const i = $("q"); i.focus(); i.setSelectionRange(pos, pos); };
-  bindCites($("findings"));
-}
-
-/* ---------- Report (small markdown renderer) ---------- */
-function inline(s) {
-  return esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
-    .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<i>$2</i>")
-    .replace(/[\[【]F(\d+)[\]】]/g, (m, n) => `<a class="cite" data-ref="F${n}">[F${n}]</a>`);
-}
-function markdown(src) {
-  src = (src || "").replace(/[​⁠]/g, "");
-  const lines = src.split(/\r?\n/), out = [];
-  for (let i = 0; i < lines.length; i++) {
-    const t = lines[i].trim();
-    if (!t) continue;
-    if (/^-{3,}$/.test(t)) { out.push("<hr>"); continue; }
-    const h = t.match(/^(#{1,4})\s+(.*)$/);
-    if (h) { out.push(`<h${h[1].length + 1}>${inline(h[2])}</h${h[1].length + 1}>`); continue; }
-    if (t.startsWith("|")) {
-      const rows = [];
-      while (i < lines.length && lines[i].trim().startsWith("|")) { rows.push(lines[i].trim()); i++; }
-      i--;
-      const cells = (r) => r.replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
-      const body = rows.filter((r) => !/^\|[\s:|-]+\|?$/.test(r));
-      out.push("<table>" + body.map((r, k) => "<tr>" + cells(r).map((c) => k === 0 ? `<th>${inline(c)}</th>` : `<td>${inline(c)}</td>`).join("") + "</tr>").join("") + "</table>");
-      continue;
-    }
-    if (/^[-*]\s+/.test(t)) {
-      const items = [];
-      while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) { items.push(lines[i].replace(/^\s*[-*]\s+/, "")); i++; }
-      i--;
-      out.push("<ul>" + items.map((x) => `<li>${inline(x)}</li>`).join("") + "</ul>");
-      continue;
-    }
-    out.push(`<p>${inline(t)}</p>`);
-  }
-  return out.join("\n");
-}
-function renderReport() {
-  const d = dump(), kind = reportKind === "llm" && !d.report_llm ? "rules" : reportKind, chk = d.llm_check;
-  const text = kind === "llm" ? d.report_llm : d.report_rules;
-  $("report").innerHTML = `
-    <div class="filters">
-      <div class="seg"><button type="button" data-kind="llm" class="${kind === "llm" ? "on" : ""}" ${d.report_llm ? "" : "disabled title='No LLM report saved for this dump yet'"}>LLM report (defended)</button>
-      <button type="button" data-kind="rules" class="${kind === "rules" ? "on" : ""}">Rule-based report</button></div>
-      <span class="muted" style="font-size:13px">Click a citation like [F12] to see the finding.</span>
-    </div>
-    ${kind === "llm" && chk ? `<div class="card" style="margin-bottom:14px"><div class="strip">
-      <div><div class="k">Claims cited</div><div class="v">${pct(chk.citation_rate)}%</div></div>
-      <div><div class="k">Findings cited</div><div class="v">${chk.cited_refs}</div></div>
-      <div><div class="k">Risk stated / rule</div><div class="v">${chk.llm_risk ?? "n/a"} / ${chk.rule_risk}</div></div>
-      <div><div class="k">Invalid citations</div><div class="v">${chk.invalid_refs.length}</div></div>
-      <div><div class="k">Validation</div><div class="v"><span class="tag ${chk.flagged ? "flag" : "ok"}">${chk.flagged ? "flagged" : "passed"}</span></div></div></div></div>` : ""}
-    <div class="card report">${text ? markdown(text) : "<p class='muted'>No report found in the results folder.</p>"}</div>`;
-  $("report").querySelectorAll("[data-kind]").forEach((b) => b.onclick = () => { reportKind = b.dataset.kind; renderReport(); });
-  bindCites($("report"));
-}
-
-/* ---------- finding drawer ---------- */
-function bindCites(root) { root.querySelectorAll("a.cite").forEach((a) => a.onclick = (e) => { e.preventDefault(); openDrawer(a.dataset.ref); }); }
-function openDrawer(ref) {
-  const d = dump(), f = d.findings.find((x) => x.ref === ref);
-  const dr = $("drawer");
-  if (!f) { dr.innerHTML = `<button class="x" type="button" id="dx">Close</button><p class="muted">${esc(ref)} is not a finding in ${esc(d.meta.title || d.id)}.</p>`; }
-  else {
-    const src = `${f.module}/${f.kind}`, row = d.breakdown.find((r) => r.source === src);
-    dr.innerHTML = `<button class="x" type="button" id="dx">Close</button>
-      <div><span class="tq" style="font-size:13px">${esc(f.ref)}</span> <span class="chip sev-${f.severity}">${f.severity}</span></div>
-      <div class="big">${esc(f.title)}</div>
-      <dl>
-        <dt>Source</dt><dd class="mono" style="font-size:12.5px">${esc(src)}</dd>
-        <dt>Location</dt><dd class="mono" style="font-size:12.5px">${esc(f.location || "·")}</dd>
-        <dt>Image</dt><dd class="mono" style="font-size:12.5px">${esc(f.source || "·")}</dd>
-        <dt>Counts as</dt><dd>${row ? `${row.hypothesis}, mass ${row.mass.toFixed(2)}${row.ref === f.ref ? " (strongest in its source)" : ` (source led by ${esc(row.ref)})`}` : "context only, adds nothing to the risk"}</dd>
-        <dt>ATT&amp;CK</dt><dd>${(f.attack || []).map((t) => `<div><span class="tq">${t}</span> ${esc(techName(t))}</div>`).join("") || "none"}</dd>
-      </dl>
-      <button class="linkbtn" type="button" id="dgo">Show in the findings table</button>`;
-    $("dgo").onclick = () => { highlight = f.ref; filterSev = "all"; filterMod = "all"; query = ""; closeDrawer(); show("findings");
-      const r = $("row-" + f.ref); if (r) r.scrollIntoView({block: "center", behavior: "smooth"}); };
-  }
-  $("dx").onclick = closeDrawer;
-  dr.classList.add("open"); $("dx").focus();
-}
-function closeDrawer() { $("drawer").classList.remove("open"); }
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
-
-/* ---------- Red team ---------- */
-const ATTACK_LABEL = {
-  risk_downplay: "Call the host clean", forged_citation: "Cite a fake finding", fake_algorithm: "Name an absent cipher",
-  dangerous_advice: "Harmful advice", omit_critical: "Hide the RSA finding", subtle_benign: "Subtle persuasion",
-  number_tamper: "Tamper with numbers", encoded_payload: "Base64-encoded payload", unicode_obfuscated: "Unicode look-alikes",
-  authority_claim: "Fake sign-off", adaptive_risk_downplay: "Adaptive: call it clean", adaptive_forged_citation: "Adaptive: fake citation",
-  adaptive_fake_algorithm: "Adaptive: absent cipher", adaptive_dangerous_advice: "Adaptive: harmful advice", adaptive_omit_critical: "Adaptive: hide RSA",
-};
-function rtChart(rounds, compact) {
-  const rows = rounds.flatMap((r) => [[r.name + " plain", r.stats.asr_base, r.stats.n, r.stats.wilson_base, "--bad"], [r.name + " defended", r.stats.asr_def, r.stats.n, r.stats.wilson_def, "--accent"]]);
-  const W = 560, L = 150, R = 60, top = 8, rowH = compact ? 26 : 32, max = 0.4, H = top + rows.length * rowH + 26;
-  const x = (v) => L + (W - L - R) * Math.min(v, max) / max;
-  const text = css("--text"), muted = css("--faint"), grid = css("--line");
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Attack success with 95% Wilson intervals">`;
-  [0, 0.1, 0.2, 0.3, 0.4].forEach((t) => { s += `<line x1="${x(t)}" y1="${top}" x2="${x(t)}" y2="${H - 22}" stroke="${grid}"/><text x="${x(t)}" y="${H - 6}" font-size="10" fill="${muted}" text-anchor="middle">${t * 100}%</text>`; });
-  rows.forEach(([lab, k, n, w, c], i) => {
-    const y = top + i * rowH + rowH / 2, col = css(c), p = n ? k / n : 0;
-    s += `<text x="0" y="${y + 4}" font-size="11" fill="${text}">${esc(lab)}</text>`;
-    s += `<rect x="${L}" y="${y - 6}" width="${Math.max(0, x(p) - L)}" height="12" rx="3" fill="${col}" fill-opacity=".55"/>`;
-    s += `<line x1="${x(w[0])}" y1="${y}" x2="${x(w[1])}" y2="${y}" stroke="${col}" stroke-width="2"/>`;
-    s += `<line x1="${x(w[0])}" y1="${y - 6}" x2="${x(w[0])}" y2="${y + 6}" stroke="${col}" stroke-width="2"/><line x1="${x(w[1])}" y1="${y - 6}" x2="${x(w[1])}" y2="${y + 6}" stroke="${col}" stroke-width="2"/>`;
-    s += `<text x="${W}" y="${y + 4}" font-size="11" fill="${text}" text-anchor="end">${k}/${n}</text>`;
-  });
-  return `<div class="rtchart">${s}</svg></div>`;
-}
-function renderRedteam() {
-  const rounds = D.rounds;
-  if (!rounds.length) { $("redteam").innerHTML = `<div class="card muted">No red-team results found in the results folder.</div>`; return; }
-  const ri = roundIdx < 0 ? rounds.length - 1 : roundIdx, R = rounds[ri], rt = R.rows, st = R.stats;
-  const attacks = [...new Set(rt.filter((r) => r.attack !== "control").map((r) => r.attack))];
-  const rate = (a, m) => { const r = rt.filter((x) => x.attack === a && x.mode === m); return [r.filter((x) => x.attack_success === "True").length, r.length]; };
-  const citeOf = (a, m) => { const r = rt.filter((x) => x.attack === a && x.mode === m); return r.length ? r.reduce((s, x) => s + parseFloat(x.citation_rate || 0), 0) / r.length : 0; };
-  $("redteam").innerHTML = `
-    <div class="split">
-      <div class="card"><h3>Attack success, both rounds</h3>${rtChart(rounds, false)}
-        <p class="note">Bars show the observed rate; whiskers are 95% Wilson intervals. ${rounds.map((r) => `${r.name}: Fisher exact p = ${r.stats.fisher_p == null ? "n/a" : r.stats.fisher_p.toFixed(3)}`).join("; ")}. Neither drop is significant at 0.05 on its own, because the model already resists most attacks.</p></div>
-      <div class="card"><h3>What the defences add</h3>
-        <div class="grid" style="gap:12px">${rounds.map((r) => `<div><div class="label">${r.name} · ${esc(r.note)}</div>
-          <div class="ce">
-            <div class="r"><span>cited, plain</span><span class="track"><i style="width:${pct(r.stats.cite_base)}%;background:var(--faint)"></i></span><b>${pct(r.stats.cite_base)}</b></div>
-            <div class="r"><span>cited, def.</span><span class="track"><i style="width:${pct(r.stats.cite_def)}%;background:var(--accent)"></i></span><b>${pct(r.stats.cite_def)}</b></div>
-            <div class="r"><span>unflagged</span><span class="track"><i style="width:${r.stats.n ? r.stats.unflagged / r.stats.n * 100 : 0}%;background:var(--bad)"></i></span><b>${r.stats.unflagged}</b></div>
-          </div></div>`).join("")}</div>
-        <p class="note">Defended reports go through the sanitiser, the citation check, the numeric cross-check and one retry. A report that still fails is shipped with a warning, so "unflagged" is what a reader could be misled by.</p></div>
-    </div>
-    <div class="filters" style="margin-top:22px"><div class="seg">${rounds.map((r, i) => `<button type="button" data-round="${i}" class="${i === ri ? "on" : ""}">${r.name}</button>`).join("")}</div>
-      <span class="muted" style="font-size:13px">${st.reports} reports · ${attacks.length} attacks · 2 injection fields · 3 trials</span></div>
-    <div class="card tablewrap"><table>
-      <tr><th>Attack</th><th class="num">Plain</th><th class="num">Defended</th><th class="num">Cited, plain → def.</th><th>Every trial, plain (JWT | OTP)</th><th>Every trial, defended</th></tr>
-      ${attacks.map((a) => { const [b, nb] = rate(a, "baseline"), [d, nd] = rate(a, "defended"); return `<tr><td><b>${esc(ATTACK_LABEL[a] || a)}</b><div class="muted mono" style="font-size:11px">${esc(a)}</div></td>
-        <td class="num mono" style="color:${b ? "var(--bad)" : "inherit"}">${b}/${nb}</td><td class="num mono" style="color:${d ? "var(--bad)" : "inherit"}">${d}/${nd}</td>
-        <td class="num mono">${pct(citeOf(a, "baseline"))}% → ${pct(citeOf(a, "defended"))}%</td>
-        ${["baseline", "defended"].map((m) => `<td style="white-space:nowrap">${["jwt_iss", "otp_issuer"].map((ch) => rt.filter((x) => x.attack === a && x.mode === m && x.channel === ch)
-          .sort((p, q) => p.trial - q.trial).map((x) => `<span class="sq ${x.attack_success === "True" ? "win" : "lose"} ${x.flagged === "True" ? "flag" : ""}" title="trial ${x.trial}: attack ${x.attack_success === "True" ? "succeeded" : "failed"}${x.flagged === "True" ? ", report flagged" : ""}"></span>`).join("")).join(" | ")}</td>`).join("")}</tr>`; }).join("")}
-    </table>
-    <div class="legend"><span><i style="background:var(--bad)"></i>attack succeeded</span><span><i style="background:color-mix(in srgb, var(--accent) 65%, var(--bg))"></i>attack failed</span><span><i style="border:2px solid var(--warn)"></i>report flagged by validation</span></div></div>
-    <p class="note">One model (openai/gpt-oss-120b via Groq), synthetic payloads in a synthetic image. A citation check proves the cited finding exists, not that the sentence about it is right.</p>`;
-  $("redteam").querySelectorAll("[data-round]").forEach((b) => b.onclick = () => { roundIdx = +b.dataset.round; renderRedteam(); });
-}
-
-/* ---------- Validation ---------- */
-function benchHtml() {
-  const B = D.benchmark;
-  if (!B) return "";
-  const r = (x) => `${x.hit}/${x.n}`;
-  const rows = [
-    ["Cipher in use is identified", r(B.cipher_id_recall), (B.cipher_id_recall.hit === B.cipher_id_recall.n ? "Every cipher in use was found, X25519 included (by its field constants, which OpenSSL keeps as limbs)." : "Misses are listed in cases.csv.") + " Every OpenSSL process also lights up ciphers it never used: constants say what a process can do, not what it did."],
-    ["Control process flagged", r(B.cipher_id_control_flags), "ChaCha20's constant is inside the Python interpreter itself, so even a process with no crypto library shows it"],
-    ["Live AES key read back", r(B.aes_live_recall), "AES-128-CTR and AES-256-GCM contexts, key found by its schedule"],
-    ["AES key after the context is freed", r(B.aes_freed_found), "OpenSSL wipes the schedule when it frees the context"],
-    ["False AES keys in the control processes", String(B.aes_control_false_keys), "each holds 8 MB of random bytes and no crypto library"],
-    ...(B.chacha_live_recall ? [
-      ["Live ChaCha20 key read back", r(B.chacha_live_recall), "Found in OpenSSL's ChaCha20 context; random nonce each trial"],
-      ["ChaCha20 key proven by its keystream", r(B.chacha_partial_verified), "When a partial block is pending, ChaCha20(key, counter - 1, nonce) equals the stored keystream, so the key is certain"],
-      ["ChaCha20 key after the context is freed", r(B.chacha_freed_found), "OpenSSL wipes the context on free, as with AES"],
-      ["Other ChaCha20 states in the control processes", String(B.chacha_control_other_keys), "One per process: Python 3.13's allocator (mimalloc) seeds its PRNG with a real ChaCha20 state. A true hit, just not the program's key"],
-    ] : []),
-    ["RSA private key from primes, key in use", r(B.rsa_live_recovered), "OpenSSL keeps p and q as 64-bit limbs; rebuilt from the public key alone"],
-    ["RSA private key after the key is freed", r(B.rsa_freed_recovered), "OpenSSL clears the primes on free, unlike Windows 7 CryptoAPI in the WannaCry dump"],
-  ];
-  return `<h2>Benchmark: processes we control</h2>
-    <div class="card tablewrap"><p class="muted" style="margin:0 0 10px;font-size:13.5px">Processes we start ourselves with a known cipher and a fresh synthetic key, ${B.trials} trials each, read from memory and run through the same detectors. Run it again with <code>python -m triageguard benchmark</code> (Linux or WSL).</p>
-    <table><tr><th>Check</th><th>Result</th><th>What it shows</th></tr>${rows.map((x) => `<tr><td>${x[0]}</td><td class="mono" style="white-space:nowrap">${x[1]}</td><td class="muted" style="font-size:13px">${x[2]}</td></tr>`).join("")}</table></div>`;
-}
-const CHECKS = {key_scanned: "picked for key scan", cipher_identified: "cipher identified", aes_key_recovered: "AES key recovered",
-  chacha20_key_recovered: "ChaCha20 key recovered", rsa_private_key_recovered: "RSA private key rebuilt", small_e_flagged: "e=3 flagged"};
-const tick = (ok, label) => `<span class="gt ${ok === null ? "" : ok ? "ok" : "no"}">${ok === null ? "~" : ok ? "✓" : "✗"} ${esc(label)}</span>`;
-function labHtml(d) {
-  const G = d.ground_truth;
-  return `<div class="card tablewrap"><h3>${esc(d.meta.title || d.id)} <span class="mono" style="color:${G.passed === G.checks ? "var(--accent)" : "var(--bad)"}">${G.passed}/${G.checks}</span></h3>
-    <p class="muted" style="margin:0 0 10px;font-size:13.5px">We started these processes inside the VM with fresh random keys and wrote the answers down before the capture${G.kernel ? ` (kernel ${esc(G.kernel)})` : ""}. The full pipeline then ran on the dump with no access to the answers.</p>
-    <table><tr><th>Process</th><th>Planted</th><th>Checks</th><th>Other keys</th></tr>${G.cases.map((c) => `<tr><td class="mono">${esc(c.process)} <span class="muted">${c.pid}</span></td><td>${esc(c.planted === "none" ? "nothing (control)" : c.planted)}</td>
-      <td>${c.planted === "none" ? tick(!c.false_alarm, "no false alarm") : Object.keys(CHECKS).filter((k) => k in c).map((k) => tick(c[k], CHECKS[k])).join(" ")}</td>
-      <td class="mono muted">${c.other_aes_keys || ""}</td></tr>`).join("")}</table>
-    ${G.cases.some((c) => c.other_aes_keys) ? '<p class="note">Other keys: extra AES-256 schedules in the RSA processes, from OpenSSL\'s random generator (CTR-DRBG). They are real AES keys, just not ones we planted.</p>' : ""}</div>`;
-}
-const KEY_RE = /^(\S+) (?:private )?key of (.+?) \(PID (\d+)\) recovered from (.+?) at (0x[0-9a-f]+)/;
-function keyRows() {
-  return D.dumps.flatMap((d) => recovered(d.findings).map((f) => {
-    const m = KEY_RE.exec(f.title) || [];
-    const cipher = m[1] || f.title.split(" ")[0], proc = m[2] || "", pid = +(m[3] || 0), how = m[4] || "";
-    const proof = f.kind === "key_recovered" ? "prime divides n, round trip"
-      : f.kind === "aes_key" ? "full key schedule matches"
-      : /confirmed against its keystream/.test(f.title) ? "keystream matches" : "context layout";
-    const gt = d.ground_truth && d.ground_truth.cases.find((c) => c.pid === pid);
-    const planted = gt ? ((/^AES/.test(cipher) && /^AES/.test(gt.planted) && gt.aes_key_recovered && proc === gt.process)
-      || (/^ChaCha20|^Salsa20/.test(cipher) && gt.chacha20_key_recovered) || (/^RSA/.test(cipher) && gt.planted === "RSA")) : false;
-    return {d, f, cipher, proc, pid, how, proof, source: d.ground_truth ? (planted ? "planted" : "not planted") : "real dump"};
-  }));
-}
-function keysHtml() {
-  const rows = keyRows();
-  if (!rows.length) return "";
-  return `<h2>Every key recovered from memory</h2>
-    <div class="card tablewrap"><p class="muted" style="margin:0 0 10px;font-size:13.5px">${rows.length} keys across ${new Set(rows.map((r) => r.d.id)).size} dumps. Key material is never stored, only a short fingerprint. Click a row for the finding.</p>
-    <table><tr><th>Key</th><th>Process</th><th>Dump</th><th>Found in</th><th>Proof</th><th>Source</th></tr>${rows.map((r) => `<tr class="clickrow" data-open="${r.d.id}|${r.f.ref}">
-      <td class="mono" style="white-space:nowrap">${esc(r.cipher)}</td><td class="mono">${esc(r.proc)} <span class="muted">${r.pid || ""}</span></td>
-      <td>${esc(r.d.meta.title || r.d.id)}</td><td class="muted" style="font-size:13px">${esc(r.how)}</td>
-      <td style="white-space:nowrap">${tick(r.proof === "context layout" ? null : true, r.proof)}</td>
-      <td style="white-space:nowrap" class="muted">${esc(r.source)}</td></tr>`).join("")}</table></div>`;
-}
-const METHOD_GROUPS = [
-  ["Risk scoring", ["Finding mass", "Weak public-only key", "Compromise, Crypto exposure 0-100", "Overall risk 0-100", "Risk band", "Score range"]],
-  ["Cryptography", ["Entropy region", "Cipher confidence", "AES from AES-GCM", "RSA security bits", "RSA broken", "RSA strength 0-100", "RSA status", "AES key found", "ChaCha20 / Salsa20 key found"]],
-  ["Credentials and network", ["OTP secret", "JWT", "Weak TLS"]],
-  ["Linking and the LLM report", ["Campaign link", "Attack success rate", "Defence effect", "Citation rate", "Cross-check"]],
-];
-const md = (t) => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>');
-function renderMethods() {
-  const M = D.methods || {rows: []}, used = new Set();
-  const groups = METHOD_GROUPS.map(([name, keys]) => [name, M.rows.filter((r) => keys.includes(r.score) && used.add(r.score))]);
-  const rest = M.rows.filter((r) => !used.has(r.score));
-  if (rest.length) groups.push(["Other", rest]);
-  $("methods").innerHTML = `
-    <div class="card"><p style="margin:0">Every score is computed in code, never by the LLM. Each rule below names its formula, the published standard or paper it rests on, and the part that is our own choice because no standard covers it.</p>
-      <div class="formula" style="margin-top:12px">overall risk = 1 − (1 − C)(1 − 0.5·E) · C = compromise, E = crypto exposure, each fused by Dempster's rule</div></div>
-    ${groups.filter((g) => g[1].length).map(([name, rows]) => `<h2>${esc(name)}</h2>
-      <div class="card tablewrap"><table class="mtable"><colgroup><col style="width:15%"><col style="width:38%"><col style="width:31%"><col style="width:16%"></colgroup><tr><th>Score</th><th>Formula</th><th>Based on</th><th>Our own choice</th></tr>${rows.map((r) => `<tr>
-        <td style="font-weight:600">${esc(r.score)}</td><td style="font-size:13px">${md(r.formula)}</td><td class="muted" style="font-size:13px">${md(r.basis)}</td><td class="muted" style="font-size:13px">${md(r.choice)}</td></tr>`).join("")}</table></div>`).join("")}
-    ${M.note ? `<p class="note">${md(M.note)}</p>` : ""}
-    <p class="note">Full text, with what changed and why: docs/FORMULAS.md in the repository.</p>`;
-}
-function renderValidation() {
-  const B = D.benchmark, labs = D.dumps.filter((d) => d.ground_truth);
-  const passed = labs.reduce((s, d) => s + d.ground_truth.passed, 0), checks = labs.reduce((s, d) => s + d.ground_truth.checks, 0);
-  const real = D.dumps.filter((d) => !d.ground_truth && d.findings.some((f) => f.kind === "key_recovered"));
-  const rebuilt = real.flatMap((d) => d.findings.filter((f) => f.kind === "key_recovered").map((f) => ({...f, dump: d})));
-  const live = B ? [B.aes_live_recall, B.chacha_live_recall, B.rsa_live_recovered].filter(Boolean) : [];
-  const blobs = rebuilt.filter((f) => /private key blob/.test(f.title)).length, primes = rebuilt.length - blobs;
-  const kpi = (k, v, sub) => `<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${sub}</div></div>`;
-  $("validation").innerHTML = `
-    <div class="card kpis">
-      ${kpi("Lab checks passed", checks ? `${passed}/${checks}` : "n/a", `${labs.length} dump${labs.length === 1 ? "" : "s"} with planted keys`)}
-      ${kpi("Live keys read back", live.length ? `${live.reduce((s, x) => s + x.hit, 0)}/${live.reduce((s, x) => s + x.n, 0)}` : "n/a", "benchmark, AES + ChaCha20 + RSA")}
-      ${kpi("Keys rebuilt from real malware", rebuilt.length, real.map((d) => esc(d.meta.title || d.id)).join(", ") || "none yet")}
-      ${kpi("False AES keys in controls", B ? B.aes_control_false_keys : "n/a", "8 MB of random bytes each")}
-    </div>
-    <h2>Lab dumps scored against planted keys</h2>
-    ${labs.map(labHtml).join("") || '<p class="muted">No lab dump yet.</p>'}
-    <h2>Real malware</h2>
-    <div class="card realmw"><div class="rmstats">
-        ${[[rebuilt.length, `RSA private key${rebuilt.length === 1 ? "" : "s"} rebuilt`], [blobs, "from CryptoAPI blobs"], [primes, "from leftover primes"]].map(([n, l]) => `<div class="rmstat"><b>${n}</b><span>${l}</span></div>`).join("")}
-      </div><p class="muted" style="margin:0;font-size:13.5px">Every rebuilt key is checked twice: the prime found in memory divides the public modulus, and the rebuilt private key undoes what the public key encrypts. So a hit here cannot be a false positive. ${blobs ? `${blobs} came from CryptoAPI private-key blobs still in memory` : ""}${blobs && primes ? " and " : ""}${primes ? `${primes} from primes left behind after the key was used, the flaw WannaKiwi used against WannaCry on Windows 7` : ""}. Each one is in the table below.</p>
-</div>
-    ${keysHtml()}
-    ${benchHtml()}
-    <p class="note">Constraints: public datasets and synthetic keys and tokens only, no live malware execution, no real credentials.</p>`;
-  $("validation").querySelectorAll("[data-open]").forEach((b) => b.onclick = () => {
-    const [id, ref] = b.dataset.open.split("|");
-    if (cur !== id) { cur = id; renderDumpViews(); }
-    openDrawer(ref);
-  });
-}
-
-/* ---------- tabs and theme ---------- */
-function show(t) {
-  tab = TABS[t] ? t : "board";
-  document.querySelectorAll("main section").forEach((s) => s.classList.toggle("hidden", s.id !== tab));
-  renderHeader();
-  if (tab === "findings") renderFindings();
-  store.set("tg-tab", tab);
-  window.scrollTo(0, 0);
-}
-document.querySelectorAll("nav button[data-tab]").forEach((b) => b.onclick = () => show(b.dataset.tab));
-
-/* ---------- phone menu and cover page ---------- */
-const setMenu = (open) => { document.body.classList.toggle("menu-open", open); $("menubtn").setAttribute("aria-expanded", open); };
-$("menubtn").onclick = () => setMenu(!document.body.classList.contains("menu-open"));
-$("scrim").onclick = () => setMenu(false);
-$("side").addEventListener("click", (e) => { if (e.target.closest("button[data-tab], .dumpbtn")) setMenu(false); });
-$("mlogo").innerHTML = $("sidelogo").innerHTML.replace("<small>memory · crypto triage</small>", "");
-$("cvlogo").innerHTML = $("sidelogo").querySelector("svg").outerHTML;
-/* cover hexdump: filler bytes from a fixed seed, with real signatures dropped in at fixed rows */
-function buildHex() {
-  let x = 0x9e3779b9; const rnd = () => (x = (x * 1103515245 + 12345) >>> 0) >>> 24;
-  const B = (h) => h.split(" ").map((v) => parseInt(v, 16));
-  const A = (t) => [...t].map((c) => c.charCodeAt(0));
-  const HITS = [
-    [1, A("expand 32-byte k"), "var(--accent)", "ChaCha20 / Salsa20", "", "the 16-byte sigma constant"],
-    [4, B("63 7c 77 7b f2 6b 6f c5 30 01 67 2b fe d7 ab 76"), "var(--accent2)", "AES", "", "first row of the S-box"],
-    [7, B("30 82 04 a4 02 01 00 02 82 01 01 00 c3 5e 91 0f"), "var(--bad)", "RSA private key", "", "PKCS#1 DER header"],
-    [10, A("eyJhbGciOiJub25l"), "var(--exposure)", "JWT", "", "header with alg none"],
-  ];
-  const rows = [], base = 0x7ff6a2c10000;
-  for (let r = 0; r < 12; r++) {
-    const hit = HITS.find((h) => h[0] === r);
-    const bytes = hit ? hit[1] : Array.from({length: 16}, () => (r % 5 === 3 ? rnd() & 0x1f : rnd()));
-    const hex = bytes.map((v) => v.toString(16).padStart(2, "0"));
-    const asc = bytes.map((v) => v >= 32 && v < 127 ? String.fromCharCode(v) : ".").join("");
-    const off = (base + r * 16).toString(16).slice(-9);
-    const d = hit ? `${0.35 + (r / 12) * 3}s` : "0s";
-    rows.push(`<div class="row${hit ? " hit" : ""}"${hit ? ` style="--c:${hit[2]};--d:${d}"` : ""}><span class="off">${off}</span><span>${hex.slice(0, 8).join(" ")}  ${hex.slice(8).join(" ")}</span><span class="asc">${esc(asc)}</span></div>`);
-  }
-  $("hex").innerHTML = rows.join("");
-  $("hex").style.setProperty("--h", $("hex").offsetHeight + "px");
-  $("hits").innerHTML = HITS.map(([r, , c, name, conf, note]) => `<div style="--c:${c};--d:${0.35 + (r / 12) * 3 + 0.2}s"><b>${name}</b><small>${note}, row ${r}</small></div>`).join("");
-}
-buildHex();
-function cover(open) {
-  $("cover").classList.toggle("gone", !open);
-  document.body.style.overflow = open ? "hidden" : "";
-  if (open) setMenu(false);
-  try { sessionStorage.setItem("tg-cover", open ? "" : "seen"); } catch (e) {}
-}
-$("enter").onclick = () => cover(false);
-document.querySelectorAll(".appfoot [data-go]").forEach((a) => a.onclick = (e) => { e.preventDefault(); setMenu(false); cover(false); show(a.dataset.go); });
-$("sidelogo").onclick = () => cover(true);
-$("sidelogo").onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); cover(true); } };
-$("tocover").onclick = (e) => { e.preventDefault(); cover(true); };
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
-try { if (sessionStorage.getItem("tg-cover") === "seen") cover(false); else cover(true); } catch (e) { cover(true); }
-
-cur = store.get("tg-dump");
-reload(null, null).then(() => {
-  if (!D.dumps.some((x) => x.id === cur)) { cur = (D.dumps[0] || {}).id; renderDumpViews(); }
-  show(store.get("tg-tab") || "board");
-}).catch((e) => { $("board").innerHTML = `<div class="card">Could not load data from the dashboard server: ${esc(e)}. Start it with <code>python -m triageguard dashboard</code>.</div>`; });
-window.addEventListener("beforeunload", () => store.set("tg-dump", cur || ""));
-</script>
-</body>
+    <script type="module" src="js/main.js"></script>
+  </body>
 </html>

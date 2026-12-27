@@ -64,17 +64,19 @@ def score(found):
     results = []
     for algo, hits in by_algo.items():
         has_constant = any(s.kind == "constant" for s, _ in hits)
-        results.append({
-            "algorithm": algo,
-            "confidence": round(combine(s.weight for s, _ in hits) * 100, 1),
-            # constants mean the cipher is implemented here; API strings only
-            # mean it is referenced (could be an import that is never called)
-            "basis": "implementation constants" if has_constant else "API/string references only",
-            "evidence": [
-                {"signature": s.name, "kind": s.kind, "count": len(o), "offsets": [hex(x) for x in o[:5]]}
-                for s, o in hits
-            ],
-        })
+        results.append(
+            {
+                "algorithm": algo,
+                "confidence": round(combine(s.weight for s, _ in hits) * 100, 1),
+                # constants mean the cipher is implemented here; API strings only
+                # mean it is referenced (could be an import that is never called)
+                "basis": "implementation constants" if has_constant else "API/string references only",
+                "evidence": [
+                    {"signature": s.name, "kind": s.kind, "count": len(o), "offsets": [hex(x) for x in o[:5]]}
+                    for s, o in hits
+                ],
+            }
+        )
 
     # AES-GCM is a subset of AES, and belief is monotone over subsets (Bel(A) >= Bel(B)
     # when B is contained in A), so mass committed to AES-GCM also supports AES: combine
@@ -83,11 +85,19 @@ def score(found):
     if gcm := algos.get("AES-GCM"):
         aes = algos.get("AES")
         if aes is None:
-            results.append({"algorithm": "AES", "confidence": gcm["confidence"],
-                            "basis": "inferred from AES-GCM evidence", "evidence": []})
+            results.append(
+                {
+                    "algorithm": "AES",
+                    "confidence": gcm["confidence"],
+                    "basis": "inferred from AES-GCM evidence",
+                    "evidence": [],
+                }
+            )
         else:
             aes["confidence"] = round(combine([aes["confidence"] / 100, gcm["confidence"] / 100]) * 100, 1)
-            aes["evidence"].append({"signature": "AES-GCM evidence (subset of AES)", "kind": "inferred", "count": 1, "offsets": []})
+            aes["evidence"].append(
+                {"signature": "AES-GCM evidence (subset of AES)", "kind": "inferred", "count": 1, "offsets": []}
+            )
 
     results.sort(key=lambda r: r["confidence"], reverse=True)
     return results

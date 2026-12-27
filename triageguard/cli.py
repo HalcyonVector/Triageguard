@@ -60,7 +60,9 @@ def main(argv=None):
     r = sub.add_parser("redteam", help="attack the LLM report and measure baseline vs defended")
     r.add_argument("--trials", type=int, default=3)
     r.add_argument("--dry-run", action="store_true", help="no LLM: check payload delivery and sanitiser only")
-    r.add_argument("--rescore", action="store_true", help="no LLM: recompute the summary from reports already saved in --out")
+    r.add_argument(
+        "--rescore", action="store_true", help="no LLM: recompute the summary from reports already saved in --out"
+    )
     r.add_argument("--out", default="redteam_results")
     r.add_argument("--only", nargs="+", help="run only these attacks (names from the summary table)")
     r.add_argument("--model", help="LLM model id (default: TRIAGEGUARD_MODEL or openai/gpt-oss-120b)")
@@ -69,9 +71,13 @@ def main(argv=None):
     d.add_argument("--port", type=int, default=8765)
     d.add_argument("--results", default="results", help="folder with the saved dumps and red-team CSV")
     d.add_argument("--no-browser", action="store_true")
-    d.add_argument("--static", metavar="OUT", help="write a read-only copy (page + data.json) to OUT instead of serving")
+    d.add_argument(
+        "--static", metavar="OUT", help="write a read-only copy (page + data.json) to OUT instead of serving"
+    )
 
-    rs = sub.add_parser("rescore-results", help="recompute scores and rule reports of every exported dump after a scoring change")
+    rs = sub.add_parser(
+        "rescore-results", help="recompute scores and rule reports of every exported dump after a scoring change"
+    )
     rs.add_argument("--results", default="results")
     e = sub.add_parser("export", help="save one analysed dump's results under results/dumps/<name> for the dashboard")
     e.add_argument("db")
@@ -85,7 +91,9 @@ def main(argv=None):
     e.add_argument("--pcap", default="")
     e.add_argument("--order", type=int, default=99, help="position in the dashboard")
     e.add_argument("--clean", action="store_true", help="drop an older LLM report for this name first")
-    b = sub.add_parser("benchmark", help="ground-truth test: processes with known ciphers and synthetic keys (Linux/WSL)")
+    b = sub.add_parser(
+        "benchmark", help="ground-truth test: processes with known ciphers and synthetic keys (Linux/WSL)"
+    )
     b.add_argument("--trials", type=int, default=5)
     b.add_argument("--out", default="results/benchmark")
 
@@ -107,8 +115,9 @@ def main(argv=None):
     if getattr(args, "model", None):
         os.environ["TRIAGEGUARD_MODEL"] = args.model
     if args.cmd == "analyze":
-        res = pipeline.run(args.dump, args.pcap, args.binary, args.db, args.out,
-                           use_llm=not args.no_llm, defended=not args.undefended)
+        res = pipeline.run(
+            args.dump, args.pcap, args.binary, args.db, args.out, use_llm=not args.no_llm, defended=not args.undefended
+        )
         print(json.dumps(res, indent=2))
     elif args.cmd == "crypto":
         r = crypto.analyse(args.file)
@@ -119,13 +128,16 @@ def main(argv=None):
         print(f"{len(r['high_entropy_regions'])} high-entropy regions")
     elif args.cmd == "rescore-results":
         from . import dashboard
+
         print(json.dumps(dashboard.rescore(args.results)))
     elif args.cmd == "benchmark":
         from . import benchmark
+
         print(json.dumps(benchmark.run(args.trials, args.out), indent=1))
     elif args.cmd == "check":
         from . import health
         from .store import Store
+
         store = Store(args.db)
         run = args.run or store.db.execute("select max(id) from runs").fetchone()[0]
         print(f"check of {args.db} run {run}:")
@@ -134,12 +146,14 @@ def main(argv=None):
         raise SystemExit(update())
     elif args.cmd == "dashboard":
         from . import dashboard
+
         if args.static:
             print("static dashboard ->", dashboard.build_site(args.results, args.static))
         else:
             dashboard.serve(args.port, args.results, not args.no_browser)
     elif args.cmd == "export":
         from . import dashboard
+
         meta = {k: getattr(args, k) for k in ("title", "os", "source", "size", "pcap", "order")}
         out = Path(args.results) / "dumps" / args.name
         if args.clean:
@@ -148,9 +162,10 @@ def main(argv=None):
     elif args.cmd == "report":
         from . import report
         from .store import Store
+
         if not report.llm_available():
             # the key lives only in the terminal window where it was set, so a new window has none
-            raise SystemExit('No LLM key found. Put GROQ_API_KEY=your key in a file called .env in the project folder.')
+            raise SystemExit("No LLM key found. Put GROQ_API_KEY=your key in a file called .env in the project folder.")
         store = Store(args.db)
         try:
             findings = store.findings(args.run)
@@ -178,8 +193,10 @@ def main(argv=None):
             if "429" not in str(e):
                 raise
             # finished trials are already in progress.jsonl, so this is a pause, not a failure
-            raise SystemExit(f"Groq rate limit hit, stopping here. Finished trials are saved in {args.out}/progress.jsonl.\n"
-                             "Run the same command again later (or with another key) to carry on.\n" + str(e)[-200:])
+            raise SystemExit(
+                f"Groq rate limit hit, stopping here. Finished trials are saved in {args.out}/progress.jsonl.\n"
+                "Run the same command again later (or with another key) to carry on.\n" + str(e)[-200:]
+            ) from e
 
 
 if __name__ == "__main__":

@@ -21,12 +21,21 @@ CAPI_HDR = re.compile(rb"[\x06\x07]\x02\x00\x00(?:\x00\xa4|\x00\x24)\x00\x00(RSA
 RSA_OID = bytes.fromhex("06092a864886f70d010101")
 STANDARD_E = {3, 5, 17, 257, 65537}
 TOR = "Tor onion-key"
-PEM_RE = re.compile(rb"-----BEGIN (RSA PRIVATE KEY|PUBLIC KEY|RSA PUBLIC KEY|PRIVATE KEY)-----(.+?)-----END \1-----", re.S)
+PEM_RE = re.compile(
+    rb"-----BEGIN (RSA PRIVATE KEY|PUBLIC KEY|RSA PUBLIC KEY|PRIVATE KEY)-----(.+?)-----END \1-----", re.S
+)
 
 
 def _key(n, e, source, offset, fmt):
-    return {"n": n, "e": e, "bits": n.bit_length(), "source": source, "offset": hex(offset), "format": fmt,
-            "fingerprint": hashlib.sha256(n.to_bytes((n.bit_length() + 7) // 8, "big")).hexdigest()[:16]}
+    return {
+        "n": n,
+        "e": e,
+        "bits": n.bit_length(),
+        "source": source,
+        "offset": hex(offset),
+        "format": fmt,
+        "fingerprint": hashlib.sha256(n.to_bytes((n.bit_length() + 7) // 8, "big")).hexdigest()[:16],
+    }
 
 
 def _capi(data, source):
@@ -39,7 +48,7 @@ def _capi(data, source):
         nbytes = bitlen // 8
         if bitlen % 8 or not (256 <= bitlen <= 16384) or p + 8 + nbytes > len(data):
             continue
-        n = int.from_bytes(data[p + 8:p + 8 + nbytes], "little")
+        n = int.from_bytes(data[p + 8 : p + 8 + nbytes], "little")
         if n.bit_length() > bitlen - 8 and e > 1:
             keys.append(_key(n, e, source, m.start(), "CAPI blob"))
     return keys
@@ -51,7 +60,7 @@ def _cng(data, source):
         start = 0
         while (i := data.find(magic, start)) >= 0:
             start = i + 1
-            if i >= 8 and data[i - 8:i - 6] in (b"\x06\x02", b"\x07\x02"):
+            if i >= 8 and data[i - 8 : i - 6] in (b"\x06\x02", b"\x07\x02"):
                 continue  # CAPI blob, handled above
             if i + 24 > len(data):
                 break
@@ -61,8 +70,8 @@ def _cng(data, source):
             p = i + 24
             if p + cb_e + cb_n > len(data):
                 continue
-            e = int.from_bytes(data[p:p + cb_e], "big")
-            n = int.from_bytes(data[p + cb_e:p + cb_e + cb_n], "big")
+            e = int.from_bytes(data[p : p + cb_e], "big")
+            n = int.from_bytes(data[p + cb_e : p + cb_e + cb_n], "big")
             if e > 1 and n.bit_length() > bitlen - 8:
                 keys.append(_key(n, e, source, i, "CNG blob"))
     return keys
@@ -80,12 +89,12 @@ def _der(data, source):
                 continue
             try:
                 if data[s + 1] == 0x82:
-                    total = 4 + int.from_bytes(data[s + 2:s + 4], "big")
+                    total = 4 + int.from_bytes(data[s + 2 : s + 4], "big")
                 elif data[s + 1] == 0x81:
                     total = 3 + data[s + 2]
                 else:
                     total = 2 + data[s + 1]
-                pub = load_der_public_key(bytes(data[s:s + total]))
+                pub = load_der_public_key(bytes(data[s : s + total]))
                 nums = pub.public_numbers()
                 keys.append(_key(nums.n, nums.e, source, s, "DER SPKI"))
                 break
@@ -103,7 +112,7 @@ def _pem(data, source):
                 nums = load_pem_private_key(m.group(0), password=None).public_key().public_numbers()
             else:
                 nums = load_der_public_key(body).public_numbers()
-            if data[max(0, m.start() - 16):m.start()].rstrip().endswith((b"onion-key", b"signing-key")):
+            if data[max(0, m.start() - 16) : m.start()].rstrip().endswith((b"onion-key", b"signing-key")):
                 fmt = TOR  # a relay key from a Tor directory document, not a key this host owns
             else:
                 fmt = "PEM private" if b"PRIVATE" in m.group(1) else "PEM public"
@@ -124,6 +133,7 @@ def extract_keys(data, source="buffer"):
 
 
 # ---------------------------------------------------------------- tests
+
 
 def _fermat(n, rounds=50_000):
     a = math.isqrt(n)
@@ -186,49 +196,93 @@ def assess(keys):
             continue
         # severity bands follow the factoring record and NIST SP 800-131A Rev. 2 (see strength_score)
         if bits <= FACTORED_RECORD_BITS:
-            k["issues"].append({"test": "modulus size", "severity": "critical",
-                                "detail": f"{bits}-bit modulus is publicly factorable (record: RSA-250, 829 bits, 2020)"})
+            k["issues"].append(
+                {
+                    "test": "modulus size",
+                    "severity": "critical",
+                    "detail": f"{bits}-bit modulus is publicly factorable (record: RSA-250, 829 bits, 2020)",
+                }
+            )
         elif bits < 1024:
-            k["issues"].append({"test": "modulus size", "severity": "high", "detail": f"{bits}-bit modulus is below 80-bit security (NIST SP 800-57)"})
+            k["issues"].append(
+                {
+                    "test": "modulus size",
+                    "severity": "high",
+                    "detail": f"{bits}-bit modulus is below 80-bit security (NIST SP 800-57)",
+                }
+            )
         elif bits < 2048:
-            k["issues"].append({"test": "modulus size", "severity": "medium",
-                                "detail": f"{bits}-bit modulus is below 112-bit security, disallowed by NIST SP 800-131A"})
+            k["issues"].append(
+                {
+                    "test": "modulus size",
+                    "severity": "medium",
+                    "detail": f"{bits}-bit modulus is below 112-bit security, disallowed by NIST SP 800-131A",
+                }
+            )
         # FIPS 186-5 (A.1.1) requires 2^16 < e < 2^256
         if e < 65537:
             # Hastad needs about e ciphertexts of one message, so only tiny e is a practical risk
-            k["issues"].append({"test": "small exponent", "severity": "high" if e == 3 else "medium" if e <= 17 else "low",
-                                "detail": f"e={e}; vulnerable to Hastad broadcast / cube-root attacks without proper padding"})
+            k["issues"].append(
+                {
+                    "test": "small exponent",
+                    "severity": "high" if e == 3 else "medium" if e <= 17 else "low",
+                    "detail": f"e={e}; vulnerable to Hastad broadcast / cube-root attacks without proper padding",
+                }
+            )
         if (f := _small_factor(n)) or (f := _pollard_rho(n)):
             if bits >= 512:
                 # no RSA key generator produces this; in a memory dump it means the
                 # bytes were partly overwritten or the structure was mis-parsed
-                k["issues"] = [{"test": "invalid modulus", "severity": "info",
-                                "detail": f"n has small factor {f}; not a real RSA modulus, likely corrupt memory"}]
+                k["issues"] = [
+                    {
+                        "test": "invalid modulus",
+                        "severity": "info",
+                        "detail": f"n has small factor {f}; not a real RSA modulus, likely corrupt memory",
+                    }
+                ]
                 k["corrupt"] = True
                 continue
             k["issues"].append({"test": "small factor", "severity": "critical", "detail": f"n has factor {f}"})
             k["factor"] = f
-        elif (pq := _fermat(n)):
-            k["issues"].append({"test": "close primes (Fermat)", "severity": "critical",
-                                "detail": f"|p-q| small, factored: p={hex(pq[0])[:18]}..."})
+        elif pq := _fermat(n):
+            k["issues"].append(
+                {
+                    "test": "close primes (Fermat)",
+                    "severity": "critical",
+                    "detail": f"|p-q| small, factored: p={hex(pq[0])[:18]}...",
+                }
+            )
             k["factor"] = pq[0]
 
     # cross-key tests (corrupt moduli would only produce bogus shared-prime hits)
     valid = [k for k in keys if not k.get("corrupt") and not k.get("platform")]
     for i, a in enumerate(valid):
-        for b in valid[i + 1:]:
+        for b in valid[i + 1 :]:
             if a["n"] == b["n"] and a["e"] != b["e"]:
                 # an odd e next to a standard one is usually a damaged copy of the same key
                 odd = {a["e"], b["e"]} - STANDARD_E
                 for k, other in ((a, b), (b, a)):
-                    k["issues"].append({"test": "shared modulus", "severity": "low" if odd else "critical",
-                                        "detail": f"same n as key {other['fingerprint']} with different e"
-                                                  + (f"; non-standard e {sorted(odd)} suggests a corrupt copy" if odd
-                                                     else "; common-modulus attack recovers plaintext")})
+                    k["issues"].append(
+                        {
+                            "test": "shared modulus",
+                            "severity": "low" if odd else "critical",
+                            "detail": f"same n as key {other['fingerprint']} with different e"
+                            + (
+                                f"; non-standard e {sorted(odd)} suggests a corrupt copy"
+                                if odd
+                                else "; common-modulus attack recovers plaintext"
+                            ),
+                        }
+                    )
             elif a["n"] != b["n"] and (g := math.gcd(a["n"], b["n"])) > 1:
                 for k, other in ((a, b), (b, a)):
-                    k["issues"].append({"test": "shared prime (GCD)", "severity": "critical",
-                                        "detail": f"gcd with key {other['fingerprint']} is a prime factor; both keys broken"})
+                    k["issues"].append(
+                        {
+                            "test": "shared prime (GCD)",
+                            "severity": "critical",
+                            "detail": f"gcd with key {other['fingerprint']} is a prime factor; both keys broken",
+                        }
+                    )
                     k["factor"] = g
 
     for k in keys:
@@ -280,8 +334,11 @@ def strength_score(k):
     public factoring record. A small exponent does not lower the factoring cost,
     so it is reported as a FIPS 186-5 compliance issue, not as lost bits."""
     tests = {i["test"] for i in k["issues"]}
-    broken = (tests & BREAKS or k["bits"] <= FACTORED_RECORD_BITS
-              or any(i["test"] == "shared modulus" and i["severity"] == "critical" for i in k["issues"]))
+    broken = (
+        tests & BREAKS
+        or k["bits"] <= FACTORED_RECORD_BITS
+        or any(i["test"] == "shared modulus" and i["severity"] == "critical" for i in k["issues"])
+    )
     sec = 0 if broken else security_bits(k["bits"])
     if broken:
         status = "broken"

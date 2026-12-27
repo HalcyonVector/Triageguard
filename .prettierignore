@@ -1,0 +1,4 @@
+# Generated output, saved results and prose are left exactly as written.
+site/
+results/
+*.md

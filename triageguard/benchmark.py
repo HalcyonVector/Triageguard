@@ -15,6 +15,7 @@ The cases cover the three things a detector can be right about:
     the key is in use and after the program freed it (the WannaCry flaw, here tested
     against OpenSSL, which wipes key material when it frees it).
 """
+
 import csv
 import gc
 import json
@@ -26,7 +27,7 @@ from pathlib import Path
 
 from .crypto import aes_keyfind, chacha_keyfind, identify, key_recovery, rsa_weak
 
-CHILD = r'''
+CHILD = r"""
 import gc, os, sys
 case, key = sys.argv[1], bytes.fromhex(sys.argv[2])
 keep, n = [], 0
@@ -58,7 +59,7 @@ elif case.startswith("rsa"):
 gc.collect()
 print(n, flush=True)
 sys.stdin.read()
-'''
+"""
 
 # case: (cipher the process really uses, key we can check)
 CASES = {
@@ -77,8 +78,9 @@ CASES = {
 
 def dump_child(case, key):
     """Run one case and return (memory bytes, RSA modulus or 0)."""
-    p = subprocess.Popen([sys.executable, "-c", CHILD, case, key.hex()], stdin=subprocess.PIPE,
-                         stdout=subprocess.PIPE, text=True)
+    p = subprocess.Popen(
+        [sys.executable, "-c", CHILD, case, key.hex()], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True
+    )
     try:
         n = int(p.stdout.readline() or 0)
         out = bytearray()
@@ -114,18 +116,25 @@ def run_case(case, trial):
         for k in keys:
             k["format"] = "PEM private"  # only the public key is exported; test the primes, not the format filter
         rsa_hit = bool(key_recovery.recover(keys, data))
-    row = {"case": case, "trial": trial, "mb": len(data) >> 20, "uses": used or "none",
-           "ciphers_implemented": " ".join(impl),
-           "used_cipher_found": (used in impl) if used else "",
-           "ciphers_flagged_not_used": len([a for a in impl if a != used and not (used == "AES-GCM" and a == "AES")]),
-           "aes_key_expected": bool(keylen in (16, 32) and case.startswith("aes")),
-           "aes_key_found": any(k["key"] == key for k in aes),
-           "aes_other_schedules": sum(k["key"] != key for k in aes),
-           "chacha_key_found": bool(mine), "chacha_key_verified": any(k["verified"] for k in mine),
-           # Python 3.13's allocator (mimalloc) seeds its own PRNG with a ChaCha20 state,
-           # so a few real but unrelated states turn up in every process
-           "chacha_other_keys": sum(k["key"] != key for k in chacha),
-           "rsa_expected": case.startswith("rsa"), "rsa_recovered": rsa_hit}
+    row = {
+        "case": case,
+        "trial": trial,
+        "mb": len(data) >> 20,
+        "uses": used or "none",
+        "ciphers_implemented": " ".join(impl),
+        "used_cipher_found": (used in impl) if used else "",
+        "ciphers_flagged_not_used": len([a for a in impl if a != used and not (used == "AES-GCM" and a == "AES")]),
+        "aes_key_expected": bool(keylen in (16, 32) and case.startswith("aes")),
+        "aes_key_found": any(k["key"] == key for k in aes),
+        "aes_other_schedules": sum(k["key"] != key for k in aes),
+        "chacha_key_found": bool(mine),
+        "chacha_key_verified": any(k["verified"] for k in mine),
+        # Python 3.13's allocator (mimalloc) seeds its own PRNG with a ChaCha20 state,
+        # so a few real but unrelated states turn up in every process
+        "chacha_other_keys": sum(k["key"] != key for k in chacha),
+        "rsa_expected": case.startswith("rsa"),
+        "rsa_recovered": rsa_hit,
+    }
     del data
     gc.collect()
     return row

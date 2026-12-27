@@ -12,6 +12,7 @@ it is across the dumps, the inverse document frequency idf = ln((N + 1) / df) of
 Jones (1972). Pairs at or above LINK score are joined, and campaigns are the connected
 groups.
 """
+
 import ipaddress
 import json
 import math
@@ -23,7 +24,10 @@ LINK = 2.5
 
 # processes of a normal Windows install, VMware/VirtualBox guest tools and the memory
 # acquisition tools a responder runs; sharing one of these links nothing
-KNOWN_GOOD = {n.lower() for n in ["FTK Imager.exe", "Magnet RAM Capture.exe"] + """
+KNOWN_GOOD = {
+    n.lower()
+    for n in ["FTK Imager.exe", "Magnet RAM Capture.exe"]
+    + """
 System Registry smss.exe csrss.exe wininit.exe winlogon.exe services.exe lsass.exe lsaiso.exe svchost.exe
 spoolsv.exe explorer.exe dwm.exe taskhost.exe taskhostw.exe taskhostex.exe taskeng.exe sihost.exe ctfmon.exe
 conhost.exe dllhost.exe rundll32.exe WmiPrvSE.exe WMIADAP.exe msdtc.exe SearchIndexer.exe SearchApp.exe
@@ -40,12 +44,14 @@ vmtoolsd.exe vm3dservice.exe VGAuthService.exe VBoxService.exe VBoxTray.exe vmac
 DumpIt.exe winpmem.exe RamCapture64.exe
 AggregatorHost.exe ShellHost.exe SearchHost.exe Widgets.exe WidgetService.exe SecHealthUI.exe msedgewebview2.exe
 vmicsvc.exe mscorsvw.exe EMET_Service.exe EMET_Agent.exe VSSVC.exe wbengine.exe vdsldr.exe ipconfig.exe
-""".split()}
+""".split()
+}
 
 
 # Linux: kernel threads and the daemons and desktop of a stock Ubuntu/Debian/RHEL install,
 # matched as name prefixes (kworker/0:1, gsd-power, systemd-journal, ...)
-LINUX_KNOWN = tuple("""
+LINUX_KNOWN = tuple(
+    """
 kworker ksoftirqd migration rcu_ cpuhp idle_inject kthreadd irq/ watchdog scsi_ jbd2 ext4- kswapd khugepaged
 oom_reaper kcompactd kblockd ata_sff md edac devfreq kdevtmpfs netns writeback kintegrityd kauditd khungtaskd
 ksmd crypto kthrotld acpi_thermal ipv6_addrconf zswap card mm_percpu ttm vmw_ psimon pool_workqueue ecryptfs edac-poller charger_manager
@@ -55,18 +61,49 @@ gsd- xorg xwayland pulseaudio pipewire wireplumber gvfs at-spi ibus- tracker- ev
 containerd dockerd multipathd irqbalance thermald unattended-upgr packagekitd upowerd colord whoopsie kerneloops
 rtkit-daemon switcheroo-cont power-profiles- wpa_supplicant fwupd update-notifier nautilus xdg- dconf-service
 goa- gjs mutter-x11-fram ssh-agent gpg-agent less vim nano top ps journalctl avml lime insmod
-""".split())
+""".split()
+)
 # names that come numbered or suffixed (kworker/0:1, systemd-journal, gsd-power); the rest match exactly
-LINUX_FAMILIES = tuple(k for k in LINUX_KNOWN if k[-1] in "-_/" or k in (
-    "kworker", "ksoftirqd", "migration", "cpuhp", "idle_inject", "watchdog", "jbd2", "kswapd", "kcompactd",
-    "kblockd", "card", "pool_workqueue", "ecryptfs", "edac", "systemd", "dbus", "gdm", "pipewire", "gvfs", "at-spi", "networkmanager"))
+LINUX_FAMILIES = tuple(
+    k
+    for k in LINUX_KNOWN
+    if k[-1] in "-_/"
+    or k
+    in (
+        "kworker",
+        "ksoftirqd",
+        "migration",
+        "cpuhp",
+        "idle_inject",
+        "watchdog",
+        "jbd2",
+        "kswapd",
+        "kcompactd",
+        "kblockd",
+        "card",
+        "pool_workqueue",
+        "ecryptfs",
+        "edac",
+        "systemd",
+        "dbus",
+        "gdm",
+        "pipewire",
+        "gvfs",
+        "at-spi",
+        "networkmanager",
+    )
+)
 
 
 def _known(name):
     # Volatility cuts image names to 14 characters (Linux to 15), so compare on that prefix too
     n = name.lower()
-    return (n in KNOWN_GOOD or any(k.startswith(n) for k in KNOWN_GOOD if len(n) >= 14)
-            or n in LINUX_KNOWN or n.startswith(LINUX_FAMILIES))
+    return (
+        n in KNOWN_GOOD
+        or any(k.startswith(n) for k in KNOWN_GOOD if len(n) >= 14)
+        or n in LINUX_KNOWN
+        or n.startswith(LINUX_FAMILIES)
+    )
 
 
 def public_ip(addr):
@@ -119,13 +156,20 @@ def link(dumps):
     ids, pairs = sorted(dumps), []
     for a_i, a in enumerate(ids):
         mine = {(x["type"], x["value"]): x for x in dumps[a]}
-        for b in ids[a_i + 1:]:
+        for b in ids[a_i + 1 :]:
             shared = [mine[(x["type"], x["value"])] for x in dumps[b] if (x["type"], x["value"]) in mine]
-            ev = sorted(({**x, "weight": round(WEIGHTS[x["type"]] * math.log((n + 1) / df[(x["type"], x["value"])]), 2)}
-                         for x in shared), key=lambda x: -x["weight"])
+            ev = sorted(
+                (
+                    {**x, "weight": round(WEIGHTS[x["type"]] * math.log((n + 1) / df[(x["type"], x["value"])]), 2)}
+                    for x in shared
+                ),
+                key=lambda x: -x["weight"],
+            )
             score = round(sum(x["weight"] for x in ev), 2)
             if ev:
-                pairs.append({"a": a, "b": b, "score": score, "linked": score >= LINK, "shared": ev[:8], "n_shared": len(ev)})
+                pairs.append(
+                    {"a": a, "b": b, "score": score, "linked": score >= LINK, "shared": ev[:8], "n_shared": len(ev)}
+                )
     parent = {i: i for i in ids}
 
     def root(i):

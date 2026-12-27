@@ -21,13 +21,13 @@ def _scan(data, size, align):
     of most process memory, are skipped at C speed."""
     end = len(data) - size + 1
     for page in range(0, max(end, 0), PAGE):
-        if data[page:page + PAGE + size].count(0) > PAGE + size - 16:
+        if data[page : page + PAGE + size].count(0) > PAGE + size - 16:
             continue
         for i in range(page, min(page + PAGE, end), align):
             lo, hi = data[i], data[i + size - 1]
             # every RSA prime is odd with its top bit set: check both byte orders cheaply
             if (lo & 1 and hi & 0x80) or (hi & 1 and lo & 0x80):
-                window = data[i:i + size]
+                window = data[i : i + size]
                 # a random 128-byte prime has about one zero byte; code, strings and
                 # structures have many, and skipping them avoids most big-number work
                 if window.count(0) <= size // 16:
@@ -86,7 +86,16 @@ def recover(keys, data, align=ALIGN, min_bits=1024, formats=LOCAL_FORMATS):
             key_off = int(str(k.get("offset", "-1")), 16) if str(k.get("offset", "")).startswith("0x") else -1
             # a PRIVATEKEYBLOB ("RSA2") stores prime1 right after its 20-byte header and the modulus
             in_blob = k.get("format") == "CAPI blob" and offset - key_off == 20 + (n.bit_length() + 7) // 8
-            found.append({"bits": n.bit_length(), "e": e, "fingerprint": k.get("fingerprint"), "key_offset": k.get("offset"),
-                          "prime_offset": hex(offset), "byte_order": order, "format": k.get("format"),
-                          "where": "private key blob" if in_blob else "loose prime"})
+            found.append(
+                {
+                    "bits": n.bit_length(),
+                    "e": e,
+                    "fingerprint": k.get("fingerprint"),
+                    "key_offset": k.get("offset"),
+                    "prime_offset": hex(offset),
+                    "byte_order": order,
+                    "format": k.get("format"),
+                    "where": "private key blob" if in_blob else "loose prime",
+                }
+            )
     return found

@@ -9,10 +9,24 @@ from .crypto.entropy import HIGH, shannon
 ASCII_RE = re.compile(rb"[\x20-\x7e]{6,}")
 WIDE_RE = re.compile(rb"(?:[\x20-\x7e]\x00){6,}")
 INTERESTING = re.compile(r"https?://|\.onion|bitcoin|ransom|decrypt|\.locked|vssadmin|shadowcopy|bcdedit|wallet", re.I)
-CRYPTO_IMPORTS = {"CryptEncrypt", "CryptDecrypt", "CryptGenKey", "CryptImportKey", "CryptExportKey",
-                  "CryptAcquireContextA", "CryptAcquireContextW", "CryptDeriveKey", "BCryptEncrypt",
-                  "BCryptDecrypt", "BCryptGenerateSymmetricKey", "BCryptImportKeyPair", "BCryptOpenAlgorithmProvider",
-                  "BCryptSetProperty", "CryptGenRandom", "BCryptGenRandom"}
+CRYPTO_IMPORTS = {
+    "CryptEncrypt",
+    "CryptDecrypt",
+    "CryptGenKey",
+    "CryptImportKey",
+    "CryptExportKey",
+    "CryptAcquireContextA",
+    "CryptAcquireContextW",
+    "CryptDeriveKey",
+    "BCryptEncrypt",
+    "BCryptDecrypt",
+    "BCryptGenerateSymmetricKey",
+    "BCryptImportKeyPair",
+    "BCryptOpenAlgorithmProvider",
+    "BCryptSetProperty",
+    "CryptGenRandom",
+    "BCryptGenRandom",
+}
 RULES = Path(__file__).resolve().parent.parent / "rules"
 
 
@@ -35,8 +49,14 @@ def pe_info(path):
     for entry in getattr(pe, "DIRECTORY_ENTRY_IMPORT", []):
         imports[entry.dll.decode(errors="replace")] = [i.name.decode() for i in entry.imports if i.name]
     flat = {f for fns in imports.values() for f in fns}
-    sections = [{"name": s.Name.rstrip(b"\x00").decode(errors="replace"), "size": s.SizeOfRawData,
-                 "entropy": round(s.get_entropy(), 3)} for s in pe.sections]
+    sections = [
+        {
+            "name": s.Name.rstrip(b"\x00").decode(errors="replace"),
+            "size": s.SizeOfRawData,
+            "entropy": round(s.get_entropy(), 3),
+        }
+        for s in pe.sections
+    ]
     return {
         "machine": hex(pe.FILE_HEADER.Machine),
         "timestamp": pe.FILE_HEADER.TimeDateStamp,

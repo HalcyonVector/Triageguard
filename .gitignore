@@ -22,3 +22,7 @@ demo_out/
 # Volatility symbol tables (ISF) for Linux images; large and kernel-specific
 symbols/
 site/
+
+# Dashboard linting
+node_modules/
+.ruff_cache/

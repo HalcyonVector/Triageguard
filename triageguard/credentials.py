@@ -67,9 +67,16 @@ def decode_otp(uri):
     algo = q.get("algorithm", "SHA1").upper()
     if algo == "SHA1":
         issues.append("HMAC-SHA1 (default); acceptable for HOTP but SHA-256 preferred")
-    return {"type": u.netloc, "label": unquote(u.path.lstrip("/")), "issuer": q.get("issuer"),
-            "algorithm": algo, "digits": int(q.get("digits", 6)), "period": int(q.get("period", 30)),
-            "secret_bits": bits, "issues": issues}
+    return {
+        "type": u.netloc,
+        "label": unquote(u.path.lstrip("/")),
+        "issuer": q.get("issuer"),
+        "algorithm": algo,
+        "digits": int(q.get("digits", 6)),
+        "period": int(q.get("period", 30)),
+        "secret_bits": bits,
+        "issues": issues,
+    }
 
 
 def scan(path):
@@ -82,8 +89,15 @@ def scan(path):
             if digest in seen:
                 return
             seen.add(digest)
-            findings.append({"type": kind, "offset": hex(offset), "preview": redact(value),
-                             "sha256": digest[:16], "decoded": decoded})
+            findings.append(
+                {
+                    "type": kind,
+                    "offset": hex(offset),
+                    "preview": redact(value),
+                    "sha256": digest[:16],
+                    "decoded": decoded,
+                }
+            )
 
         for i, m in enumerate(JWT_RE.finditer(mm)):
             if i >= MAX_PER_TYPE:

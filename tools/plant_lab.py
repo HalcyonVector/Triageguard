@@ -15,6 +15,7 @@ The answers go to ~/ground_truth.json, which you copy out next to the dump.
 
     python3 plant_lab.py          # leaves the processes running; Ctrl+C stops them
 """
+
 import json
 import os
 import signal
@@ -25,7 +26,7 @@ from pathlib import Path
 
 # Written to a file and given the key on stdin, so neither the code nor the key shows up
 # in the process's command line (linux.psaux would otherwise hand the key to the scanner).
-CHILD = r'''
+CHILD = r"""
 import os, sys
 case, key = sys.argv[1], bytes.fromhex(sys.stdin.readline())
 keep, n = [os.urandom(8 << 20)], 0
@@ -45,7 +46,7 @@ elif case.startswith("rsa"):
     keep.append(priv.public_key().public_bytes(serialization.Encoding.DER, serialization.PublicFormat.SubjectPublicKeyInfo))
 print(n, flush=True)
 sys.stdin.read()
-'''
+"""
 
 # comm name, case, cipher the process really uses, key length (None = no symmetric key)
 CASES = [
@@ -72,21 +73,32 @@ def main():
             if exe.is_symlink() or exe.exists():
                 exe.unlink()
             exe.symlink_to(os.path.realpath(sys.executable))
-        p = subprocess.Popen([str(exe), str(worker), case], stdin=subprocess.PIPE,
-                             stdout=subprocess.PIPE, text=True)
+        p = subprocess.Popen([str(exe), str(worker), case], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
         p.stdin.write(key.hex() + "\n")
         p.stdin.flush()
         n = int(p.stdout.readline() or 0)
         procs.append(p)
-        truth.append({"process": name, "pid": p.pid, "path": str(exe), "case": case, "cipher": cipher or "none",
-                      "aes_key": key.hex() if case == "aes256" else "",
-                      "chacha20_key": key.hex() if case == "chacha20" else "",
-                      "rsa_bits": 2048 if n else 0, "rsa_e": (3 if case == "rsa_e3" else 65537) if n else 0,
-                      "rsa_n": format(n, "x") if n else ""})
+        truth.append(
+            {
+                "process": name,
+                "pid": p.pid,
+                "path": str(exe),
+                "case": case,
+                "cipher": cipher or "none",
+                "aes_key": key.hex() if case == "aes256" else "",
+                "chacha20_key": key.hex() if case == "chacha20" else "",
+                "rsa_bits": 2048 if n else 0,
+                "rsa_e": (3 if case == "rsa_e3" else 65537) if n else 0,
+                "rsa_n": format(n, "x") if n else "",
+            }
+        )
         print(f"started {name:<11} pid {p.pid:<6} {cipher or 'no crypto (control)'}")
     out = Path.home() / "ground_truth.json"
-    out.write_text(json.dumps({"planted_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
-                               "kernel": os.uname().release, "cases": truth}, indent=1))
+    out.write_text(
+        json.dumps(
+            {"planted_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "kernel": os.uname().release, "cases": truth}, indent=1
+        )
+    )
     print(f"\nground truth written to {out}\nNow capture memory in another terminal. Ctrl+C here when done.")
     try:
         signal.pause()

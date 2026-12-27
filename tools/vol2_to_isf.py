@@ -19,16 +19,26 @@ Volatility 3 matches an ISF to an image by the kernel banner, so either --dump
 (read the exact banner out of the image) or --banner-b64 is needed for the file
 to be picked up automatically.
 """
-import sys, re, json, base64, argparse, zipfile, io, os
+
+import argparse
+import base64
+import json
+import os
+import re
+import sys
+import zipfile
 
 # dwarfdump prints a DIE offset either as hex (newer binutils: <1><0x1a2b>) or as
 # decimal, sometimes CU-relative with a '+' (older, 2.6.x-era: <1><37>, <0><0+11>).
 LINE_RE = re.compile(r"^<(\d+)><([0-9a-fA-Fx+]+)><(DW_TAG_\w+)>\s*(.*)$")
 ATTR_RE = re.compile(r"(DW_AT_\w+)<(.*?)>(?=\s+DW_AT_\w+<|\s*$)")
 ENC_KIND = {
-    "DW_ATE_signed": ("int", True), "DW_ATE_unsigned": ("int", False),
-    "DW_ATE_signed_char": ("char", True), "DW_ATE_unsigned_char": ("char", False),
-    "DW_ATE_boolean": ("bool", False), "DW_ATE_float": ("float", True),
+    "DW_ATE_signed": ("int", True),
+    "DW_ATE_unsigned": ("int", False),
+    "DW_ATE_signed_char": ("char", True),
+    "DW_ATE_unsigned_char": ("char", False),
+    "DW_ATE_boolean": ("bool", False),
+    "DW_ATE_float": ("float", True),
 }
 
 
@@ -59,10 +69,10 @@ def parse_off(tok):
 def ref_offset(val):
     if val is None:
         return None
-    m = re.search(r"0x([0-9a-fA-F]+)", val)      # newer dwarfdump: hex reference
+    m = re.search(r"0x([0-9a-fA-F]+)", val)  # newer dwarfdump: hex reference
     if m:
         return int(m.group(1), 16)
-    m = re.search(r"(\d+)", val)                  # older dwarfdump: <123> decimal reference
+    m = re.search(r"(\d+)", val)  # older dwarfdump: <123> decimal reference
     return int(m.group(1)) if m else None
 
 
@@ -70,8 +80,11 @@ class DIE:
     __slots__ = ("depth", "off", "tag", "attrs", "children")
 
     def __init__(self, depth, off, tag, attrs):
-        self.depth = depth; self.off = off; self.tag = tag
-        self.attrs = attrs; self.children = []
+        self.depth = depth
+        self.off = off
+        self.tag = tag
+        self.attrs = attrs
+        self.children = []
 
 
 def parse_dwarf(text):
@@ -81,8 +94,7 @@ def parse_dwarf(text):
         if not m:
             continue
         depth, off = int(m.group(1)), parse_off(m.group(2))
-        die = DIE(depth, off, m.group(3),
-                  {a.group(1): a.group(2) for a in ATTR_RE.finditer(m.group(4))})
+        die = DIE(depth, off, m.group(3), {a.group(1): a.group(2) for a in ATTR_RE.finditer(m.group(4))})
         dies[off] = die
         while stack and stack[-1][0] >= depth:
             stack.pop()
@@ -142,18 +154,22 @@ def build_isf(dwarf_text, sysmap_text, banner_b64=None):
     def resolve(off):
         if off is None or off not in dies:
             return {"kind": "base", "name": "void"}
-        die = dies[off]; tag = die.tag
+        die = dies[off]
+        tag = die.tag
         if tag == "DW_TAG_base_type":
             name = die.attrs.get("DW_AT_name", "void")
             if name not in base_types:
                 enc = die.attrs.get("DW_AT_encoding", "DW_ATE_signed")
                 kind, signed = ENC_KIND.get(enc, ("int", True))
-                base_types[name] = {"size": to_int(die.attrs.get("DW_AT_byte_size", "0")) or 0,
-                                    "signed": signed, "kind": kind, "endian": "little"}
+                base_types[name] = {
+                    "size": to_int(die.attrs.get("DW_AT_byte_size", "0")) or 0,
+                    "signed": signed,
+                    "kind": kind,
+                    "endian": "little",
+                }
             return {"kind": "base", "name": name}
         if tag == "DW_TAG_pointer_type":
-            return {"kind": "pointer",
-                    "subtype": resolve(ref_offset(die.attrs.get("DW_AT_type", "")))}
+            return {"kind": "pointer", "subtype": resolve(ref_offset(die.attrs.get("DW_AT_type", "")))}
         if tag == "DW_TAG_structure_type":
             return {"kind": "struct", "name": agg_name(die)}
         if tag == "DW_TAG_union_type":
@@ -170,10 +186,8 @@ def build_isf(dwarf_text, sysmap_text, banner_b64=None):
                     elif "DW_AT_count" in c.attrs:
                         count = to_int(c.attrs["DW_AT_count"]) or 0
                     break
-            return {"kind": "array", "count": count,
-                    "subtype": resolve(ref_offset(die.attrs.get("DW_AT_type", "")))}
-        if tag in ("DW_TAG_typedef", "DW_TAG_const_type", "DW_TAG_volatile_type",
-                   "DW_TAG_restrict_type"):
+            return {"kind": "array", "count": count, "subtype": resolve(ref_offset(die.attrs.get("DW_AT_type", "")))}
+        if tag in ("DW_TAG_typedef", "DW_TAG_const_type", "DW_TAG_volatile_type", "DW_TAG_restrict_type"):
             return resolve(ref_offset(die.attrs.get("DW_AT_type", "")))
         if tag == "DW_TAG_subroutine_type":
             return {"kind": "function"}
@@ -190,8 +204,7 @@ def build_isf(dwarf_text, sysmap_text, banner_b64=None):
             else:
                 bit_off = to_int(mem.attrs.get("DW_AT_bit_offset", "0")) or 0
                 bit_pos = byte_size * 8 - bit_off - bit_size
-            return {"kind": "bitfield", "bit_length": bit_size,
-                    "bit_position": bit_pos, "type": base}
+            return {"kind": "bitfield", "bit_length": bit_size, "bit_position": bit_pos, "type": base}
         return base
 
     user_types, enums = {}, {}
@@ -212,19 +225,26 @@ def build_isf(dwarf_text, sysmap_text, banner_b64=None):
         name = agg_name(die)
         kind = "struct" if die.tag == "DW_TAG_structure_type" else "union"
         if name not in user_types or len(fields) > len(user_types[name]["fields"]):
-            user_types[name] = {"size": to_int(die.attrs.get("DW_AT_byte_size", "0")) or 0,
-                                "fields": fields, "kind": kind}
+            user_types[name] = {
+                "size": to_int(die.attrs.get("DW_AT_byte_size", "0")) or 0,
+                "fields": fields,
+                "kind": kind,
+            }
 
     for die in dies.values():
         if die.tag != "DW_TAG_enumeration_type":
             continue
-        consts = {c.attrs.get("DW_AT_name", ""): (to_int(c.attrs.get("DW_AT_const_value", "0")) or 0)
-                  for c in die.children if c.tag == "DW_TAG_enumerator"}
+        consts = {
+            c.attrs.get("DW_AT_name", ""): (to_int(c.attrs.get("DW_AT_const_value", "0")) or 0)
+            for c in die.children
+            if c.tag == "DW_TAG_enumerator"
+        }
         if not consts:
             continue
         size = to_int(die.attrs.get("DW_AT_byte_size", "4")) or 4
-        base = {1: "unsigned char", 2: "short unsigned int", 4: "unsigned int",
-                8: "long unsigned int"}.get(size, "unsigned int")
+        base = {1: "unsigned char", 2: "short unsigned int", 4: "unsigned int", 8: "long unsigned int"}.get(
+            size, "unsigned int"
+        )
         name = agg_name(die)
         if name not in enums or len(consts) > len(enums[name]["constants"]):
             enums[name] = {"size": size, "base": base, "constants": consts}
@@ -273,10 +293,13 @@ def build_isf(dwarf_text, sysmap_text, banner_b64=None):
     if banner_b64 and "linux_banner" in symbols:
         symbols["linux_banner"]["constant_data"] = banner_b64
 
-    return {"metadata": {"producer": {"name": "vol2-to-isf", "version": "0.1"},
-                         "format": "6.2.0"},
-            "base_types": base_types, "user_types": user_types,
-            "enums": enums, "symbols": symbols}
+    return {
+        "metadata": {"producer": {"name": "vol2-to-isf", "version": "0.1"}, "format": "6.2.0"},
+        "base_types": base_types,
+        "user_types": user_types,
+        "enums": enums,
+        "symbols": symbols,
+    }
 
 
 def read_profile(path):
@@ -320,15 +343,25 @@ def main():
         if not banner:
             print("warning: no kernel banner found in %s" % a.dump, file=sys.stderr)
     if not banner:
-        print("warning: no banner set; Volatility 3 won't auto-match this ISF "
-              "(pass --dump or --banner-b64)", file=sys.stderr)
+        print(
+            "warning: no banner set; Volatility 3 won't auto-match this ISF (pass --dump or --banner-b64)",
+            file=sys.stderr,
+        )
 
     isf = build_isf(dwarf_text, sysmap_text, banner)
     with open(a.out, "w") as f:
         json.dump(isf, f)
-    print("wrote %s  (base_types=%d user_types=%d enums=%d symbols=%d, banner=%s)"
-          % (a.out, len(isf["base_types"]), len(isf["user_types"]),
-             len(isf["enums"]), len(isf["symbols"]), "yes" if banner else "NO"))
+    print(
+        "wrote %s  (base_types=%d user_types=%d enums=%d symbols=%d, banner=%s)"
+        % (
+            a.out,
+            len(isf["base_types"]),
+            len(isf["user_types"]),
+            len(isf["enums"]),
+            len(isf["symbols"]),
+            "yes" if banner else "NO",
+        )
+    )
 
 
 if __name__ == "__main__":
