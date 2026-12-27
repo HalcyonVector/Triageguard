@@ -1,0 +1,506 @@
+/* one row per dump, so the table grows down; past ~9 dumps it scrolls with the header pinned */
+.cscroll {
+  max-height: 400px;
+  overflow-y: auto;
+}
+.cmat thead th {
+  position: sticky;
+  top: 0;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--line);
+  z-index: 1;
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+.cscroll .cmat td,
+.cscroll .cmat th {
+  padding: 6px 5px;
+}
+.cdump {
+  display: inline-block;
+  max-width: 15ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: middle;
+  font-size: 13px;
+}
+.dot {
+  display: inline-block;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+/* pipeline diagram: top-down flow */
+.flow {
+  position: relative;
+  display: grid;
+  gap: 0;
+}
+.step:not(:last-of-type)::before,
+.hand::before {
+  content: "";
+  position: absolute;
+  left: 17px;
+  width: 2px;
+  background: var(--accent);
+  opacity: 0.4;
+}
+.step:not(:last-of-type)::before {
+  top: 36px;
+  bottom: 0;
+}
+.hand::before {
+  top: 0;
+  bottom: 0;
+}
+.step {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 16px;
+  position: relative;
+}
+.node {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 700 13px var(--mono);
+  color: var(--accent);
+  background: var(--bg2);
+  border: 2px solid var(--accent);
+  position: relative;
+  z-index: 1;
+}
+.shead {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  min-height: 36px;
+  padding-top: 7px;
+  margin-bottom: 8px;
+}
+.shead b {
+  font: 600 12px var(--mono);
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.shead small {
+  color: var(--muted);
+  font-size: 13px;
+}
+.stages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+.stage {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 11px 13px 11px 15px;
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+}
+.stage::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--c, var(--accent));
+  opacity: 0.9;
+}
+.stage .sn {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: baseline;
+}
+.stage b {
+  font-size: 13.5px;
+}
+.stage .how {
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.stage .out {
+  font: 11px var(--mono);
+  color: var(--faint);
+}
+.stage .cnt {
+  font: 600 11px var(--mono);
+  color: var(--c, var(--accent));
+  background: var(--panel2);
+  border-radius: 6px;
+  padding: 1px 7px;
+  white-space: nowrap;
+}
+.hand {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  padding: 6px 0;
+}
+.hand i {
+  justify-self: center;
+  width: 16px;
+  height: 16px;
+  background: var(--accent);
+  position: relative;
+  z-index: 1;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 4v15M6 13l6 6 6-6' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center/contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 4v15M6 13l6 6 6-6' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center/contain no-repeat;
+}
+.hand span {
+  font: 11px var(--mono);
+  color: var(--faint);
+}
+.pipe-foot {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  color: var(--faint);
+}
+
+/* buttons and the analyse dialog */
+.primary {
+  font: 600 14px var(--sans);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: 10px;
+  padding: 9px 16px;
+  cursor: pointer;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+.primary:hover {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.primary[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.ghost {
+  font: 500 14px var(--sans);
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 14px;
+  cursor: pointer;
+}
+.topright {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+/* the header pill and button share one height; the button is a soft tint, not a bright gradient */
+.topright .pill,
+.topright #addbtn {
+  height: 34px;
+  box-sizing: border-box;
+  border-radius: 999px;
+}
+.topright .pill {
+  padding: 0 14px;
+  font-size: 12px;
+}
+#addbtn {
+  font: 600 13px var(--sans);
+  padding: 0 16px;
+}
+dialog {
+  width: min(640px, calc(100vw - 32px));
+  max-height: calc(100vh - 40px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 0;
+  background: var(--bg2);
+  color: var(--text);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+}
+dialog::backdrop {
+  background: rgba(3, 6, 12, 0.6);
+  backdrop-filter: blur(3px);
+}
+.dlg {
+  padding: 22px;
+  display: grid;
+  gap: 14px;
+}
+.dlg h3 {
+  font-size: 19px;
+  margin: 0;
+}
+.dlg p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.field {
+  display: grid;
+  gap: 5px;
+}
+.field label {
+  font: 600 11px var(--mono);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.field input {
+  font: 14px var(--mono);
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 9px 11px;
+  width: 100%;
+}
+.field small {
+  color: var(--faint);
+  font-size: 12px;
+}
+.row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: start;
+}
+.check {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+}
+.err {
+  color: var(--bad);
+  font-size: 13.5px;
+}
+.keypill {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--good);
+  background: color-mix(in srgb, var(--good) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--good) 32%, transparent);
+  border-radius: 9px;
+  padding: 7px 10px;
+}
+.rng {
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.rangebar {
+  margin-top: 14px;
+}
+.rbar {
+  position: relative;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--panel2);
+}
+.rbar .tick {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 1px;
+  background: var(--line);
+}
+.rbar .rspan {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--accent2) 45%, transparent);
+}
+.rbar .rdot {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 2px var(--bg2);
+}
+.rlab {
+  position: relative;
+  height: 16px;
+  font-size: 10.5px;
+  color: var(--faint);
+  margin-top: 4px;
+}
+.rlab span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+.rlab span:first-child {
+  transform: none;
+}
+.linkpill {
+  display: grid;
+  gap: 7px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--accent2);
+  background: color-mix(in srgb, var(--accent2) 9%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent2) 30%, transparent);
+  border-radius: 9px;
+  padding: 8px 10px;
+}
+.keypill svg,
+.linkpill svg {
+  margin: 0 !important;
+  flex: none;
+}
+.linkpill .lh {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 500;
+}
+.linkpill .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.linkpill .lchip {
+  font-size: 11.5px;
+  color: var(--text);
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px 9px;
+  white-space: nowrap;
+}
+.camp + .camp {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.camphd {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  color: var(--accent2);
+}
+.camphd b {
+  color: var(--text);
+}
+.campscore {
+  margin-left: auto;
+  font: 700 18px var(--mono);
+  color: var(--accent2);
+}
+.camp ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 3px;
+  font-size: 13.5px;
+}
+.camp li .mono {
+  color: var(--muted);
+  margin-right: 6px;
+  font-size: 12px;
+}
+.keycall {
+  margin-top: 14px;
+  border-color: color-mix(in srgb, var(--good) 45%, var(--line));
+}
+.keycall h3 {
+  color: var(--good);
+}
+.keycall p {
+  color: var(--muted);
+  font-size: 13.5px;
+  margin: 6px 0 8px;
+}
+.keycall ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+  font-size: 13.5px;
+}
+.warnbox {
+  display: grid;
+  gap: 4px;
+  border: 1px solid var(--exposure);
+  border-left-width: 3px;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.warnbox b {
+  color: var(--exposure);
+  font-size: 13.5px;
+}
+.warnbox code {
+  font: 12px var(--mono);
+  color: var(--text);
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.steps div {
+  font: 11px var(--mono);
+  color: var(--faint);
+  border-top: 3px solid var(--panel2);
+  padding-top: 6px;
+}
+.steps div.now {
+  color: var(--text);
+  border-color: var(--accent2);
+}
+.steps div.ok {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.logbox {
+  font: 12px/1.5 var(--mono);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  height: 220px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+  color: var(--muted);
+  margin: 0;
+}
+.dlg .btns {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}

@@ -6,14 +6,15 @@ import pytest
 
 from triageguard import dashboard
 
-LOCAL_REF = re.compile(r'(?:src|href)="((?:js/)?[\w-]+\.(?:js|css))"')
+LOCAL_REF = re.compile(r'(?:src|href)="((?:js/|css/)?[\w-]+\.(?:js|css))"')
 IMPORT_REF = re.compile(r'from "\./([\w-]+\.js)"|import "\./([\w-]+\.js)"')
 
 
 def test_every_referenced_asset_is_served():
     assets = dashboard.page_assets()
     refs = LOCAL_REF.findall(dashboard.PAGE.read_text(encoding="utf-8"))
-    assert set(refs) == {"styles.css", "js/main.js"}
+    styles = {f"css/{p.name}" for p in (dashboard.PAGE_DIR / "css").glob("*.css")}
+    assert set(refs) == styles | {"js/main.js"}
     assert all(f"/{ref}" in assets for ref in refs)
     for url, path in assets.items():
         if url.endswith(".js"):

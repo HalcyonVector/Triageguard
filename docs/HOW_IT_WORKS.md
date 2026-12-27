@@ -382,6 +382,7 @@ loads, so regenerating a report and refreshing the page is enough.
 ```
 triageguard/        the code
   memory.py  static.py  credentials.py  network.py    stages 1, 2, 4, 5
+  process_checks.py                                    the process rules stage 1 applies
   crypto/            entropy.py  identify.py  signatures.py  rsa_weak.py
                      aes_keyfind.py  chacha_keyfind.py  key_recovery.py      stage 3
   store.py  report.py  defences.py  redteam.py  attack.py   storage, reports, defences, red team
@@ -393,7 +394,7 @@ samples/            make_synthetic.py builds a test image with planted keys and 
 tests/              automated tests (68)
 results/dumps/<name>/   findings.json, report_rules.md, report_llm.md, meta.json for each dump
 results/            red-team results (round 1 and redteam_v2/), benchmark and validation files
-dashboard/index.html    the dashboard page (styles.css and js/ next to it)
+dashboard/index.html    the dashboard page (css/ and js/ next to it)
 README.md  docs/HOW_IT_WORKS.md  docs/FORMULAS.md
 ```
 
