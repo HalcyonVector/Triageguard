@@ -104,8 +104,22 @@ function openFind(button) {
   openDrawer(ref);
 }
 
+/** How far right the cover's words reach, so no bytes are drawn behind them. */
+function textEnd() {
+  const range = document.createRange();
+  const rights = [...document.querySelectorAll(".cvsay h1, .cvsay .lede, .cv .note")].map(
+    (text) => {
+      range.selectNodeContents(text);
+      return range.getBoundingClientRect().right;
+    },
+  );
+  return Math.max(...rights);
+}
+
 export function drawField() {
   const field = $("field");
+  $("cvcount").textContent = state.data?.dumps.length ?? "";
+  field.style.setProperty("--text-end", `${textEnd()}px`);
   field.innerHTML = `<pre class="bytes" aria-hidden="true">00 </pre>`;
   const sample = field.firstElementChild;
   const style = getComputedStyle(sample);
@@ -123,7 +137,6 @@ export function drawField() {
     keepInside(button, field.clientWidth, byteWidth);
     button.onclick = () => openFind(button);
   });
-  $("cvcount").textContent = state.data?.dumps.length ?? "";
 }
 
 // the bytes near the pointer brighten, like running a finger along the dump

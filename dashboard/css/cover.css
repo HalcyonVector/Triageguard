@@ -93,11 +93,19 @@
   margin: 0;
   font: 15px / var(--line-height) var(--mono);
   color: color-mix(in srgb, var(--muted) 34%, var(--bg));
-  mask-image: linear-gradient(90deg, transparent 30%, black 62%);
+  --clear-of-text: linear-gradient(
+    90deg,
+    transparent calc(var(--text-end, 45%) + 16px),
+    black calc(var(--text-end, 45%) + 180px)
+  );
+  mask-image: var(--clear-of-text);
 }
 .field .lens {
   color: var(--text);
-  mask-image: radial-gradient(circle 150px at var(--x, -300px) var(--y, 0), black, transparent);
+  mask-image:
+    radial-gradient(circle 150px at var(--x, -300px) var(--y, 0), black, transparent),
+    var(--clear-of-text);
+  mask-composite: intersect;
 }
 .find {
   position: absolute;
