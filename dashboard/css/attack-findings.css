@@ -5,9 +5,7 @@
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
 }
 .tactic h3 {
-  font: 600 11px var(--mono);
-  letter-spacing: 1.3px;
-  text-transform: uppercase;
+  font: 600 13px var(--sans);
   color: var(--muted);
   margin-bottom: 8px;
 }
@@ -93,12 +91,9 @@
 /* progress */
 .gt {
   display: inline-block;
-  font-size: 12.5px;
-  padding: 2px 7px;
-  margin: 2px 3px 2px 0;
-  border-radius: 6px;
+  margin: 2px 14px 2px 0;
+  font-size: 13px;
   white-space: nowrap;
-  background: var(--panel2);
 }
 .realmw {
   display: flex;
@@ -218,9 +213,7 @@
 }
 .drawer dt {
   color: var(--faint);
-  font: 11px var(--mono);
-  text-transform: uppercase;
-  letter-spacing: 1px;
+  font: 13px var(--sans);
   padding-top: 2px;
 }
 .drawer dd {
@@ -263,9 +256,7 @@
   font-variant-numeric: tabular-nums;
 }
 .kpi .k {
-  font: 600 10.5px var(--mono);
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
+  font: 600 13px var(--sans);
   color: var(--faint);
   margin-bottom: 6px;
 }

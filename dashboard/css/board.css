@@ -67,12 +67,12 @@
 }
 .band {
   display: inline-block;
-  font: 600 10.5px var(--mono);
-  letter-spacing: 1px;
+  font: 600 13px var(--sans);
+}
+.band::first-letter,
+.chip::first-letter,
+.tag::first-letter {
   text-transform: uppercase;
-  border: 1px solid currentColor;
-  border-radius: 6px;
-  padding: 2px 7px;
 }
 .ce {
   display: grid;
@@ -138,12 +138,7 @@
 /* severity, tables, chips */
 .chip {
   display: inline-block;
-  font: 600 10.5px var(--mono);
-  letter-spacing: 0.7px;
-  text-transform: uppercase;
-  border-radius: 6px;
-  padding: 2px 7px;
-  border: 1px solid currentColor;
+  font: 600 13px var(--sans);
   white-space: nowrap;
 }
 .sev-critical {
@@ -166,30 +161,20 @@
 }
 .tag {
   display: inline-block;
-  font: 10.5px var(--mono);
-  letter-spacing: 0.6px;
-  text-transform: uppercase;
-  border-radius: 6px;
-  padding: 2px 7px;
-  border: 1px solid var(--line);
+  font: 600 13px var(--sans);
   color: var(--muted);
 }
 .tag.ok {
   color: var(--accent);
-  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
 }
 .tag.flag {
   color: var(--warn);
-  border-color: color-mix(in srgb, var(--warn) 50%, transparent);
 }
 .tq {
   display: inline-block;
-  font: 600 11px var(--mono);
+  font: 600 12px var(--mono);
   color: var(--accent2);
-  border: 1px solid color-mix(in srgb, var(--accent2) 40%, transparent);
-  border-radius: 5px;
-  padding: 1px 6px;
-  margin: 1px 3px 1px 0;
+  margin-right: 8px;
   white-space: nowrap;
 }
 .sevbar {
@@ -230,9 +215,7 @@ table {
 th {
   text-align: left;
   color: var(--faint);
-  font: 600 10.5px var(--mono);
-  text-transform: uppercase;
-  letter-spacing: 1.1px;
+  font: 600 13px var(--sans);
   padding: 8px 10px 10px;
   border-bottom: 1px solid var(--line);
 }
@@ -390,9 +373,7 @@ a.cite {
   align-items: center;
 }
 .strip .k {
-  font: 10.5px var(--mono);
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
+  font: 13px var(--sans);
   color: var(--faint);
 }
 .strip .v {
@@ -417,6 +398,8 @@ a.cite {
   margin: 10px 0;
   display: block;
   overflow-x: auto;
+  width: 100%;
+  min-width: 0; /* scroll inside the report, not the page */
 }
 .report hr {
   border: 0;

@@ -16,7 +16,8 @@ $("side").addEventListener("click", (e) => {
   if (e.target.closest("button[data-tab], .dumpbtn")) setMenu(false);
 });
 
-$("mlogo").innerHTML = $("sidelogo").innerHTML.replace("<small>memory · crypto triage</small>", "");
+$("mlogo").innerHTML = $("sidelogo").innerHTML;
+$("mlogo").querySelector("small").remove();
 
 $("cvlogo").innerHTML = $("sidelogo").querySelector("svg").outerHTML;
 

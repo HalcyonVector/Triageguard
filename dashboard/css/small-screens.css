@@ -164,8 +164,7 @@
     gap: 14px 20px;
   }
   /* wide tables scroll sideways inside their card instead of squeezing to one word per line */
-  .tablewrap > table:not(.cmat),
-  .report table {
+  .tablewrap > table:not(.cmat) {
     min-width: 600px;
   }
   .tablewrap {

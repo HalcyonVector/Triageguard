@@ -44,12 +44,12 @@ function fusionSvg(d) {
       v = sc[h];
     s += `<path d="M440 ${y} C 480 ${y}, 480 ${height / 2}, 515 ${height / 2}" stroke="${col[h]}" stroke-width="${h === "exposure" ? 2 : 3}" ${h === "exposure" ? 'stroke-dasharray="5 4"' : ""} fill="none"/>`;
     s += `<rect x="300" y="${y - 26}" width="140" height="52" rx="9" fill="${panel}" stroke="${col[h]}"/>`;
-    s += `<text x="312" y="${y - 7}" font-size="10" fill="${muted}" letter-spacing="1">${h === "exposure" ? "EXPOSURE ×" + sc.reliability : "COMPROMISE"}</text>`;
+    s += `<text x="312" y="${y - 7}" font-size="12" fill="${muted}">${h === "exposure" ? "Exposure ×" + sc.reliability : "Compromise"}</text>`;
     s += `<text x="312" y="${y + 16}" font-size="20" font-weight="700" fill="${text}">${v}</text>`;
   });
   const oc = css("--" + (sc.band === "none" ? "faint" : sc.band));
   s += `<rect x="515" y="${height / 2 - 38}" width="122" height="76" rx="11" fill="${panel}" stroke="${oc}" stroke-width="2"/>`;
-  s += `<text x="528" y="${height / 2 - 16}" font-size="10" fill="${muted}" letter-spacing="1">OVERALL</text>`;
+  s += `<text x="528" y="${height / 2 - 16}" font-size="12" fill="${muted}">Overall</text>`;
   s += `<text x="528" y="${height / 2 + 20}" font-size="32" font-weight="700" fill="${oc}">${sc.risk}</text>`;
   s += `<line x1="0" y1="${height - 1}" x2="${W}" y2="${height - 1}" stroke="${line}"/>`;
   return s + "</svg>";

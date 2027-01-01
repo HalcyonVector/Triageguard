@@ -30,9 +30,7 @@ export function renderHeader() {
   $("subtitle").textContent = scope === "dump" ? `${name}: ${sub}` : sub;
   $("scope").className = "pill" + (scope === "all" ? " all" : "");
   $("scope").textContent =
-    scope === "all"
-      ? `${state.data.dumps.length} DUMPS`
-      : (dump().meta.os || "").toUpperCase() || "DUMP";
+    scope === "all" ? `${state.data.dumps.length} dumps` : dump().meta.os || "";
   document
     .querySelectorAll("nav button")
     .forEach((b) => b.classList.toggle("on", b.dataset.tab === state.tab));
