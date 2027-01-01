@@ -18,68 +18,45 @@
     <link rel="stylesheet" href="css/board.css" />
     <link rel="stylesheet" href="css/attack-findings.css" />
     <link rel="stylesheet" href="css/dumps-dialog.css" />
-    <link rel="stylesheet" href="css/cover-footer.css" />
+    <link rel="stylesheet" href="css/cover.css" />
+    <link rel="stylesheet" href="css/footer.css" />
     <link rel="stylesheet" href="css/small-screens.css" />
   </head>
   <body>
     <section class="cover" id="cover" aria-label="Project cover">
+      <div
+        class="field"
+        id="field"
+        role="group"
+        aria-label="Real finds, at their addresses in memory"
+      ></div>
       <div class="cv">
-        <div class="cvhero">
-          <div class="cvl">
-            <div class="brand">
-              <span id="cvlogo"></span>
-              <h1>Triage<span>Guard</span></h1>
-            </div>
-            <p class="tagline">Crypto-focused triage for Windows and Linux memory dumps.</p>
-            <p class="lede">
-              TriageGuard runs Volatility 3 over a memory dump, plus an optional pcap, and searches
-              what it extracts for cipher constants, RSA keys, JWTs and OTP secrets. Weak RSA keys
-              are flagged, and a private key is rebuilt when its primes are still in memory. Every
-              finding gets an ID such as F12, and the LLM-written report has to cite those IDs.
-            </p>
-            <div class="go">
-              <button class="primary" id="enter" type="button">
-                Open the dashboard
-                <svg
-                  viewBox="0 0 24 24"
-                  width="16"
-                  height="16"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.4"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M5 12h14M13 6l6 6-6 6" />
-                </svg>
-              </button>
-              <a
-                class="ghost"
-                href="https://github.com/HalcyonVector/Triageguard"
-                target="_blank"
-                rel="noopener"
-                >Source on GitHub</a
-              >
-            </div>
-          </div>
-          <div class="hexwin" aria-hidden="true">
-            <div class="bar"><span>Sample hexdump: byte patterns the detectors match</span></div>
-            <div class="hex" id="hex"></div>
-            <div class="hits" id="hits"></div>
-          </div>
+        <p class="brand">
+          <span id="cvlogo"></span><b>Triage<span>Guard</span></b>
+        </p>
+        <div class="cvsay">
+          <h1>What was left in memory?</h1>
+          <p class="lede">
+            Broken keys, injected programs and login tokens, found in <span id="cvcount"></span>
+            memory dumps from Windows and Linux computers.
+          </p>
+          <button class="primary" id="enter" type="button">Open the dashboard</button>
         </div>
+        <p class="note">
+          The finds and addresses are real. The bytes around them are filler. Press one to read it.
+        </p>
       </div>
       <footer class="appfoot cvbar">
         <div class="fbrand">
           <b>Triage<span>Guard</span></b>
         </div>
         <div class="fcred">
-          Built by <strong>Sagnik</strong> ·
+          Built by <strong>Sagnik</strong>
           <a class="hl" href="https://github.com/HalcyonVector" target="_blank" rel="noopener"
             >@HalcyonVector</a
           >
-          <i>·</i> Dumps from public forensics datasets, synthetic keys only <i>·</i>
-          <a class="hl" href="#" data-go="methods" data-cover="1">Methods</a> <i>·</i>
+          Dumps from public forensics datasets, synthetic keys only
+          <a class="hl" href="#" data-go="methods" data-cover="1">Methods</a>
           <a
             class="hl"
             href="https://github.com/HalcyonVector/Triageguard"
@@ -87,7 +64,6 @@
             rel="noopener"
             >Source</a
           >
-          <i>·</i>
           <a
             class="hl"
             href="https://github.com/HalcyonVector/Triageguard/blob/main/LICENSE"

@@ -1,0 +1,240 @@
+/* cover page: one wall of memory, with real finds lit where they were found */
+.cover {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden auto;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s;
+}
+.cover.gone {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.cv {
+  --edge: clamp(20px, 5vw, 96px);
+  flex: 1 0 auto;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 24px;
+  padding: 32px var(--edge) 24px;
+  /* the words lie over the wall, so presses go through to the finds */
+  pointer-events: none;
+}
+.cv > * {
+  position: relative;
+}
+.cv .brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 0;
+  font: 700 22px/1 var(--sans);
+}
+.cv .brand svg {
+  width: 30px;
+  height: auto;
+}
+.cv .brand b span {
+  color: var(--accent);
+}
+.cvsay {
+  align-self: center;
+  justify-self: start;
+  width: min(43%, 720px);
+}
+.cvsay h1 {
+  margin: 0;
+  font: 700 clamp(44px, 6.2vw, 116px)/0.95 var(--sans);
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.cvsay .lede {
+  max-width: 30em;
+  margin: 28px 0 32px;
+  color: var(--muted);
+  font-size: clamp(17px, 1.25vw, 21px);
+  line-height: 1.5;
+}
+.cvsay .primary {
+  min-height: 52px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--ink-on-accent);
+  font: 600 17px var(--sans);
+  pointer-events: auto;
+}
+.cvsay .primary:hover {
+  background: color-mix(in srgb, var(--accent) 82%, white);
+}
+.cv .note {
+  margin: 0;
+  color: var(--faint);
+  font-size: 14px;
+}
+
+/* the wall of bytes */
+.field {
+  --line-height: 30px;
+  position: absolute;
+  inset: 0 0 48px;
+  overflow: hidden;
+}
+.field .bytes {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  font: 15px / var(--line-height) var(--mono);
+  color: color-mix(in srgb, var(--muted) 34%, var(--bg));
+  mask-image: linear-gradient(90deg, transparent 30%, black 62%);
+}
+.field .lens {
+  color: var(--text);
+  mask-image: radial-gradient(circle 150px at var(--x, -300px) var(--y, 0), black, transparent);
+}
+.find {
+  position: absolute;
+  top: calc(var(--row) * var(--line-height));
+  left: calc(var(--column) * 3ch);
+  display: grid;
+  justify-items: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 15px / var(--line-height) var(--mono);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  animation: light-up 0.35s calc(0.2s + var(--at) * 2.4s) both;
+}
+.find .raw {
+  margin-left: -1ch;
+  padding: 0 1ch;
+  background: var(--c);
+  color: var(--ink-on-accent);
+  font-weight: 600;
+}
+.find .about {
+  display: grid;
+  margin-left: -1ch;
+  padding: 10px 1ch 12px;
+  background: var(--bg);
+  font: 15px/1.4 var(--sans);
+  color: var(--text);
+}
+.find b {
+  font-size: 19px;
+  font-weight: 600;
+}
+.find small {
+  font-size: 14px;
+  color: var(--muted);
+}
+.find:hover b {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.find:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 4px;
+}
+/* one pass down the wall; the finds light up as it reaches them */
+.field .scan {
+  position: absolute;
+  inset: 0 0 auto 40%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent));
+  animation: scan 2.4s 0.2s linear both;
+}
+@keyframes scan {
+  from {
+    transform: translateY(0);
+  }
+  99% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(100svh);
+    opacity: 0;
+  }
+}
+@keyframes light-up {
+  from {
+    opacity: 0;
+  }
+}
+.cover .appfoot.cvbar {
+  position: relative;
+  margin: 0;
+  padding: 12px clamp(20px, 5vw, 96px);
+  background: var(--bg);
+}
+.cvbar .fcred a {
+  margin-inline: 6px;
+}
+
+@media (max-width: 1000px) {
+  .cv {
+    flex: none;
+    padding-top: 24px;
+    grid-template-rows: auto;
+  }
+  .cvsay {
+    width: auto;
+  }
+  .cvsay .lede {
+    margin: 20px 0 24px;
+  }
+  .field {
+    --line-height: 26px;
+    position: relative;
+    inset: auto;
+    order: 1;
+    flex: 1 0 680px;
+  }
+  .cvbar {
+    order: 2;
+  }
+  .field .bytes {
+    mask-image: none;
+    font-size: 13px;
+  }
+  .find {
+    left: 3ch;
+    right: 2ch;
+    justify-content: start;
+    font-size: 13px;
+  }
+  .find .raw {
+    max-width: 100%;
+    overflow: hidden;
+  }
+  .find .about {
+    white-space: normal;
+  }
+  .field .lens,
+  .field .scan {
+    display: none;
+  }
+}
+.field.still .find {
+  animation: none;
+}
+.field.still .scan {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .find {
+    animation: none;
+  }
+  .field .scan {
+    display: none;
+  }
+}

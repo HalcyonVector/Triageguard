@@ -3,6 +3,7 @@
 import "./analyse.js";
 import "./cover.js";
 import { reload } from "./data.js";
+import { drawField } from "./memory-field.js";
 import { show } from "./navigation.js";
 import { renderDumpViews } from "./sidebar.js";
 import { state } from "./state.js";
@@ -17,6 +18,7 @@ reload(null, null)
       renderDumpViews();
     }
     show(store.get("tg-tab") || "board");
+    drawField();
   })
   .catch((e) => {
     $("board").innerHTML =

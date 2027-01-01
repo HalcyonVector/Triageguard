@@ -1,0 +1,68 @@
+/* app footer: one slim row under every tab */
+main {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+main > section:not(.hidden) {
+  flex: 1 0 auto;
+}
+.appfoot {
+  margin: 56px calc(-1 * var(--mp, 0px)) 0;
+  padding: 14px var(--mp, 0px);
+  border-top: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+}
+.appfoot .fbrand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.appfoot .fbrand svg {
+  width: 20px;
+  height: 22px;
+}
+.appfoot .fbrand b {
+  font: 700 15px var(--sans);
+}
+.appfoot .fbrand b span {
+  color: var(--accent);
+  font-weight: 600;
+}
+.appfoot .fcred {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.appfoot .fcred strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.appfoot .fcred i {
+  font-style: normal;
+  margin: 0 4px;
+  color: var(--faint);
+}
+.appfoot a.hl {
+  color: var(--accent);
+  text-decoration: none;
+}
+.appfoot a.hl:hover {
+  opacity: 0.8;
+}
+@media (max-width: 700px) {
+  .appfoot {
+    flex-direction: column;
+    text-align: center;
+    gap: 6px;
+  }
+  .appfoot .fcred {
+    font-size: 11px;
+  }
+}
