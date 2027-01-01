@@ -523,6 +523,21 @@ def test_campaign_links_only_rare_shared_evidence():
     assert top["linked"] and [x["type"] for x in top["shared"]] == ["process", "ip"]
 
 
+def test_ordinary_windows_activity_links_nothing():
+    from triageguard import campaign
+
+    rows = [{"ImageFileName": n} for n in ("SkypeApp.exe", "LockApp.exe", "MicrosoftEdgeU", "WWAHost.exe")]
+    bing, edgecast = "204.79.197.200", "192.229.221.95"
+    net = {"kind": "network", "data": {"rows": [{"ForeignAddr": bing}, {"ForeignAddr": edgecast}]}}
+    assert campaign.indicators([{"kind": "processes", "data": {"rows": rows}}, net]) == []
+
+
+def test_saved_results_link_only_the_known_shared_intrusion():
+    from triageguard import campaign
+
+    assert campaign.load("results")["campaigns"] == [["win10", "winserver"]]
+
+
 def test_ground_truth_reads_back_a_live_aes_key():
     from pathlib import Path
 

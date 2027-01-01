@@ -43,9 +43,26 @@ msinfo32.exe Microsoft.Photos.exe iexplore.exe winword.exe excel.exe outlook.exe
 vmtoolsd.exe vm3dservice.exe VGAuthService.exe VBoxService.exe VBoxTray.exe vmacthlp.exe
 DumpIt.exe winpmem.exe RamCapture64.exe
 AggregatorHost.exe ShellHost.exe SearchHost.exe Widgets.exe WidgetService.exe SecHealthUI.exe msedgewebview2.exe
+LockApp.exe WWAHost.exe WinStore.App.exe YourPhone.exe SkypeApp.exe SkypeBackgroundHost.exe MicrosoftEdgeUpdate.exe
 vmicsvc.exe mscorsvw.exe EMET_Service.exe EMET_Agent.exe VSSVC.exe wbengine.exe vdsldr.exe ipconfig.exe
 """.split()
 }
+
+# Blocks owned by Microsoft and by the Edgecast delivery network (ARIN registry, checked 2027-01-02).
+# Windows itself and millions of sites use them, so a shared address there says nothing about a shared
+# attacker. The cost: an attacker hosted in these blocks only links dumps through other evidence.
+SHARED_SERVICES = tuple(
+    ipaddress.ip_network(block)
+    for block in (
+        "13.64.0.0/11",
+        "13.96.0.0/13",
+        "13.104.0.0/14",
+        "52.224.0.0/11",
+        "204.79.195.0/24",
+        "204.79.196.0/23",
+        "192.229.128.0/17",
+    )
+)
 
 
 # Linux: kernel threads and the daemons and desktop of a stock Ubuntu/Debian/RHEL install,
@@ -113,6 +130,17 @@ def public_ip(addr):
         return False
 
 
+def _shared_service(addr):
+    ip = ipaddress.ip_address(addr)
+    return any(ip in block for block in SHARED_SERVICES)
+
+
+def _tells_nothing(indicator):
+    """True for evidence that any two healthy computers could share."""
+    kind, value = indicator["type"], indicator["value"]
+    return (kind == "process" and _known(value)) or (kind == "ip" and _shared_service(value))
+
+
 def indicators(findings):
     """Indicators of one dump from its full findings (with data): [{type, value, label}]."""
     out = {}
@@ -129,7 +157,7 @@ def indicators(findings):
                     add("process", name.lower(), f"process {name}")
         elif kind == "network":
             for r in d.get("rows", []):
-                if public_ip(r.get("ForeignAddr")):
+                if public_ip(r.get("ForeignAddr")) and not _shared_service(r["ForeignAddr"]):
                     add("ip", str(r["ForeignAddr"]), f"connection to {r['ForeignAddr']}")
         elif kind == "binary" and d.get("sha256") and (d.get("entropy") or 0) >= 1.0:
             add("code", d["sha256"], f"same code ({d['sha256'][:12]})")  # near-empty regions match everywhere
@@ -192,6 +220,6 @@ def load(results_dir):
     dumps = {}
     for p in sorted(Path(results_dir, "dumps").glob("*/indicators.json")):
         inds = json.loads(p.read_text(encoding="utf-8"))
-        # re-filter saved process names, so a name added to the known lists later stops linking dumps
-        dumps[p.parent.name] = [x for x in inds if not (x["type"] == "process" and _known(x["value"]))]
+        # filter again, so a name or block added to the known lists later stops linking saved dumps
+        dumps[p.parent.name] = [x for x in inds if not _tells_nothing(x)]
     return link(dumps)
