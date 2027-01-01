@@ -5,7 +5,7 @@
   "kind": "processes",
   "title": "processes: 40 rows",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": ""
  },
  {
@@ -14,7 +14,7 @@
   "kind": "cmdlines",
   "title": "cmdlines: 40 rows",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": ""
  },
  {
@@ -23,7 +23,7 @@
   "kind": "network",
   "title": "network: 19685 rows",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": ""
  },
  {
@@ -32,7 +32,7 @@
   "kind": "injected",
   "title": "injected: 15 rows",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": ""
  },
  {
@@ -41,7 +41,7 @@
   "kind": "usb",
   "title": "usb: 19 rows",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": ""
  },
  {
@@ -50,7 +50,7 @@
   "kind": "suspicious_process",
   "title": "PID 1292 Microsoft.Acti: 5 RWX/injected region(s): 5 x executable private memory with code unique to this process",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "1292"
  },
  {
@@ -59,7 +59,7 @@
   "kind": "suspicious_process",
   "title": "PID 1236 svchost.exe: 1 RWX/injected region(s): 1 x region starts with zero bytes, no code at the region base",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "1236"
  },
  {
@@ -68,7 +68,7 @@
   "kind": "suspicious_process",
   "title": "PID 3724 spoolsv.exe: 4 RWX/injected region(s): 1 x executable private memory with code unique to this process; 3 x contains a PE header (MZ), likely injected DLL/EXE",
   "severity": "critical",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "3724"
  },
  {
@@ -77,7 +77,7 @@
   "kind": "suspicious_process",
   "title": "PID 3472 explorer.exe: 2 RWX/injected region(s): 2 x region starts with zero bytes, no code at the region base",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "3472"
  },
  {
@@ -86,7 +86,7 @@
   "kind": "suspicious_process",
   "title": "PID 400 ServerManager.: 3 RWX/injected region(s): 3 x executable private memory with code unique to this process",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "400"
  },
  {
@@ -95,7 +95,7 @@
   "kind": "binary",
   "title": "pid.1236.vad.0x1b10ee0000-0x1b10ee0fff.dmp: entropy 1.184, crypto imports [], yara []",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\out_winserver_20261013-012110\\malfind\\pid.1236.vad.0x1b10ee0000-0x1b10ee0fff.dmp",
+  "source": "pid.1236.vad.0x1b10ee0000-0x1b10ee0fff.dmp",
   "location": ""
  },
  {
@@ -104,7 +104,7 @@
   "kind": "binary",
   "title": "pid.1292.vad.0x10500100000-0x1050010cfff.dmp: entropy 0.096, crypto imports [], yara []",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\out_winserver_20261013-012110\\malfind\\pid.1292.vad.0x10500100000-0x1050010cfff.dmp",
+  "source": "pid.1292.vad.0x10500100000-0x1050010cfff.dmp",
   "location": ""
  },
  {
@@ -113,7 +113,7 @@
   "kind": "binary",
   "title": "pid.1292.vad.0x10500120000-0x1050012ffff.dmp: entropy 0.278, crypto imports [], yara []",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\out_winserver_20261013-012110\\malfind\\pid.1292.vad.0x10500120000-0x1050012ffff.dmp",
+  "source": "pid.1292.vad.0x10500120000-0x1050012ffff.dmp",
   "location": ""
  },
  {
@@ -122,7 +122,7 @@
   "kind": "binary",
   "title": "pid.1292.vad.0x105001f0000-0x105001fffff.dmp: entropy 0.053, crypto imports [], yara []",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\out_winserver_20261013-012110\\malfind\\pid.1292.vad.0x105001f0000-0x105001fffff.dmp",
+  "source": "pid.1292.vad.0x105001f0000-0x105001fffff.dmp",
   "location": ""
  },
  {
@@ -131,7 +131,7 @@
   "kind": "binary",
   "title": "pid.1292.vad.0x7ff5ff8d0000-0x7ff5ff8dffff.dmp: entropy 0.036, crypto imports [], yara []",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\out_winserver_20261013-012110\\malfind\\pid.1292.vad.0x7ff5ff8d0000-0x7ff5ff8dffff.dmp",
+  "source": "pid.1292.vad.0x7ff5ff8d0000-0x7ff5ff8dffff.dmp",
   "location": ""
  },
  {
@@ -140,7 +140,7 @@
   "kind": "binary",
   "title": "pid.1292.vad.0x7ff5ff8e0000-0x7ff5ff97ffff.dmp: entropy 0.003, crypto imports [], yara []",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\out_winserver_20261013-012110\\malfind\\pid.1292.vad.0x7ff5ff8e0000-0x7ff5ff97ffff.dmp",
+  "source": "pid.1292.vad.0x7ff5ff8e0000-0x7ff5ff97ffff.dmp",
   "location": ""
  },
  {
@@ -149,7 +149,7 @@
   "kind": "binary",
   "title": "pid.3472.vad.0x5770000-0x5770fff.dmp: entropy 0.589, crypto imports [], yara []",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\out_winserver_20261013-012110\\malfind\\pid.3472.vad.0x5770000-0x5770fff.dmp",
+  "source": "pid.3472.vad.0x5770000-0x5770fff.dmp",
   "location": ""
  },
  {
@@ -158,7 +158,7 @@
   "kind": "binary",
   "title": "pid.3472.vad.0xd840000-0xd840fff.dmp: entropy 1.413, crypto imports [], yara []",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\out_winserver_20261013-012110\\malfind\\pid.3472.vad.0xd840000-0xd840fff.dmp",
+  "source": "pid.3472.vad.0xd840000-0xd840fff.dmp",
   "location": ""
  },
  {
@@ -167,7 +167,7 @@
   "kind": "binary",
   "title": "pid.3724.vad.0x4afbf20000-0x4afbf51fff.dmp: entropy 5.993, crypto imports [], yara []",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\out_winserver_20261013-012110\\malfind\\pid.3724.vad.0x4afbf20000-0x4afbf51fff.dmp",
+  "source": "pid.3724.vad.0x4afbf20000-0x4afbf51fff.dmp",
   "location": ""
  },
  {
@@ -176,7 +176,7 @@
   "kind": "binary",
   "title": "pid.3724.vad.0x4afc070000-0x4afc0a8fff.dmp: entropy 5.523, crypto imports [], yara []",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\out_winserver_20261013-012110\\malfind\\pid.3724.vad.0x4afc070000-0x4afc0a8fff.dmp",
+  "source": "pid.3724.vad.0x4afc070000-0x4afc0a8fff.dmp",
   "location": ""
  },
  {
@@ -185,7 +185,7 @@
   "kind": "binary",
   "title": "pid.3724.vad.0x4afc1f0000-0x4afc25afff.dmp: entropy 5.689, crypto imports [], yara []",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\out_winserver_20261013-012110\\malfind\\pid.3724.vad.0x4afc1f0000-0x4afc25afff.dmp",
+  "source": "pid.3724.vad.0x4afc1f0000-0x4afc25afff.dmp",
   "location": ""
  },
  {
@@ -194,7 +194,7 @@
   "kind": "binary",
   "title": "pid.3724.vad.0x4afc260000-0x4afc283fff.dmp: entropy 5.424, crypto imports [], yara []",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\out_winserver_20261013-012110\\malfind\\pid.3724.vad.0x4afc260000-0x4afc283fff.dmp",
+  "source": "pid.3724.vad.0x4afc260000-0x4afc283fff.dmp",
   "location": ""
  },
  {
@@ -203,7 +203,7 @@
   "kind": "binary",
   "title": "pid.400.vad.0x5dc9cb0000-0x5dc9cbcfff.dmp: entropy 0.107, crypto imports [], yara []",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\out_winserver_20261013-012110\\malfind\\pid.400.vad.0x5dc9cb0000-0x5dc9cbcfff.dmp",
+  "source": "pid.400.vad.0x5dc9cb0000-0x5dc9cbcfff.dmp",
   "location": ""
  },
  {
@@ -212,7 +212,7 @@
   "kind": "binary",
   "title": "pid.400.vad.0x5dc9ce0000-0x5dc9ceffff.dmp: entropy 1.138, crypto imports [], yara []",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\out_winserver_20261013-012110\\malfind\\pid.400.vad.0x5dc9ce0000-0x5dc9ceffff.dmp",
+  "source": "pid.400.vad.0x5dc9ce0000-0x5dc9ceffff.dmp",
   "location": ""
  },
  {
@@ -221,7 +221,7 @@
   "kind": "binary",
   "title": "pid.400.vad.0x5dc9e70000-0x5dc9e7ffff.dmp: entropy 0.662, crypto imports [], yara []",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\out_winserver_20261013-012110\\malfind\\pid.400.vad.0x5dc9e70000-0x5dc9e7ffff.dmp",
+  "source": "pid.400.vad.0x5dc9e70000-0x5dc9e7ffff.dmp",
   "location": ""
  },
  {
@@ -230,7 +230,7 @@
   "kind": "algorithm",
   "title": "AES identified (99.9%, implementation constants) in citadeldc01.mem",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0xc52140"
  },
  {
@@ -239,7 +239,7 @@
   "kind": "algorithm",
   "title": "ECC P-256 identified (99.7%, implementation constants) in citadeldc01.mem",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x293f314"
  },
  {
@@ -248,7 +248,7 @@
   "kind": "algorithm",
   "title": "RSA identified (97.8%, implementation constants) in citadeldc01.mem",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x30de5"
  },
  {
@@ -257,7 +257,7 @@
   "kind": "algorithm",
   "title": "AES-GCM identified (95.5%, API/string references only) in citadeldc01.mem",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0xda97200"
  },
  {
@@ -266,7 +266,7 @@
   "kind": "algorithm",
   "title": "ECC secp256k1 identified (92.8%, implementation constants) in citadeldc01.mem",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x23fa90"
  },
  {
@@ -275,7 +275,7 @@
   "kind": "algorithm",
   "title": "generic identified (83.2%, API/string references only) in citadeldc01.mem",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x2e1d02e"
  },
  {
@@ -284,7 +284,7 @@
   "kind": "algorithm",
   "title": "DES identified (80.0%, implementation constants) in citadeldc01.mem",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x3496ee30"
  },
  {
@@ -293,7 +293,7 @@
   "kind": "algorithm",
   "title": "3DES identified (72.0%, API/string references only) in citadeldc01.mem",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x20684f3b"
  },
  {
@@ -302,7 +302,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (CAPI blob), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x3158bc"
  },
  {
@@ -311,7 +311,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (CAPI blob), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x2ebaf44"
  },
  {
@@ -320,7 +320,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (CAPI blob), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x71107ae0"
  },
  {
@@ -329,7 +329,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=3 (CNG blob), strength 88/100 (112-bit security, non-compliant exponent (FIPS 186-5)): small exponent",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x2dd39820"
  },
  {
@@ -338,7 +338,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=65537 (DER SPKI), strength 88/100 (112-bit security, acceptable): shared modulus",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x312f6"
  },
  {
@@ -347,7 +347,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=65537 (DER SPKI), strength 88/100 (112-bit security, acceptable): shared modulus",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x31ce5"
  },
  {
@@ -356,7 +356,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=65537 (DER SPKI), strength 88/100 (112-bit security, acceptable): shared modulus",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x3238e"
  },
  {
@@ -365,7 +365,7 @@
   "kind": "rsa_key",
   "title": "RSA-1536 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x36b2600"
  },
  {
@@ -374,7 +374,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=3 (DER SPKI), strength 88/100 (112-bit security, non-compliant exponent (FIPS 186-5)): small exponent",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x6dd6ac8"
  },
  {
@@ -383,7 +383,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x7c9ea89"
  },
  {
@@ -392,7 +392,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0xc2b8ecc"
  },
  {
@@ -401,7 +401,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0xc39c58b"
  },
  {
@@ -410,7 +410,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0xc628f00"
  },
  {
@@ -419,7 +419,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0xdba041b"
  },
  {
@@ -428,7 +428,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x1638a0ec"
  },
  {
@@ -437,7 +437,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=6702873 (DER SPKI), strength 88/100 (112-bit security, acceptable): shared modulus",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x171d3edd"
  },
  {
@@ -446,7 +446,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=83529 (DER SPKI), strength 88/100 (112-bit security, acceptable): shared modulus",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x187f3edc"
  },
  {
@@ -455,7 +455,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=7266387 (DER SPKI), strength 88/100 (112-bit security, acceptable): shared modulus",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x1a70bedd"
  },
  {
@@ -464,7 +464,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x1b06dee5"
  },
  {
@@ -473,7 +473,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x1b1b355d"
  },
  {
@@ -482,7 +482,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x1b1c1042"
  },
  {
@@ -491,7 +491,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x223082a3"
  },
  {
@@ -500,7 +500,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x2230863c"
  },
  {
@@ -509,7 +509,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x223089d3"
  },
  {
@@ -518,7 +518,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x22308c72"
  },
  {
@@ -527,7 +527,7 @@
   "kind": "rsa_key",
   "title": "RSA-512 key e=65537 (DER SPKI), strength 0/100 (0-bit security, broken): modulus size",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x23d70337"
  },
  {
@@ -536,7 +536,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x289ca057"
  },
  {
@@ -545,7 +545,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x289ca5c4"
  },
  {
@@ -554,7 +554,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x289ca875"
  },
  {
@@ -563,7 +563,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x289cab25"
  },
  {
@@ -572,7 +572,7 @@
   "kind": "rsa_key",
   "title": "RSA-4096 key e=3 (DER SPKI), strength 100/100 (128-bit security, non-compliant exponent (FIPS 186-5)): small exponent",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x2a68ca6e"
  },
  {
@@ -581,7 +581,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x2d7b22e4"
  },
  {
@@ -590,7 +590,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x2d7b26d2"
  },
  {
@@ -599,7 +599,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=3 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size; small exponent",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x2d8f1a29"
  },
  {
@@ -608,7 +608,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x2e042d7a"
  },
  {
@@ -617,7 +617,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=3 (DER SPKI), strength 88/100 (112-bit security, non-compliant exponent (FIPS 186-5)): small exponent",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x2e1005c5"
  },
  {
@@ -626,7 +626,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=3 (DER SPKI), strength 88/100 (112-bit security, non-compliant exponent (FIPS 186-5)): small exponent",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x2e1175f9"
  },
  {
@@ -635,7 +635,7 @@
   "kind": "rsa_key",
   "title": "RSA-2047 key e=3 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size; small exponent",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x2e117b62"
  },
  {
@@ -644,7 +644,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=50557 (DER SPKI), strength 88/100 (112-bit security, non-compliant exponent (FIPS 186-5)): small exponent",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x2e2ab957"
  },
  {
@@ -653,7 +653,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x2e44d03f"
  },
  {
@@ -662,7 +662,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x2e44d3c5"
  },
  {
@@ -671,7 +671,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x2e44d67b"
  },
  {
@@ -680,7 +680,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x2e44d957"
  },
  {
@@ -689,7 +689,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x2e44dc89"
  },
  {
@@ -698,7 +698,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x2e46b969"
  },
  {
@@ -707,7 +707,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x2e481244"
  },
  {
@@ -716,7 +716,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x2e48160f"
  },
  {
@@ -725,7 +725,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x2e4819fd"
  },
  {
@@ -734,7 +734,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x2e481da7"
  },
  {
@@ -743,7 +743,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=3 (DER SPKI), strength 88/100 (112-bit security, non-compliant exponent (FIPS 186-5)): small exponent",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x2e58a15f"
  },
  {
@@ -752,7 +752,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=3 (DER SPKI), strength 88/100 (112-bit security, non-compliant exponent (FIPS 186-5)): small exponent",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x2e6ffc0b"
  },
  {
@@ -761,7 +761,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x2e85cc0e"
  },
  {
@@ -770,7 +770,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x2eabc9cb"
  },
  {
@@ -779,7 +779,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x2ed03090"
  },
  {
@@ -788,7 +788,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x2ed03441"
  },
  {
@@ -797,7 +797,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x2ed037bc"
  },
  {
@@ -806,7 +806,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=3 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size; small exponent",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x2ed03e38"
  },
  {
@@ -815,7 +815,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x2ed04228"
  },
  {
@@ -824,7 +824,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x2ed0454e"
  },
  {
@@ -833,7 +833,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x2ed4e013"
  },
  {
@@ -842,7 +842,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x2ed4e392"
  },
  {
@@ -851,7 +851,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=3 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size; small exponent",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x2ed4e94d"
  },
  {
@@ -860,7 +860,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=3 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size; small exponent",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x2ed4ecf2"
  },
  {
@@ -869,7 +869,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=3 (DER SPKI), strength 88/100 (112-bit security, non-compliant exponent (FIPS 186-5)): small exponent",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x2edea503"
  },
  {
@@ -878,7 +878,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=3 (DER SPKI), strength 88/100 (112-bit security, non-compliant exponent (FIPS 186-5)): small exponent",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x2ee4ccb2"
  },
  {
@@ -887,7 +887,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=3 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size; small exponent",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x30c8758a"
  },
  {
@@ -896,7 +896,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=3 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size; small exponent",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x30c8792d"
  },
  {
@@ -905,7 +905,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=3 (DER SPKI), strength 88/100 (112-bit security, non-compliant exponent (FIPS 186-5)): small exponent",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x30e0200f"
  },
  {
@@ -914,7 +914,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=43147 (DER SPKI), strength 88/100 (112-bit security, non-compliant exponent (FIPS 186-5)): small exponent",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x30e02d25"
  },
  {
@@ -923,7 +923,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x318895ed"
  },
  {
@@ -932,7 +932,7 @@
   "kind": "rsa_key",
   "title": "RSA-4096 key e=40409 (DER SPKI), strength 100/100 (128-bit security, non-compliant exponent (FIPS 186-5)): small exponent",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x319126fa"
  },
  {
@@ -941,7 +941,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x3196f2bf"
  },
  {
@@ -950,7 +950,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x3196f688"
  },
  {
@@ -959,7 +959,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x319b0342"
  },
  {
@@ -968,7 +968,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x319b0642"
  },
  {
@@ -977,7 +977,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x319b09b5"
  },
  {
@@ -986,7 +986,7 @@
   "kind": "rsa_key",
   "title": "RSA-4096 key e=62353 (DER SPKI), strength 100/100 (128-bit security, non-compliant exponent (FIPS 186-5)): small exponent",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x319dc1fd"
  },
  {
@@ -995,7 +995,7 @@
   "kind": "rsa_key",
   "title": "RSA-2047 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x31a88221"
  },
  {
@@ -1004,7 +1004,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x31b020fa"
  },
  {
@@ -1013,7 +1013,7 @@
   "kind": "rsa_key",
   "title": "RSA-4096 key e=3 (DER SPKI), strength 100/100 (128-bit security, non-compliant exponent (FIPS 186-5)): small exponent",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x31b2d765"
  },
  {
@@ -1022,7 +1022,7 @@
   "kind": "rsa_key",
   "title": "RSA-1000 key e=65537 (DER SPKI), strength 62/100 (79.1-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x379cc5c8"
  },
  {
@@ -1031,7 +1031,7 @@
   "kind": "rsa_summary",
   "title": "332 RSA keys with no weaknesses and 9 corrupt key-like structures in citadeldc01.mem",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": ""
  },
  {
@@ -1040,7 +1040,7 @@
   "kind": "entropy",
   "title": "200 high-entropy regions (1753088 bytes) in citadeldc01.mem",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\citadeldc01.mem",
+  "source": "citadeldc01.mem",
   "location": "0x31000"
  },
  {
@@ -1049,7 +1049,7 @@
   "kind": "algorithm",
   "title": "generic identified (51.0%, API/string references only) in pid.3724.vad.0x4afbf20000-0x4afbf51fff.dmp",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\out_winserver_20261013-012110\\malfind\\pid.3724.vad.0x4afbf20000-0x4afbf51fff.dmp",
+  "source": "pid.3724.vad.0x4afbf20000-0x4afbf51fff.dmp",
   "location": "0x2ac69"
  },
  {
@@ -1058,7 +1058,7 @@
   "kind": "algorithm",
   "title": "AES identified (30.0%, API/string references only) in pid.3724.vad.0x4afbf20000-0x4afbf51fff.dmp",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\out_winserver_20261013-012110\\malfind\\pid.3724.vad.0x4afbf20000-0x4afbf51fff.dmp",
+  "source": "pid.3724.vad.0x4afbf20000-0x4afbf51fff.dmp",
   "location": "0x222c1"
  },
  {
@@ -1067,7 +1067,7 @@
   "kind": "algorithm",
   "title": "RSA identified (20.0%, API/string references only) in pid.3724.vad.0x4afbf20000-0x4afbf51fff.dmp",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\out_winserver_20261013-012110\\malfind\\pid.3724.vad.0x4afbf20000-0x4afbf51fff.dmp",
+  "source": "pid.3724.vad.0x4afbf20000-0x4afbf51fff.dmp",
   "location": "0x2ac57"
  },
  {
@@ -1076,7 +1076,7 @@
   "kind": "algorithm",
   "title": "generic identified (51.0%, API/string references only) in pid.3724.vad.0x4afc070000-0x4afc0a8fff.dmp",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\out_winserver_20261013-012110\\malfind\\pid.3724.vad.0x4afc070000-0x4afc0a8fff.dmp",
+  "source": "pid.3724.vad.0x4afc070000-0x4afc0a8fff.dmp",
   "location": "0x2c3a8"
  },
  {
@@ -1085,7 +1085,7 @@
   "kind": "algorithm",
   "title": "AES identified (30.0%, API/string references only) in pid.3724.vad.0x4afc070000-0x4afc0a8fff.dmp",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\out_winserver_20261013-012110\\malfind\\pid.3724.vad.0x4afc070000-0x4afc0a8fff.dmp",
+  "source": "pid.3724.vad.0x4afc070000-0x4afc0a8fff.dmp",
   "location": "0x23a00"
  },
  {
@@ -1094,7 +1094,7 @@
   "kind": "algorithm",
   "title": "RSA identified (20.0%, API/string references only) in pid.3724.vad.0x4afc070000-0x4afc0a8fff.dmp",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\out_winserver_20261013-012110\\malfind\\pid.3724.vad.0x4afc070000-0x4afc0a8fff.dmp",
+  "source": "pid.3724.vad.0x4afc070000-0x4afc0a8fff.dmp",
   "location": "0x2c396"
  },
  {
@@ -1103,7 +1103,7 @@
   "kind": "algorithm",
   "title": "generic identified (30.0%, API/string references only) in pid.3724.vad.0x4afc1f0000-0x4afc25afff.dmp",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001_dc\\out_winserver_20261013-012110\\malfind\\pid.3724.vad.0x4afc1f0000-0x4afc25afff.dmp",
+  "source": "pid.3724.vad.0x4afc1f0000-0x4afc25afff.dmp",
   "location": "0x4fa42"
  },
  {
@@ -1112,7 +1112,7 @@
   "kind": "pcap_summary",
   "title": "50 conversations, TLS SNI ['64.media.tumblr.com', '66.media.tumblr.com', '78.media.tumblr.com', 'a.thumbs.redditmedia.com', 'a125375509.cdn.optimizely.com'], weak TLS []",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\case001\\case001.pcap",
+  "source": "case001.pcap",
   "location": ""
  }
 ]

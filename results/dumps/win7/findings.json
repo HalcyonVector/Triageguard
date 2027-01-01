@@ -5,7 +5,7 @@
   "kind": "processes",
   "title": "processes: 42 rows",
   "severity": "info",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": ""
  },
  {
@@ -14,7 +14,7 @@
   "kind": "cmdlines",
   "title": "cmdlines: 42 rows",
   "severity": "info",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": ""
  },
  {
@@ -23,7 +23,7 @@
   "kind": "network",
   "title": "network: 65 rows",
   "severity": "info",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": ""
  },
  {
@@ -32,7 +32,7 @@
   "kind": "injected",
   "title": "injected: 7 rows",
   "severity": "info",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": ""
  },
  {
@@ -41,7 +41,7 @@
   "kind": "usb",
   "title": "usb: 13 rows",
   "severity": "info",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": ""
  },
  {
@@ -50,7 +50,7 @@
   "kind": "suspicious_process",
   "title": "PID 776 svchost.exe: 1 RWX/injected region(s): 1 x identical code in 5 processes, likely a system-wide hook",
   "severity": "medium",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": "776"
  },
  {
@@ -59,7 +59,7 @@
   "kind": "suspicious_process",
   "title": "PID 1052 svchost.exe: 1 RWX/injected region(s): 1 x identical code in 5 processes, likely a system-wide hook",
   "severity": "medium",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": "1052"
  },
  {
@@ -68,7 +68,7 @@
   "kind": "suspicious_process",
   "title": "PID 1312 explorer.exe: 2 RWX/injected region(s): 1 x identical code in 5 processes, likely a system-wide hook; 1 x region starts with zero bytes, no code at the region base",
   "severity": "medium",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": "1312"
  },
  {
@@ -77,7 +77,7 @@
   "kind": "suspicious_process",
   "title": "PID 2316 wmpnetwk.exe: 1 RWX/injected region(s): 1 x identical code in 5 processes, likely a system-wide hook",
   "severity": "medium",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": "2316"
  },
  {
@@ -86,7 +86,7 @@
   "kind": "suspicious_process",
   "title": "PID 2956 notepad.exe: 2 RWX/injected region(s): 1 x region starts with zero bytes, no code at the region base; 1 x identical code in 5 processes, likely a system-wide hook",
   "severity": "medium",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": "2956"
  },
  {
@@ -95,7 +95,7 @@
   "kind": "suspicious_process",
   "title": "PID 3940 cmd.exe: shell started by vmtoolsd.exe (PID 1756), not by a user session or another shell",
   "severity": "medium",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": "3940"
  },
  {
@@ -104,7 +104,7 @@
   "kind": "binary",
   "title": "pid.1052.vad.0x610000-0x611fff.dmp: entropy 5.009, crypto imports [], yara []",
   "severity": "info",
-  "source": "..\\data\\out_w7_v2\\malfind\\pid.1052.vad.0x610000-0x611fff.dmp",
+  "source": "pid.1052.vad.0x610000-0x611fff.dmp",
   "location": ""
  },
  {
@@ -113,7 +113,7 @@
   "kind": "binary",
   "title": "pid.1312.vad.0x1e80000-0x1e81fff.dmp: entropy 5.014, crypto imports [], yara []",
   "severity": "info",
-  "source": "..\\data\\out_w7_v2\\malfind\\pid.1312.vad.0x1e80000-0x1e81fff.dmp",
+  "source": "pid.1312.vad.0x1e80000-0x1e81fff.dmp",
   "location": ""
  },
  {
@@ -122,7 +122,7 @@
   "kind": "binary",
   "title": "pid.1312.vad.0x3130000-0x3130fff.dmp: entropy 2.575, crypto imports [], yara []",
   "severity": "info",
-  "source": "..\\data\\out_w7_v2\\malfind\\pid.1312.vad.0x3130000-0x3130fff.dmp",
+  "source": "pid.1312.vad.0x3130000-0x3130fff.dmp",
   "location": ""
  },
  {
@@ -131,7 +131,7 @@
   "kind": "binary",
   "title": "pid.2316.vad.0x970000-0x971fff.dmp: entropy 5.009, crypto imports [], yara []",
   "severity": "info",
-  "source": "..\\data\\out_w7_v2\\malfind\\pid.2316.vad.0x970000-0x971fff.dmp",
+  "source": "pid.2316.vad.0x970000-0x971fff.dmp",
   "location": ""
  },
  {
@@ -140,7 +140,7 @@
   "kind": "binary",
   "title": "pid.2956.vad.0x2a00000-0x2a00fff.dmp: entropy 2.019, crypto imports [], yara []",
   "severity": "info",
-  "source": "..\\data\\out_w7_v2\\malfind\\pid.2956.vad.0x2a00000-0x2a00fff.dmp",
+  "source": "pid.2956.vad.0x2a00000-0x2a00fff.dmp",
   "location": ""
  },
  {
@@ -149,7 +149,7 @@
   "kind": "binary",
   "title": "pid.2956.vad.0x2bd0000-0x2bd1fff.dmp: entropy 5.022, crypto imports [], yara []",
   "severity": "info",
-  "source": "..\\data\\out_w7_v2\\malfind\\pid.2956.vad.0x2bd0000-0x2bd1fff.dmp",
+  "source": "pid.2956.vad.0x2bd0000-0x2bd1fff.dmp",
   "location": ""
  },
  {
@@ -158,7 +158,7 @@
   "kind": "binary",
   "title": "pid.776.vad.0xde0000-0xde1fff.dmp: entropy 5.009, crypto imports [], yara []",
   "severity": "info",
-  "source": "..\\data\\out_w7_v2\\malfind\\pid.776.vad.0xde0000-0xde1fff.dmp",
+  "source": "pid.776.vad.0xde0000-0xde1fff.dmp",
   "location": ""
  },
  {
@@ -167,7 +167,7 @@
   "kind": "algorithm",
   "title": "AES identified (99.9%, implementation constants) in Challenge.vmem",
   "severity": "info",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": "0x5c530"
  },
  {
@@ -176,7 +176,7 @@
   "kind": "algorithm",
   "title": "ECC P-256 identified (99.7%, implementation constants) in Challenge.vmem",
   "severity": "info",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": "0x2d85a1c"
  },
  {
@@ -185,7 +185,7 @@
   "kind": "algorithm",
   "title": "RSA identified (97.8%, implementation constants) in Challenge.vmem",
   "severity": "info",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": "0x14c4c4"
  },
  {
@@ -194,7 +194,7 @@
   "kind": "algorithm",
   "title": "AES-GCM identified (95.5%, API/string references only) in Challenge.vmem",
   "severity": "info",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": "0x9ed40"
  },
  {
@@ -203,7 +203,7 @@
   "kind": "algorithm",
   "title": "ECC secp256k1 identified (92.8%, implementation constants) in Challenge.vmem",
   "severity": "info",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": "0x27c46090"
  },
  {
@@ -212,7 +212,7 @@
   "kind": "algorithm",
   "title": "generic identified (83.2%, API/string references only) in Challenge.vmem",
   "severity": "info",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": "0x6a224"
  },
  {
@@ -221,7 +221,7 @@
   "kind": "algorithm",
   "title": "DES identified (60.0%, implementation constants) in Challenge.vmem",
   "severity": "info",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": "0x333b00"
  },
  {
@@ -230,7 +230,7 @@
   "kind": "algorithm",
   "title": "3DES identified (60.0%, API/string references only) in Challenge.vmem",
   "severity": "info",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": "0xd75970"
  },
  {
@@ -239,7 +239,7 @@
   "kind": "algorithm",
   "title": "ChaCha20/Salsa20 identified (40.0%, implementation constants) in Challenge.vmem",
   "severity": "info",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": "0x10588fb0"
  },
  {
@@ -248,7 +248,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (CAPI blob), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": "0x15cddb4"
  },
  {
@@ -257,7 +257,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (CAPI blob), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": "0xd34b83d"
  },
  {
@@ -266,7 +266,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (CAPI blob), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": "0xe1c4d80"
  },
  {
@@ -275,7 +275,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (CAPI blob), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": "0x13039418"
  },
  {
@@ -284,7 +284,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (CAPI blob), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": "0x130394b0"
  },
  {
@@ -293,7 +293,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (CAPI blob), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": "0x13039548"
  },
  {
@@ -302,7 +302,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (CAPI blob), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": "0x31fba260"
  },
  {
@@ -311,7 +311,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (CAPI blob), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": "0x3a1c8810"
  },
  {
@@ -320,7 +320,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (CAPI blob), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": "0x3d7d2b68"
  },
  {
@@ -329,7 +329,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=3 (CNG blob), strength 88/100 (112-bit security, non-compliant exponent (FIPS 186-5)): small exponent",
   "severity": "low",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": "0x35e3598"
  },
  {
@@ -338,7 +338,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": "0x11cfd54"
  },
  {
@@ -347,7 +347,7 @@
   "kind": "rsa_key",
   "title": "RSA-1536 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": "0x30c9088"
  },
  {
@@ -356,7 +356,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": "0x68cb2be"
  },
  {
@@ -365,7 +365,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": "0x6a8c2ac"
  },
  {
@@ -374,7 +374,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": "0x84147be"
  },
  {
@@ -383,7 +383,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": "0x859527a"
  },
  {
@@ -392,7 +392,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": "0x889628b"
  },
  {
@@ -401,7 +401,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": "0x8a579ec"
  },
  {
@@ -410,7 +410,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": "0x8b186f9"
  },
  {
@@ -419,7 +419,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=3 (DER SPKI), strength 88/100 (112-bit security, non-compliant exponent (FIPS 186-5)): small exponent",
   "severity": "low",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": "0xaa8bb10"
  },
  {
@@ -428,7 +428,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": "0xaf2e029"
  },
  {
@@ -437,7 +437,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": "0xc7ef7e4"
  },
  {
@@ -446,7 +446,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": "0xc7efbaf"
  },
  {
@@ -455,7 +455,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": "0x1e9266dc"
  },
  {
@@ -464,7 +464,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": "0x273f3240"
  },
  {
@@ -473,7 +473,7 @@
   "kind": "rsa_key",
   "title": "RSA-1536 key e=3 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size; small exponent",
   "severity": "low",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": "0x2743032f"
  },
  {
@@ -482,7 +482,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": "0x2756f158"
  },
  {
@@ -491,7 +491,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": "0x309000d2"
  },
  {
@@ -500,7 +500,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": "0x30900bad"
  },
  {
@@ -509,7 +509,7 @@
   "kind": "rsa_summary",
   "title": "80 RSA keys with no weaknesses and 2 corrupt key-like structures in Challenge.vmem",
   "severity": "info",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": ""
  },
  {
@@ -518,7 +518,7 @@
   "kind": "entropy",
   "title": "200 high-entropy regions (839680 bytes) in Challenge.vmem",
   "severity": "info",
-  "source": "..\\data\\hacktoria\\Challenge.vmem",
+  "source": "Challenge.vmem",
   "location": "0x2a000"
  }
 ]

@@ -5,7 +5,7 @@
   "kind": "processes",
   "title": "processes: 344 rows",
   "severity": "info",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": ""
  },
  {
@@ -14,7 +14,7 @@
   "kind": "cmdlines",
   "title": "cmdlines: 344 rows",
   "severity": "info",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": ""
  },
  {
@@ -23,7 +23,7 @@
   "kind": "skipped",
   "title": "network: skipped (linux.sockstat timed out after 10 minutes)",
   "severity": "info",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": ""
  },
  {
@@ -32,7 +32,7 @@
   "kind": "injected",
   "title": "injected: 162 rows",
   "severity": "info",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": ""
  },
  {
@@ -41,7 +41,7 @@
   "kind": "bash",
   "title": "bash: 28 rows",
   "severity": "info",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": ""
  },
  {
@@ -50,7 +50,7 @@
   "kind": "suspicious_process",
   "title": "PID 880 networkd-dispat: 1 RWX/injected region(s): 1 x region starts with zero bytes, no code at the region base",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "880"
  },
  {
@@ -59,7 +59,7 @@
   "kind": "suspicious_process",
   "title": "PID 1032 unattended-upgr: 1 RWX/injected region(s): 1 x identical code in 4 processes, likely a system-wide hook",
   "severity": "medium",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "1032"
  },
  {
@@ -68,7 +68,7 @@
   "kind": "suspicious_process",
   "title": "PID 1702 gnome-shell: 34 RWX/injected region(s): 34 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "1702"
  },
  {
@@ -77,7 +77,7 @@
   "kind": "suspicious_process",
   "title": "PID 1814 gjs: 4 RWX/injected region(s): 4 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "1814"
  },
  {
@@ -86,7 +86,7 @@
   "kind": "suspicious_process",
   "title": "PID 2212 gjs: 5 RWX/injected region(s): 5 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "2212"
  },
  {
@@ -95,7 +95,7 @@
   "kind": "suspicious_process",
   "title": "PID 2254 gjs: 9 RWX/injected region(s): 9 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "2254"
  },
  {
@@ -104,7 +104,7 @@
   "kind": "suspicious_process",
   "title": "PID 3000 firefox: 10 RWX/injected region(s): 10 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "3000"
  },
  {
@@ -113,7 +113,7 @@
   "kind": "suspicious_process",
   "title": "PID 3161 Privileged Cont: 5 RWX/injected region(s): 5 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "3161"
  },
  {
@@ -122,7 +122,7 @@
   "kind": "suspicious_process",
   "title": "PID 3330 WebExtensions: 6 RWX/injected region(s): 6 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "3330"
  },
  {
@@ -131,7 +131,7 @@
   "kind": "suspicious_process",
   "title": "PID 3640 Isolated Web Co: 4 RWX/injected region(s): 4 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "3640"
  },
  {
@@ -140,7 +140,7 @@
   "kind": "suspicious_process",
   "title": "PID 3742 Isolated Web Co: 3 RWX/injected region(s): 3 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "3742"
  },
  {
@@ -149,7 +149,7 @@
   "kind": "suspicious_process",
   "title": "PID 3981 Isolated Web Co: 5 RWX/injected region(s): 5 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "3981"
  },
  {
@@ -158,7 +158,7 @@
   "kind": "suspicious_process",
   "title": "PID 4215 Isolated Web Co: 1 RWX/injected region(s): 1 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "4215"
  },
  {
@@ -167,7 +167,7 @@
   "kind": "suspicious_process",
   "title": "PID 4218 Isolated Web Co: 6 RWX/injected region(s): 6 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "4218"
  },
  {
@@ -176,7 +176,7 @@
   "kind": "suspicious_process",
   "title": "PID 4348 gnome-terminal-: 4 RWX/injected region(s): 4 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "4348"
  },
  {
@@ -185,7 +185,7 @@
   "kind": "suspicious_process",
   "title": "PID 4599 Isolated Web Co: 1 RWX/injected region(s): 1 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "4599"
  },
  {
@@ -194,7 +194,7 @@
   "kind": "suspicious_process",
   "title": "PID 4771 Isolated Web Co: 7 RWX/injected region(s): 7 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "4771"
  },
  {
@@ -203,7 +203,7 @@
   "kind": "suspicious_process",
   "title": "PID 4806 Isolated Web Co: 3 RWX/injected region(s): 3 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "4806"
  },
  {
@@ -212,7 +212,7 @@
   "kind": "suspicious_process",
   "title": "PID 5075 Isolated Web Co: 2 RWX/injected region(s): 2 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "5075"
  },
  {
@@ -221,7 +221,7 @@
   "kind": "suspicious_process",
   "title": "PID 5102 Isolated Web Co: 1 RWX/injected region(s): 1 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "5102"
  },
  {
@@ -230,7 +230,7 @@
   "kind": "suspicious_process",
   "title": "PID 5128 Isolated Web Co: 1 RWX/injected region(s): 1 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "5128"
  },
  {
@@ -239,7 +239,7 @@
   "kind": "suspicious_process",
   "title": "PID 5132 Isolated Web Co: 3 RWX/injected region(s): 3 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "5132"
  },
  {
@@ -248,7 +248,7 @@
   "kind": "suspicious_process",
   "title": "PID 5166 Isolated Web Co: 1 RWX/injected region(s): 1 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "5166"
  },
  {
@@ -257,7 +257,7 @@
   "kind": "suspicious_process",
   "title": "PID 5191 Isolated Web Co: 1 RWX/injected region(s): 1 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "5191"
  },
  {
@@ -266,7 +266,7 @@
   "kind": "suspicious_process",
   "title": "PID 5221 Isolated Web Co: 1 RWX/injected region(s): 1 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "5221"
  },
  {
@@ -275,7 +275,7 @@
   "kind": "suspicious_process",
   "title": "PID 5278 Isolated Web Co: 1 RWX/injected region(s): 1 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "5278"
  },
  {
@@ -284,7 +284,7 @@
   "kind": "suspicious_process",
   "title": "PID 5319 Isolated Web Co: 1 RWX/injected region(s): 1 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "5319"
  },
  {
@@ -293,7 +293,7 @@
   "kind": "suspicious_process",
   "title": "PID 5321 Isolated Web Co: 2 RWX/injected region(s): 2 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "5321"
  },
  {
@@ -302,7 +302,7 @@
   "kind": "suspicious_process",
   "title": "PID 5359 Isolated Web Co: 1 RWX/injected region(s): 1 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "5359"
  },
  {
@@ -311,7 +311,7 @@
   "kind": "suspicious_process",
   "title": "PID 5378 Isolated Web Co: 1 RWX/injected region(s): 1 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "5378"
  },
  {
@@ -320,7 +320,7 @@
   "kind": "suspicious_process",
   "title": "PID 5381 Isolated Web Co: 1 RWX/injected region(s): 1 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "5381"
  },
  {
@@ -329,7 +329,7 @@
   "kind": "suspicious_process",
   "title": "PID 5402 Isolated Web Co: 1 RWX/injected region(s): 1 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "5402"
  },
  {
@@ -338,7 +338,7 @@
   "kind": "suspicious_process",
   "title": "PID 5432 Isolated Web Co: 1 RWX/injected region(s): 1 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "5432"
  },
  {
@@ -347,7 +347,7 @@
   "kind": "suspicious_process",
   "title": "PID 5452 Isolated Web Co: 1 RWX/injected region(s): 1 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "5452"
  },
  {
@@ -356,7 +356,7 @@
   "kind": "suspicious_process",
   "title": "PID 5472 Isolated Web Co: 1 RWX/injected region(s): 1 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "5472"
  },
  {
@@ -365,7 +365,7 @@
   "kind": "suspicious_process",
   "title": "PID 5477 Isolated Web Co: 1 RWX/injected region(s): 1 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "5477"
  },
  {
@@ -374,7 +374,7 @@
   "kind": "suspicious_process",
   "title": "PID 5491 Isolated Web Co: 1 RWX/injected region(s): 1 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "5491"
  },
  {
@@ -383,7 +383,7 @@
   "kind": "suspicious_process",
   "title": "PID 5520 Isolated Web Co: 1 RWX/injected region(s): 1 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "5520"
  },
  {
@@ -392,7 +392,7 @@
   "kind": "suspicious_process",
   "title": "PID 5559 Isolated Web Co: 2 RWX/injected region(s): 2 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "5559"
  },
  {
@@ -401,7 +401,7 @@
   "kind": "suspicious_process",
   "title": "PID 5570 Isolated Web Co: 2 RWX/injected region(s): 2 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "5570"
  },
  {
@@ -410,7 +410,7 @@
   "kind": "suspicious_process",
   "title": "PID 5604 Isolated Web Co: 1 RWX/injected region(s): 1 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "5604"
  },
  {
@@ -419,7 +419,7 @@
   "kind": "suspicious_process",
   "title": "PID 6519 Isolated Web Co: 1 RWX/injected region(s): 1 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "6519"
  },
  {
@@ -428,7 +428,7 @@
   "kind": "suspicious_process",
   "title": "PID 6572 Isolated Web Co: 1 RWX/injected region(s): 1 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "6572"
  },
  {
@@ -437,7 +437,7 @@
   "kind": "suspicious_process",
   "title": "PID 6661 Isolated Web Co: 1 RWX/injected region(s): 1 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "6661"
  },
  {
@@ -446,7 +446,7 @@
   "kind": "suspicious_process",
   "title": "PID 6683 Isolated Web Co: 3 RWX/injected region(s): 3 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "6683"
  },
  {
@@ -455,7 +455,7 @@
   "kind": "suspicious_process",
   "title": "PID 6962 Isolated Web Co: 2 RWX/injected region(s): 2 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "6962"
  },
  {
@@ -464,7 +464,7 @@
   "kind": "suspicious_process",
   "title": "PID 7075 Isolated Web Co: 9 RWX/injected region(s): 9 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "7075"
  },
  {
@@ -473,7 +473,7 @@
   "kind": "suspicious_process",
   "title": "PID 7135 Isolated Web Co: 1 RWX/injected region(s): 1 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "7135"
  },
  {
@@ -482,7 +482,7 @@
   "kind": "suspicious_process",
   "title": "PID 7421 Isolated Servic: 2 RWX/injected region(s): 2 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "7421"
  },
  {
@@ -491,7 +491,7 @@
   "kind": "suspicious_process",
   "title": "PID 7428 Web Content: 2 RWX/injected region(s): 2 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "7428"
  },
  {
@@ -500,7 +500,7 @@
   "kind": "suspicious_process",
   "title": "PID 7572 Web Content: 1 RWX/injected region(s): 1 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "7572"
  },
  {
@@ -509,7 +509,7 @@
   "kind": "suspicious_process",
   "title": "PID 7737 Web Content: 1 RWX/injected region(s): 1 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "7737"
  },
  {
@@ -518,7 +518,7 @@
   "kind": "suspicious_process",
   "title": "PID 6422 nettstat: name 'nettstat' imitates the system program 'netstat' (one letter different)",
   "severity": "high",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "6422"
  },
  {
@@ -527,7 +527,7 @@
   "kind": "suspicious_process",
   "title": "PID 6422 nettstat: started by cron (nettstat <- sh <- cron <- cron): a scheduled job, a common way to keep malware running",
   "severity": "medium",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "6422"
  },
  {
@@ -536,7 +536,7 @@
   "kind": "suspicious_process",
   "title": "PID 4453 bash: bash history: 'chmod 755 youtube_downloader.elf' in chmod 755 youtube_downloader.elf ",
   "severity": "medium",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "4453"
  },
  {
@@ -545,7 +545,7 @@
   "kind": "suspicious_process",
   "title": "PID 4453 bash: bash history: 'sudo ./youtube_downloader.elf' in sudo ./youtube_downloader.elf ",
   "severity": "medium",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "4453"
  },
  {
@@ -554,7 +554,7 @@
   "kind": "suspicious_process",
   "title": "PID 4908 sudo: runs a program from the current folder as root through sudo, not an installed one: sudo ./youtube_downloader.elf",
   "severity": "medium",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "4908"
  },
  {
@@ -563,7 +563,7 @@
   "kind": "suspicious_process",
   "title": "PID 4909 sudo: runs a program from the current folder as root through sudo, not an installed one: sudo ./youtube_downloader.elf",
   "severity": "medium",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "4909"
  },
  {
@@ -572,7 +572,7 @@
   "kind": "suspicious_process",
   "title": "PID 4910 youtube_downloa: runs a program from the current folder, not an installed one: ./youtube_downloader.elf",
   "severity": "medium",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "4910"
  },
  {
@@ -581,7 +581,7 @@
   "kind": "algorithm",
   "title": "AES identified (100.0%, implementation constants) in memory.vmem",
   "severity": "info",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "0x86b83f"
  },
  {
@@ -590,7 +590,7 @@
   "kind": "algorithm",
   "title": "ECC P-256 identified (99.1%, implementation constants) in memory.vmem",
   "severity": "info",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "0x2cd050a0"
  },
  {
@@ -599,7 +599,7 @@
   "kind": "algorithm",
   "title": "AES-GCM identified (97.6%, implementation constants) in memory.vmem",
   "severity": "info",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "0xceb56c0"
  },
  {
@@ -608,7 +608,7 @@
   "kind": "algorithm",
   "title": "ChaCha20/Salsa20 identified (93.5%, implementation constants) in memory.vmem",
   "severity": "info",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "0x7a397b0"
  },
  {
@@ -617,7 +617,7 @@
   "kind": "algorithm",
   "title": "ECC secp256k1 identified (92.8%, implementation constants) in memory.vmem",
   "severity": "info",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "0x2cd04884"
  },
  {
@@ -626,7 +626,7 @@
   "kind": "algorithm",
   "title": "Curve25519 identified (91.4%, implementation constants) in memory.vmem",
   "severity": "info",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "0x6d1a8a20"
  },
  {
@@ -635,7 +635,7 @@
   "kind": "algorithm",
   "title": "RSA identified (91.0%, implementation constants) in memory.vmem",
   "severity": "info",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "0xe97c8b"
  },
  {
@@ -644,7 +644,7 @@
   "kind": "algorithm",
   "title": "DES identified (90.0%, implementation constants) in memory.vmem",
   "severity": "info",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "0x128c8e00"
  },
  {
@@ -653,7 +653,7 @@
   "kind": "algorithm",
   "title": "3DES identified (50.0%, API/string references only) in memory.vmem",
   "severity": "info",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "0x2d45eb60"
  },
  {
@@ -662,7 +662,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=65537 (DER SPKI), strength 88/100 (112-bit security, acceptable): shared modulus; shared modulus; shared modulus; shared modulus; shared modulus; shared modulus; shared modulus; shared modulus; shared modulus",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "0x42aded0"
  },
  {
@@ -671,7 +671,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=83975 (DER SPKI), strength 88/100 (112-bit security, acceptable): shared modulus; shared modulus; shared modulus; shared modulus; shared modulus; shared modulus; shared modulus; shared modulus; shared modulus",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "0xd6d3edc"
  },
  {
@@ -680,7 +680,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=124389 (DER SPKI), strength 88/100 (112-bit security, acceptable): shared modulus; shared modulus; shared modulus; shared modulus; shared modulus; shared modulus; shared modulus; shared modulus; shared modulus",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "0xe3b7edc"
  },
  {
@@ -689,7 +689,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=3 (DER SPKI), strength 88/100 (112-bit security, non-compliant exponent (FIPS 186-5)): small exponent",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "0x28ea1ad9"
  },
  {
@@ -698,7 +698,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=65537 (DER SPKI), strength 88/100 (112-bit security, acceptable): shared modulus",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "0x3e6508b0"
  },
  {
@@ -707,7 +707,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=79877 (DER SPKI), strength 88/100 (112-bit security, acceptable): shared modulus; shared modulus; shared modulus; shared modulus; shared modulus; shared modulus; shared modulus; shared modulus; shared modulus",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "0x43d8eedc"
  },
  {
@@ -716,7 +716,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=131071 (DER SPKI), strength 88/100 (112-bit security, acceptable): shared modulus; shared modulus; shared modulus; shared modulus; shared modulus; shared modulus; shared modulus; shared modulus; shared modulus",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "0x43e85edc"
  },
  {
@@ -725,7 +725,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=43147 (DER SPKI), strength 88/100 (112-bit security, non-compliant exponent (FIPS 186-5)): small exponent",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "0x460e3d28"
  },
  {
@@ -734,7 +734,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=68655 (DER SPKI), strength 88/100 (112-bit security, acceptable): shared modulus; shared modulus; shared modulus; shared modulus; shared modulus; shared modulus; shared modulus; shared modulus; shared modulus",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "0x4d23eedc"
  },
  {
@@ -743,7 +743,7 @@
   "kind": "rsa_key",
   "title": "RSA-4096 key e=3 (DER SPKI), strength 100/100 (128-bit security, non-compliant exponent (FIPS 186-5)): small exponent",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "0x65e60c6d"
  },
  {
@@ -752,7 +752,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=3 (DER SPKI), strength 88/100 (112-bit security, non-compliant exponent (FIPS 186-5)): small exponent",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "0x67e0c6c3"
  },
  {
@@ -761,7 +761,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=113409 (DER SPKI), strength 88/100 (112-bit security, acceptable): shared modulus; shared modulus; shared modulus; shared modulus; shared modulus; shared modulus; shared modulus; shared modulus; shared modulus",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "0x6ca67edc"
  },
  {
@@ -770,7 +770,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=96263 (DER SPKI), strength 88/100 (112-bit security, acceptable): shared modulus; shared modulus; shared modulus; shared modulus; shared modulus; shared modulus; shared modulus; shared modulus; shared modulus",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "0x810bcedc"
  },
  {
@@ -779,7 +779,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=81923 (DER SPKI), strength 88/100 (112-bit security, acceptable): shared modulus; shared modulus; shared modulus; shared modulus; shared modulus; shared modulus; shared modulus; shared modulus; shared modulus",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "0xa262fedc"
  },
  {
@@ -788,7 +788,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=77933 (DER SPKI), strength 88/100 (112-bit security, acceptable): shared modulus",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "0xafe08edc"
  },
  {
@@ -797,7 +797,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=84109 (DER SPKI), strength 88/100 (112-bit security, acceptable): shared modulus; shared modulus; shared modulus; shared modulus; shared modulus; shared modulus; shared modulus; shared modulus; shared modulus",
   "severity": "low",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "0xb6a5fedc"
  },
  {
@@ -806,7 +806,7 @@
   "kind": "rsa_summary",
   "title": "275 RSA keys with no weaknesses and 10 corrupt key-like structures in memory.vmem",
   "severity": "info",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": ""
  },
  {
@@ -815,7 +815,7 @@
   "kind": "entropy",
   "title": "200 high-entropy regions (15028224 bytes) in memory.vmem",
   "severity": "info",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "0x68000"
  },
  {
@@ -824,7 +824,7 @@
   "kind": "key_recovery",
   "title": "No RSA prime found in nettstat (PID 6422) for its 0 RSA key(s)",
   "severity": "info",
-  "source": "..\\data\\linux\\out\\procs\\pid.6422.dmp",
+  "source": "pid.6422.dmp",
   "location": ""
  },
  {
@@ -833,7 +833,7 @@
   "kind": "key_recovery",
   "title": "No RSA prime found in youtube_downloa (PID 4910) for its 0 RSA key(s)",
   "severity": "info",
-  "source": "..\\data\\linux\\out\\procs\\pid.4910.dmp",
+  "source": "pid.4910.dmp",
   "location": ""
  },
  {
@@ -842,7 +842,7 @@
   "kind": "JWT",
   "title": "JWT eyJhbG...psbQ: token expired",
   "severity": "medium",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "0x7cacec1"
  },
  {
@@ -851,7 +851,7 @@
   "kind": "JWT",
   "title": "JWT eyJhbG...n2Xk: symmetric HS256: security rests on secret strength; offline guessing possible; token expired",
   "severity": "medium",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "0x90e6eb80"
  },
  {
@@ -860,7 +860,7 @@
   "kind": "JWT",
   "title": "JWT eyJhbG...NGxg: token expired",
   "severity": "medium",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "0xa4b82c8a"
  },
  {
@@ -869,7 +869,7 @@
   "kind": "AWS access key id",
   "title": "AWS access key id AKIAIS...ITAL",
   "severity": "medium",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "0xb8b442ae"
  },
  {
@@ -878,7 +878,7 @@
   "kind": "Bearer token",
   "title": "Bearer token SG.e9c...PD8m",
   "severity": "medium",
-  "source": "..\\data\\linux\\memory\\memory.vmem",
+  "source": "memory.vmem",
   "location": "0x9f446790"
  }
 ]

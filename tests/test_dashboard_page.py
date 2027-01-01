@@ -47,3 +47,15 @@ def test_static_build_copies_assets_and_sets_flag(tmp_path):
 @pytest.mark.parametrize("path", ["/../pyproject.toml", "/js/../../pyproject.toml", "/index.html.bak"])
 def test_only_known_assets_are_reachable(path):
     assert path not in dashboard.page_assets()
+
+
+def test_evidence_is_named_without_its_folders():
+    assert dashboard.evidence_name(r"D:\Work\case 1\memory.dmp") == "memory.dmp"
+    assert dashboard.evidence_name("/home/me/case/memory.vmem") == "memory.vmem"
+    assert dashboard.evidence_name("crypto/") == "crypto"
+    assert dashboard.evidence_name("") == ""
+
+
+def test_published_results_name_no_folders():
+    for dump in dashboard.load("results")["dumps"]:
+        assert not [f["source"] for f in dump["findings"] if "/" in f["source"] or "\\" in f["source"]]

@@ -5,7 +5,7 @@
   "kind": "processes",
   "title": "processes: 252 rows",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\vm\\ubuntu-lab\\ubuntu-lab-Snapshot1.vmem",
+  "source": "ubuntu-lab-Snapshot1.vmem",
   "location": ""
  },
  {
@@ -14,7 +14,7 @@
   "kind": "cmdlines",
   "title": "cmdlines: 252 rows",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\vm\\ubuntu-lab\\ubuntu-lab-Snapshot1.vmem",
+  "source": "ubuntu-lab-Snapshot1.vmem",
   "location": ""
  },
  {
@@ -23,7 +23,7 @@
   "kind": "network",
   "title": "network: 299 rows",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\vm\\ubuntu-lab\\ubuntu-lab-Snapshot1.vmem",
+  "source": "ubuntu-lab-Snapshot1.vmem",
   "location": ""
  },
  {
@@ -32,7 +32,7 @@
   "kind": "injected",
   "title": "injected: 1 rows",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\vm\\ubuntu-lab\\ubuntu-lab-Snapshot1.vmem",
+  "source": "ubuntu-lab-Snapshot1.vmem",
   "location": ""
  },
  {
@@ -41,7 +41,7 @@
   "kind": "bash",
   "title": "bash: 15 rows",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\vm\\ubuntu-lab\\ubuntu-lab-Snapshot1.vmem",
+  "source": "ubuntu-lab-Snapshot1.vmem",
   "location": ""
  },
  {
@@ -50,7 +50,7 @@
   "kind": "suspicious_process",
   "title": "PID 931 unattended-upgr: 1 RWX/injected region(s): 1 x libffi closure trampolines (Python ctypes/cffi callbacks), RWX by design",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\vm\\ubuntu-lab\\ubuntu-lab-Snapshot1.vmem",
+  "source": "ubuntu-lab-Snapshot1.vmem",
   "location": "931"
  },
  {
@@ -59,7 +59,7 @@
   "kind": "suspicious_process",
   "title": "PID 1275 updater: command line mentions 'encrypt': /tmp/tglab/updater -c \nimport os, sys\ncase, key = sys.argv[1], bytes.fromhex(sys.argv[2])\nkeep, n = [os.urandom(8 << 20)], 0\nif case != \"control\":\n    from cryptography.hazmat.primitives import serial",
   "severity": "medium",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\vm\\ubuntu-lab\\ubuntu-lab-Snapshot1.vmem",
+  "source": "ubuntu-lab-Snapshot1.vmem",
   "location": "1275"
  },
  {
@@ -68,7 +68,7 @@
   "kind": "suspicious_process",
   "title": "PID 1276 syncd: command line mentions 'encrypt': /tmp/tglab/syncd -c \nimport os, sys\ncase, key = sys.argv[1], bytes.fromhex(sys.argv[2])\nkeep, n = [os.urandom(8 << 20)], 0\nif case != \"control\":\n    from cryptography.hazmat.primitives import serializ",
   "severity": "medium",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\vm\\ubuntu-lab\\ubuntu-lab-Snapshot1.vmem",
+  "source": "ubuntu-lab-Snapshot1.vmem",
   "location": "1276"
  },
  {
@@ -77,7 +77,7 @@
   "kind": "suspicious_process",
   "title": "PID 1277 keysvc: command line mentions 'encrypt': /tmp/tglab/keysvc -c \nimport os, sys\ncase, key = sys.argv[1], bytes.fromhex(sys.argv[2])\nkeep, n = [os.urandom(8 << 20)], 0\nif case != \"control\":\n    from cryptography.hazmat.primitives import seriali",
   "severity": "medium",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\vm\\ubuntu-lab\\ubuntu-lab-Snapshot1.vmem",
+  "source": "ubuntu-lab-Snapshot1.vmem",
   "location": "1277"
  },
  {
@@ -86,7 +86,7 @@
   "kind": "suspicious_process",
   "title": "PID 1278 legacy_rsa: command line mentions 'encrypt': /tmp/tglab/legacy_rsa -c \nimport os, sys\ncase, key = sys.argv[1], bytes.fromhex(sys.argv[2])\nkeep, n = [os.urandom(8 << 20)], 0\nif case != \"control\":\n    from cryptography.hazmat.primitives import ser",
   "severity": "medium",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\vm\\ubuntu-lab\\ubuntu-lab-Snapshot1.vmem",
+  "source": "ubuntu-lab-Snapshot1.vmem",
   "location": "1278"
  },
  {
@@ -95,7 +95,7 @@
   "kind": "suspicious_process",
   "title": "PID 1279 python3: command line mentions 'encrypt': /usr/bin/python3 -c \nimport os, sys\ncase, key = sys.argv[1], bytes.fromhex(sys.argv[2])\nkeep, n = [os.urandom(8 << 20)], 0\nif case != \"control\":\n    from cryptography.hazmat.primitives import serializ",
   "severity": "medium",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\vm\\ubuntu-lab\\ubuntu-lab-Snapshot1.vmem",
+  "source": "ubuntu-lab-Snapshot1.vmem",
   "location": "1279"
  },
  {
@@ -104,7 +104,7 @@
   "kind": "algorithm",
   "title": "AES identified (100.0%, implementation constants) in ubuntu-lab-Snapshot1.vmem",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\vm\\ubuntu-lab\\ubuntu-lab-Snapshot1.vmem",
+  "source": "ubuntu-lab-Snapshot1.vmem",
   "location": "0x8de2e5"
  },
  {
@@ -113,7 +113,7 @@
   "kind": "algorithm",
   "title": "Curve25519 identified (99.7%, implementation constants) in ubuntu-lab-Snapshot1.vmem",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\vm\\ubuntu-lab\\ubuntu-lab-Snapshot1.vmem",
+  "source": "ubuntu-lab-Snapshot1.vmem",
   "location": "0x822f940"
  },
  {
@@ -122,7 +122,7 @@
   "kind": "algorithm",
   "title": "ECC P-256 identified (99.1%, implementation constants) in ubuntu-lab-Snapshot1.vmem",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\vm\\ubuntu-lab\\ubuntu-lab-Snapshot1.vmem",
+  "source": "ubuntu-lab-Snapshot1.vmem",
   "location": "0x82338a4"
  },
  {
@@ -131,7 +131,7 @@
   "kind": "algorithm",
   "title": "AES-GCM identified (97.6%, implementation constants) in ubuntu-lab-Snapshot1.vmem",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\vm\\ubuntu-lab\\ubuntu-lab-Snapshot1.vmem",
+  "source": "ubuntu-lab-Snapshot1.vmem",
   "location": "0x8e4e54"
  },
  {
@@ -140,7 +140,7 @@
   "kind": "algorithm",
   "title": "ChaCha20/Salsa20 identified (95.5%, implementation constants) in ubuntu-lab-Snapshot1.vmem",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\vm\\ubuntu-lab\\ubuntu-lab-Snapshot1.vmem",
+  "source": "ubuntu-lab-Snapshot1.vmem",
   "location": "0xa7499b0"
  },
  {
@@ -149,7 +149,7 @@
   "kind": "algorithm",
   "title": "ECC secp256k1 identified (92.8%, implementation constants) in ubuntu-lab-Snapshot1.vmem",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\vm\\ubuntu-lab\\ubuntu-lab-Snapshot1.vmem",
+  "source": "ubuntu-lab-Snapshot1.vmem",
   "location": "0x8233250"
  },
  {
@@ -158,7 +158,7 @@
   "kind": "algorithm",
   "title": "DES identified (80.0%, implementation constants) in ubuntu-lab-Snapshot1.vmem",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\vm\\ubuntu-lab\\ubuntu-lab-Snapshot1.vmem",
+  "source": "ubuntu-lab-Snapshot1.vmem",
   "location": "0xf39a6e0"
  },
  {
@@ -167,7 +167,7 @@
   "kind": "algorithm",
   "title": "RSA identified (70.0%, implementation constants) in ubuntu-lab-Snapshot1.vmem",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\vm\\ubuntu-lab\\ubuntu-lab-Snapshot1.vmem",
+  "source": "ubuntu-lab-Snapshot1.vmem",
   "location": "0xf5940b"
  },
  {
@@ -176,7 +176,7 @@
   "kind": "algorithm",
   "title": "3DES identified (50.0%, API/string references only) in ubuntu-lab-Snapshot1.vmem",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\vm\\ubuntu-lab\\ubuntu-lab-Snapshot1.vmem",
+  "source": "ubuntu-lab-Snapshot1.vmem",
   "location": "0x81f82b6"
  },
  {
@@ -185,7 +185,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=43147 (DER SPKI), strength 88/100 (112-bit security, non-compliant exponent (FIPS 186-5)): small exponent",
   "severity": "low",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\vm\\ubuntu-lab\\ubuntu-lab-Snapshot1.vmem",
+  "source": "ubuntu-lab-Snapshot1.vmem",
   "location": "0xd347454"
  },
  {
@@ -194,7 +194,7 @@
   "kind": "rsa_summary",
   "title": "98 RSA keys with no weaknesses and 0 corrupt key-like structures in ubuntu-lab-Snapshot1.vmem",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\vm\\ubuntu-lab\\ubuntu-lab-Snapshot1.vmem",
+  "source": "ubuntu-lab-Snapshot1.vmem",
   "location": ""
  },
  {
@@ -203,7 +203,7 @@
   "kind": "entropy",
   "title": "200 high-entropy regions (18141184 bytes) in ubuntu-lab-Snapshot1.vmem",
   "severity": "info",
-  "source": "D:\\College\\Year3\\Sem5\\Information Security\\Information Security Lab\\Project\\data\\vm\\ubuntu-lab\\ubuntu-lab-Snapshot1.vmem",
+  "source": "ubuntu-lab-Snapshot1.vmem",
   "location": "0x71000"
  },
  {
@@ -212,7 +212,7 @@
   "kind": "key_recovery",
   "title": "No RSA prime found in updater (PID 1275) for its 0 RSA key(s)",
   "severity": "info",
-  "source": "..\\data\\ubuntu-lab\\out\\procs\\pid.1275.dmp",
+  "source": "pid.1275.dmp",
   "location": ""
  },
  {
@@ -221,7 +221,7 @@
   "kind": "key_recovery",
   "title": "No RSA prime found in syncd (PID 1276) for its 0 RSA key(s)",
   "severity": "info",
-  "source": "..\\data\\ubuntu-lab\\out\\procs\\pid.1276.dmp",
+  "source": "pid.1276.dmp",
   "location": ""
  },
  {
@@ -230,7 +230,7 @@
   "kind": "key_recovered",
   "title": "RSA-2048 private key of keysvc (PID 1277) recovered from a prime left in its memory at 0xabbbe0: data encrypted under this key can be decrypted",
   "severity": "info",
-  "source": "..\\data\\ubuntu-lab\\out\\procs\\pid.1277.dmp",
+  "source": "pid.1277.dmp",
   "location": "0xabbbe0"
  },
  {
@@ -239,7 +239,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=3 (DER SPKI) in legacy_rsa (PID 1278), strength 88/100 (112-bit security, non-compliant exponent (FIPS 186-5)): small exponent",
   "severity": "high",
-  "source": "..\\data\\ubuntu-lab\\out\\procs\\pid.1278.dmp",
+  "source": "pid.1278.dmp",
   "location": "0xe0bf90"
  },
  {
@@ -248,7 +248,7 @@
   "kind": "key_recovered",
   "title": "RSA-2048 private key of legacy_rsa (PID 1278) recovered from a prime left in its memory at 0xabc010: data encrypted under this key can be decrypted",
   "severity": "info",
-  "source": "..\\data\\ubuntu-lab\\out\\procs\\pid.1278.dmp",
+  "source": "pid.1278.dmp",
   "location": "0xabc010"
  },
  {
@@ -257,7 +257,7 @@
   "kind": "aes_key",
   "title": "AES-256 key of updater (PID 1275) recovered from its expanded key schedule at 0x9ea098, key id aad044fcc2de: data encrypted under this key can be decrypted",
   "severity": "info",
-  "source": "..\\data\\ubuntu-lab\\out\\procs\\pid.1275.dmp",
+  "source": "pid.1275.dmp",
   "location": "0x9ea098"
  },
  {
@@ -266,7 +266,7 @@
   "kind": "aes_key",
   "title": "AES-256 key of keysvc (PID 1277) recovered from its expanded key schedule at 0x8287b0 (2 copies), key id 05a7c63877ac: data encrypted under this key can be decrypted",
   "severity": "info",
-  "source": "..\\data\\ubuntu-lab\\out\\procs\\pid.1277.dmp",
+  "source": "pid.1277.dmp",
   "location": "0x8287b0"
  },
  {
@@ -275,7 +275,7 @@
   "kind": "aes_key",
   "title": "AES-256 key of keysvc (PID 1277) recovered from its expanded key schedule at 0xabac30 (2 copies), key id 8ef4845f2e8c: data encrypted under this key can be decrypted",
   "severity": "info",
-  "source": "..\\data\\ubuntu-lab\\out\\procs\\pid.1277.dmp",
+  "source": "pid.1277.dmp",
   "location": "0xabac30"
  },
  {
@@ -284,7 +284,7 @@
   "kind": "aes_key",
   "title": "AES-256 key of legacy_rsa (PID 1278) recovered from its expanded key schedule at 0x8d1550 (2 copies), key id 604cc1badd23: data encrypted under this key can be decrypted",
   "severity": "info",
-  "source": "..\\data\\ubuntu-lab\\out\\procs\\pid.1278.dmp",
+  "source": "pid.1278.dmp",
   "location": "0x8d1550"
  },
  {
@@ -293,7 +293,7 @@
   "kind": "aes_key",
   "title": "AES-256 key of legacy_rsa (PID 1278) recovered from its expanded key schedule at 0xabba30 (2 copies), key id 86e81212f32a: data encrypted under this key can be decrypted",
   "severity": "info",
-  "source": "..\\data\\ubuntu-lab\\out\\procs\\pid.1278.dmp",
+  "source": "pid.1278.dmp",
   "location": "0xabba30"
  },
  {
@@ -311,7 +311,7 @@
   "kind": "chacha_key",
   "title": "ChaCha20 key of syncd (PID 1276) recovered from its OpenSSL cipher context at 0xa74130, key id 4dade06e312d: data encrypted under this key can be decrypted",
   "severity": "info",
-  "source": "..\\data\\ubuntu-lab\\out\\procs\\pid.1276.dmp",
+  "source": "pid.1276.dmp",
   "location": "0xa74130"
  }
 ]

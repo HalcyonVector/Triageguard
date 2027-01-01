@@ -5,7 +5,7 @@
   "kind": "processes",
   "title": "processes: 160 rows",
   "severity": "info",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": ""
  },
  {
@@ -14,7 +14,7 @@
   "kind": "cmdlines",
   "title": "cmdlines: 160 rows",
   "severity": "info",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": ""
  },
  {
@@ -23,7 +23,7 @@
   "kind": "network",
   "title": "network: 52 rows",
   "severity": "info",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": ""
  },
  {
@@ -32,7 +32,7 @@
   "kind": "injected",
   "title": "injected: 16 rows",
   "severity": "info",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": ""
  },
  {
@@ -41,7 +41,7 @@
   "kind": "usb",
   "title": "usb: 50 rows",
   "severity": "info",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": ""
  },
  {
@@ -50,7 +50,7 @@
   "kind": "suspicious_process",
   "title": "PID 3088 MsMpEng.exe: 15 RWX/injected region(s): 15 x known JIT process, RWX private memory is expected",
   "severity": "low",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "3088"
  },
  {
@@ -59,7 +59,7 @@
   "kind": "suspicious_process",
   "title": "PID 1300 OneDrive.exe: 1 RWX/injected region(s): 1 x region starts with zero bytes, no code at the region base",
   "severity": "low",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "1300"
  },
  {
@@ -68,7 +68,7 @@
   "kind": "suspicious_process",
   "title": "PID 8860 Notepad.exe: command line mentions 'encrypt': \"C:\\Program Files\\WindowsApps\\Microsoft.WindowsNotepad_11.2412.16.0_x64__8wekyb3d8bbwe\\Notepad\\Notepad.exe\" \"C:\\Users\\Robert Paulson\\Desktop\\encryption_log.txt\"",
   "severity": "medium",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "8860"
  },
  {
@@ -77,7 +77,7 @@
   "kind": "suspicious_process",
   "title": "PID 2164 DumpIt.exe: runs from a user-writable folder: \"C:\\Users\\Robert Paulson\\Desktop\\DumpIt.exe\" ",
   "severity": "low",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "2164"
  },
  {
@@ -86,7 +86,7 @@
   "kind": "binary",
   "title": "pid.1300.vad.0x2786eb20000-0x2786eb2ffff.dmp: entropy 0.403, crypto imports [], yara []",
   "severity": "info",
-  "source": "..\\data\\out_w11_v2\\malfind\\pid.1300.vad.0x2786eb20000-0x2786eb2ffff.dmp",
+  "source": "pid.1300.vad.0x2786eb20000-0x2786eb2ffff.dmp",
   "location": ""
  },
  {
@@ -95,7 +95,7 @@
   "kind": "binary",
   "title": "pid.3088.vad.0x231985c0000-0x231986ccfff.dmp: entropy 1.715, crypto imports [], yara []",
   "severity": "info",
-  "source": "..\\data\\out_w11_v2\\malfind\\pid.3088.vad.0x231985c0000-0x231986ccfff.dmp",
+  "source": "pid.3088.vad.0x231985c0000-0x231986ccfff.dmp",
   "location": ""
  },
  {
@@ -104,7 +104,7 @@
   "kind": "binary",
   "title": "pid.3088.vad.0x231986d0000-0x231987dcfff.dmp: entropy 0.333, crypto imports [], yara []",
   "severity": "info",
-  "source": "..\\data\\out_w11_v2\\malfind\\pid.3088.vad.0x231986d0000-0x231987dcfff.dmp",
+  "source": "pid.3088.vad.0x231986d0000-0x231987dcfff.dmp",
   "location": ""
  },
  {
@@ -113,7 +113,7 @@
   "kind": "binary",
   "title": "pid.3088.vad.0x231987e0000-0x231988ecfff.dmp: entropy 4.043, crypto imports [], yara []",
   "severity": "info",
-  "source": "..\\data\\out_w11_v2\\malfind\\pid.3088.vad.0x231987e0000-0x231988ecfff.dmp",
+  "source": "pid.3088.vad.0x231987e0000-0x231988ecfff.dmp",
   "location": ""
  },
  {
@@ -122,7 +122,7 @@
   "kind": "binary",
   "title": "pid.3088.vad.0x23198db0000-0x23198ebcfff.dmp: entropy 4.264, crypto imports [], yara []",
   "severity": "info",
-  "source": "..\\data\\out_w11_v2\\malfind\\pid.3088.vad.0x23198db0000-0x23198ebcfff.dmp",
+  "source": "pid.3088.vad.0x23198db0000-0x23198ebcfff.dmp",
   "location": ""
  },
  {
@@ -131,7 +131,7 @@
   "kind": "binary",
   "title": "pid.3088.vad.0x2319dea0000-0x2319dea0fff.dmp: entropy 0.13, crypto imports [], yara []",
   "severity": "info",
-  "source": "..\\data\\out_w11_v2\\malfind\\pid.3088.vad.0x2319dea0000-0x2319dea0fff.dmp",
+  "source": "pid.3088.vad.0x2319dea0000-0x2319dea0fff.dmp",
   "location": ""
  },
  {
@@ -140,7 +140,7 @@
   "kind": "binary",
   "title": "pid.3088.vad.0x231a80d0000-0x231a80d0fff.dmp: entropy 0.13, crypto imports [], yara []",
   "severity": "info",
-  "source": "..\\data\\out_w11_v2\\malfind\\pid.3088.vad.0x231a80d0000-0x231a80d0fff.dmp",
+  "source": "pid.3088.vad.0x231a80d0000-0x231a80d0fff.dmp",
   "location": ""
  },
  {
@@ -149,7 +149,7 @@
   "kind": "binary",
   "title": "pid.3088.vad.0x231a80f0000-0x231a80f0fff.dmp: entropy 0.13, crypto imports [], yara []",
   "severity": "info",
-  "source": "..\\data\\out_w11_v2\\malfind\\pid.3088.vad.0x231a80f0000-0x231a80f0fff.dmp",
+  "source": "pid.3088.vad.0x231a80f0000-0x231a80f0fff.dmp",
   "location": ""
  },
  {
@@ -158,7 +158,7 @@
   "kind": "binary",
   "title": "pid.3088.vad.0x231a8120000-0x231a8121fff.dmp: entropy 0.071, crypto imports [], yara []",
   "severity": "info",
-  "source": "..\\data\\out_w11_v2\\malfind\\pid.3088.vad.0x231a8120000-0x231a8121fff.dmp",
+  "source": "pid.3088.vad.0x231a8120000-0x231a8121fff.dmp",
   "location": ""
  },
  {
@@ -167,7 +167,7 @@
   "kind": "binary",
   "title": "pid.3088.vad.0x231a81b0000-0x231a81b2fff.dmp: entropy 0.049, crypto imports [], yara []",
   "severity": "info",
-  "source": "..\\data\\out_w11_v2\\malfind\\pid.3088.vad.0x231a81b0000-0x231a81b2fff.dmp",
+  "source": "pid.3088.vad.0x231a81b0000-0x231a81b2fff.dmp",
   "location": ""
  },
  {
@@ -176,7 +176,7 @@
   "kind": "binary",
   "title": "pid.3088.vad.0x231a81d0000-0x231a81d0fff.dmp: entropy 0.13, crypto imports [], yara []",
   "severity": "info",
-  "source": "..\\data\\out_w11_v2\\malfind\\pid.3088.vad.0x231a81d0000-0x231a81d0fff.dmp",
+  "source": "pid.3088.vad.0x231a81d0000-0x231a81d0fff.dmp",
   "location": ""
  },
  {
@@ -185,7 +185,7 @@
   "kind": "binary",
   "title": "pid.3088.vad.0x231a82a0000-0x231a82a1fff.dmp: entropy 0.071, crypto imports [], yara []",
   "severity": "info",
-  "source": "..\\data\\out_w11_v2\\malfind\\pid.3088.vad.0x231a82a0000-0x231a82a1fff.dmp",
+  "source": "pid.3088.vad.0x231a82a0000-0x231a82a1fff.dmp",
   "location": ""
  },
  {
@@ -194,7 +194,7 @@
   "kind": "binary",
   "title": "pid.3088.vad.0x231a8340000-0x231a8340fff.dmp: entropy 0.13, crypto imports [], yara []",
   "severity": "info",
-  "source": "..\\data\\out_w11_v2\\malfind\\pid.3088.vad.0x231a8340000-0x231a8340fff.dmp",
+  "source": "pid.3088.vad.0x231a8340000-0x231a8340fff.dmp",
   "location": ""
  },
  {
@@ -203,7 +203,7 @@
   "kind": "binary",
   "title": "pid.3088.vad.0x231a8380000-0x231a838afff.dmp: entropy 0.015, crypto imports [], yara []",
   "severity": "info",
-  "source": "..\\data\\out_w11_v2\\malfind\\pid.3088.vad.0x231a8380000-0x231a838afff.dmp",
+  "source": "pid.3088.vad.0x231a8380000-0x231a838afff.dmp",
   "location": ""
  },
  {
@@ -212,7 +212,7 @@
   "kind": "binary",
   "title": "pid.3088.vad.0x231a8900000-0x231a89fffff.dmp: entropy 4.92, crypto imports [], yara []",
   "severity": "info",
-  "source": "..\\data\\out_w11_v2\\malfind\\pid.3088.vad.0x231a8900000-0x231a89fffff.dmp",
+  "source": "pid.3088.vad.0x231a8900000-0x231a89fffff.dmp",
   "location": ""
  },
  {
@@ -221,7 +221,7 @@
   "kind": "binary",
   "title": "pid.3088.vad.0x231a8a00000-0x231a8bfffff.dmp: entropy 2.523, crypto imports [], yara []",
   "severity": "info",
-  "source": "..\\data\\out_w11_v2\\malfind\\pid.3088.vad.0x231a8a00000-0x231a8bfffff.dmp",
+  "source": "pid.3088.vad.0x231a8a00000-0x231a8bfffff.dmp",
   "location": ""
  },
  {
@@ -230,7 +230,7 @@
   "kind": "algorithm",
   "title": "AES identified (100.0%, implementation constants) in memory.dmp",
   "severity": "info",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0x560c53c0"
  },
  {
@@ -239,7 +239,7 @@
   "kind": "algorithm",
   "title": "AES-GCM identified (99.3%, implementation constants) in memory.dmp",
   "severity": "info",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0x1a6e7f40"
  },
  {
@@ -248,7 +248,7 @@
   "kind": "algorithm",
   "title": "RSA identified (99.1%, implementation constants) in memory.dmp",
   "severity": "info",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0x1755e4"
  },
  {
@@ -257,7 +257,7 @@
   "kind": "algorithm",
   "title": "ECC P-256 identified (99.0%, implementation constants) in memory.dmp",
   "severity": "info",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0x1154135c"
  },
  {
@@ -266,7 +266,7 @@
   "kind": "algorithm",
   "title": "ECC secp256k1 identified (92.8%, implementation constants) in memory.dmp",
   "severity": "info",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0x2737d010"
  },
  {
@@ -275,7 +275,7 @@
   "kind": "algorithm",
   "title": "Curve25519 identified (91.4%, implementation constants) in memory.dmp",
   "severity": "info",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0x1d9eee40"
  },
  {
@@ -284,7 +284,7 @@
   "kind": "algorithm",
   "title": "ChaCha20/Salsa20 identified (89.2%, implementation constants) in memory.dmp",
   "severity": "info",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0x1cdbf700"
  },
  {
@@ -293,7 +293,7 @@
   "kind": "algorithm",
   "title": "generic identified (83.2%, API/string references only) in memory.dmp",
   "severity": "info",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0x3c53d5"
  },
  {
@@ -302,7 +302,7 @@
   "kind": "algorithm",
   "title": "DES identified (72.0%, implementation constants) in memory.dmp",
   "severity": "info",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0x4b82b30"
  },
  {
@@ -311,7 +311,7 @@
   "kind": "algorithm",
   "title": "3DES identified (72.0%, API/string references only) in memory.dmp",
   "severity": "info",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0xc697963c"
  },
  {
@@ -320,7 +320,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (CAPI blob), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0xf164eec"
  },
  {
@@ -329,7 +329,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (CAPI blob), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0x47b3c09f"
  },
  {
@@ -338,7 +338,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (CAPI blob), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0xd7ef5d40"
  },
  {
@@ -347,7 +347,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=3 (DER SPKI), strength 88/100 (112-bit security, non-compliant exponent (FIPS 186-5)): small exponent",
   "severity": "low",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0x1e3cab3"
  },
  {
@@ -356,7 +356,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=3 (DER SPKI), strength 88/100 (112-bit security, non-compliant exponent (FIPS 186-5)): small exponent",
   "severity": "low",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0x1e3cec9"
  },
  {
@@ -365,7 +365,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0x21dc7b0"
  },
  {
@@ -374,7 +374,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0x41e79bb"
  },
  {
@@ -383,7 +383,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0x427ab8c"
  },
  {
@@ -392,7 +392,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0xafeda9b"
  },
  {
@@ -401,7 +401,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=3 (DER SPKI), strength 88/100 (112-bit security, non-compliant exponent (FIPS 186-5)): small exponent",
   "severity": "low",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0xb8d9afc"
  },
  {
@@ -410,7 +410,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0xdbfb18c"
  },
  {
@@ -419,7 +419,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=65537 (DER SPKI), strength 88/100 (112-bit security, acceptable): shared modulus",
   "severity": "low",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0xeaa4924"
  },
  {
@@ -428,7 +428,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0xfe0adf1"
  },
  {
@@ -437,7 +437,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0x12d695bb"
  },
  {
@@ -446,7 +446,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0x145f8041"
  },
  {
@@ -455,7 +455,7 @@
   "kind": "rsa_key",
   "title": "RSA-4096 key e=3 (DER SPKI), strength 100/100 (128-bit security, non-compliant exponent (FIPS 186-5)): small exponent",
   "severity": "low",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0x145f8c70"
  },
  {
@@ -464,7 +464,7 @@
   "kind": "rsa_key",
   "title": "RSA-4096 key e=40409 (DER SPKI), strength 100/100 (128-bit security, non-compliant exponent (FIPS 186-5)): small exponent",
   "severity": "low",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0x1d0dc79c"
  },
  {
@@ -473,7 +473,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=50557 (DER SPKI), strength 88/100 (112-bit security, non-compliant exponent (FIPS 186-5)): small exponent",
   "severity": "low",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0x2553a248"
  },
  {
@@ -482,7 +482,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=3 (DER SPKI), strength 88/100 (112-bit security, non-compliant exponent (FIPS 186-5)): small exponent",
   "severity": "low",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0x2cf063e1"
  },
  {
@@ -491,7 +491,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=65671 (DER SPKI), strength 88/100 (112-bit security, acceptable): shared modulus",
   "severity": "low",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0x324deedb"
  },
  {
@@ -500,7 +500,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0x3a9c1232"
  },
  {
@@ -509,7 +509,7 @@
   "kind": "rsa_key",
   "title": "RSA-4096 key e=3 (DER SPKI), strength 100/100 (128-bit security, non-compliant exponent (FIPS 186-5)): small exponent",
   "severity": "low",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0x464fff58"
  },
  {
@@ -518,7 +518,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=3 (DER SPKI), strength 88/100 (112-bit security, non-compliant exponent (FIPS 186-5)): small exponent",
   "severity": "low",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0x46500641"
  },
  {
@@ -527,7 +527,7 @@
   "kind": "rsa_key",
   "title": "RSA-4096 key e=3 (DER SPKI), strength 100/100 (128-bit security, non-compliant exponent (FIPS 186-5)): small exponent",
   "severity": "low",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0x46500f1a"
  },
  {
@@ -536,7 +536,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=43147 (DER SPKI), strength 88/100 (112-bit security, non-compliant exponent (FIPS 186-5)): small exponent",
   "severity": "low",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0x465126b8"
  },
  {
@@ -545,7 +545,7 @@
   "kind": "rsa_key",
   "title": "RSA-4096 key e=62353 (DER SPKI), strength 100/100 (128-bit security, non-compliant exponent (FIPS 186-5)): small exponent",
   "severity": "low",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0x46512ae4"
  },
  {
@@ -554,7 +554,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=3 (DER SPKI), strength 88/100 (112-bit security, non-compliant exponent (FIPS 186-5)): small exponent",
   "severity": "low",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0x465194ab"
  },
  {
@@ -563,7 +563,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=3 (DER SPKI), strength 88/100 (112-bit security, non-compliant exponent (FIPS 186-5)): small exponent",
   "severity": "low",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0x4651b5ed"
  },
  {
@@ -572,7 +572,7 @@
   "kind": "rsa_key",
   "title": "RSA-4096 key e=3 (DER SPKI), strength 100/100 (128-bit security, non-compliant exponent (FIPS 186-5)): small exponent",
   "severity": "low",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0x46525e23"
  },
  {
@@ -581,7 +581,7 @@
   "kind": "rsa_key",
   "title": "RSA-512 key e=65537 (DER SPKI), strength 0/100 (0-bit security, broken): modulus size",
   "severity": "info",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0x62622887"
  },
  {
@@ -590,7 +590,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0x8224310d"
  },
  {
@@ -599,7 +599,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0x89542a9f"
  },
  {
@@ -608,7 +608,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0xa3dfa2b3"
  },
  {
@@ -617,7 +617,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0xb03e7ac9"
  },
  {
@@ -626,7 +626,7 @@
   "kind": "rsa_key",
   "title": "RSA-1024 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0xb138e892"
  },
  {
@@ -635,7 +635,7 @@
   "kind": "rsa_key",
   "title": "RSA-4096 key e=3 (DER SPKI), strength 100/100 (128-bit security, non-compliant exponent (FIPS 186-5)): small exponent",
   "severity": "low",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0xb13c2122"
  },
  {
@@ -644,7 +644,7 @@
   "kind": "rsa_key",
   "title": "RSA-1536 key e=65537 (DER SPKI), strength 62/100 (80-bit security, disallowed (legacy use only)): modulus size",
   "severity": "low",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0xc0df5360"
  },
  {
@@ -653,7 +653,7 @@
   "kind": "rsa_key",
   "title": "RSA-2048 key e=3 (DER SPKI), strength 88/100 (112-bit security, non-compliant exponent (FIPS 186-5)): small exponent",
   "severity": "low",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0xc1d5e383"
  },
  {
@@ -662,7 +662,7 @@
   "kind": "rsa_summary",
   "title": "593 RSA keys with no weaknesses and 5 corrupt key-like structures in memory.dmp",
   "severity": "info",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": ""
  },
  {
@@ -671,7 +671,7 @@
   "kind": "entropy",
   "title": "200 high-entropy regions (847872 bytes) in memory.dmp",
   "severity": "info",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0xee000"
  },
  {
@@ -680,7 +680,7 @@
   "kind": "JWT",
   "title": "JWT eyJhbG...2Yeg: token expired",
   "severity": "medium",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0x2b82c0c0"
  },
  {
@@ -689,7 +689,7 @@
   "kind": "JWT",
   "title": "JWT eyJhbG...EMRX: token expired",
   "severity": "medium",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0x42b98e20"
  },
  {
@@ -698,7 +698,7 @@
   "kind": "JWT",
   "title": "JWT eyJhbG...n2Lx: token expired",
   "severity": "medium",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0x7c132e73"
  },
  {
@@ -707,7 +707,7 @@
   "kind": "JWT",
   "title": "JWT eyJhbG...HQ0L: token expired",
   "severity": "medium",
-  "source": "..\\data\\memory\\memory.dmp",
+  "source": "memory.dmp",
   "location": "0x877f8e30"
  },
  {
@@ -716,7 +716,7 @@
   "kind": "pcap_summary",
   "title": "1 conversations, TLS SNI [], weak TLS ['TLS_RSA_WITH_AES_256_CBC_SHA (0x0035)', 'TLS_RSA_WITH_3DES_EDE_CBC_SHA (0x000a)', 'SSL 3.0']",
   "severity": "medium",
-  "source": "..\\data\\rsasnakeoil2.pcap",
+  "source": "rsasnakeoil2.pcap",
   "location": ""
  }
 ]

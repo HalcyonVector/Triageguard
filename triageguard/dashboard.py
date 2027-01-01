@@ -20,7 +20,7 @@ import threading
 import time
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 from . import attack, campaign, memory, report
 from .store import Store
@@ -37,6 +37,11 @@ def _read(path):
     return p.read_text(encoding="utf-8") if p.exists() else ""
 
 
+def evidence_name(source):
+    """Only the file name: a full path would publish the folders of the computer it was run on."""
+    return PureWindowsPath(source or "").name
+
+
 def export_dump(db_path, out_dir, run_id=1, meta=None):
     """Write one dump's results as plain files the dashboard (and git) can use.
 
@@ -49,7 +54,7 @@ def export_dump(db_path, out_dir, run_id=1, meta=None):
         store.close()
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    slim = [{k: f[k] for k in LIST_FIELDS} for f in full]
+    slim = [{k: f[k] for k in LIST_FIELDS} | {"source": evidence_name(f["source"])} for f in full]
     (out / "findings.json").write_text(json.dumps(slim, indent=1), encoding="utf-8")
     (out / "report_rules.md").write_text(report.rule_report(full), encoding="utf-8")
     (out / "indicators.json").write_text(json.dumps(campaign.indicators(full), indent=1), encoding="utf-8")
