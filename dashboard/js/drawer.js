@@ -29,8 +29,8 @@ export function openDrawer(ref) {
       <div class="big">${esc(f.title)}</div>
       <dl>
         <dt>Source</dt><dd class="mono" style="font-size:12.5px">${esc(src)}</dd>
-        <dt>Location</dt><dd class="mono" style="font-size:12.5px">${esc(f.location || "·")}</dd>
-        <dt>Image</dt><dd class="mono" style="font-size:12.5px">${esc(f.source || "·")}</dd>
+        <dt>Location</dt><dd class="mono" style="font-size:12.5px">${esc(f.location || "none")}</dd>
+        <dt>Image</dt><dd class="mono" style="font-size:12.5px">${esc(f.source || "none")}</dd>
         <dt>Counts as</dt>
         <dd>${row ? `${esc(row.hypothesis)}, mass ${row.mass.toFixed(2)}${row.ref === f.ref ? " (strongest in its source)" : ` (source led by ${esc(row.ref)})`}` : "context only, adds nothing to the risk"}</dd>
         <dt>ATT&amp;CK</dt>

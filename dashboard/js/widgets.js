@@ -19,5 +19,5 @@ export function ceBars(sc) {
 
 export const rangeTxt = (sc) =>
   sc.range
-    ? `<div class="rng mono" title="score with every finding at the bottom, then the top of its CVSS band">${sc.range.low.risk} to ${sc.range.high.risk}</div>`
+    ? `<div class="rng" title="score with every finding at the bottom, then the top of its CVSS band">${sc.range.low.risk} to ${sc.range.high.risk}</div>`
     : "";

@@ -34,7 +34,7 @@ export function renderHeader() {
   document
     .querySelectorAll("nav button")
     .forEach((b) => b.classList.toggle("on", b.dataset.tab === state.tab));
-  $("mcur").textContent = scope === "dump" ? `${name} · ${dump().meta.title || dump().id}` : name;
+  $("mcur").textContent = scope === "dump" ? `${name}, ${dump().meta.title || dump().id}` : name;
 }
 
 export function renderDumpViews() {

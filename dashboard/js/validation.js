@@ -86,7 +86,7 @@ function benchHtml() {
       .map(
         (x) => `<tr>
     <td>${x[0]}</td>
-    <td class="mono" style="white-space:nowrap">${x[1]}</td>
+    <td style="white-space:nowrap">${x[1]}</td>
     <td class="muted" style="font-size:13px">${x[2]}</td>
     </tr>`,
       )
@@ -109,7 +109,7 @@ const tick = (ok, label) =>
 function labHtml(d) {
   const G = d.ground_truth;
   return `<div class="card tablewrap">
-  <h3>${esc(d.meta.title || d.id)} <span class="mono" style="color:${G.passed === G.checks ? "var(--accent)" : "var(--bad)"}">${G.passed}/${G.checks}</span></h3>
+  <h3>${esc(d.meta.title || d.id)} <span style="color:${G.passed === G.checks ? "var(--accent)" : "var(--bad)"}">${G.passed}/${G.checks}</span></h3>
     <p class="muted" style="margin:0 0 10px;font-size:13.5px">We started these processes inside the VM with fresh random keys and wrote the answers down before the capture${G.kernel ? ` (kernel ${esc(G.kernel)})` : ""}. The full pipeline then ran on the dump with no access to the answers.</p>
     <table><tr><th>Process</th><th>Planted</th><th>Checks</th><th>Other keys</th></tr>${G.cases
       .map(
@@ -124,7 +124,7 @@ function labHtml(d) {
               .map((k) => tick(c[k], CHECKS[k]))
               .join(" ")
       }</td>
-      <td class="mono muted">${esc(c.other_aes_keys || "")}</td></tr>`,
+      <td class="muted">${esc(c.other_aes_keys || "")}</td></tr>`,
       )
       .join("")}</table>
     ${G.cases.some((c) => c.other_aes_keys) ? '<p class="note">Other keys: extra AES-256 schedules in the RSA processes, from OpenSSL\'s random generator (CTR-DRBG). They are real AES keys, just not ones we planted.</p>' : ""}</div>`;
@@ -181,7 +181,7 @@ function keysHtml() {
     <table><tr><th>Key</th><th>Process</th><th>Dump</th><th>Found in</th><th>Proof</th><th>Source</th></tr>${rows
       .map(
         (r) => `<tr class="clickrow" data-open="${esc(r.d.id)}|${esc(r.f.ref)}">
-      <td class="mono" style="white-space:nowrap">${esc(r.cipher)}</td>
+      <td style="white-space:nowrap">${esc(r.cipher)}</td>
       <td class="mono">${esc(r.proc)} <span class="muted">${r.pid || ""}</span></td>
       <td>${esc(r.d.meta.title || r.d.id)}</td><td class="muted" style="font-size:13px">${esc(r.how)}</td>
       <td style="white-space:nowrap">${tick(r.proof === "context layout" ? null : true, r.proof)}</td>
@@ -218,16 +218,7 @@ export function renderValidation() {
     <h2>Lab dumps scored against planted keys</h2>
     ${labs.map(labHtml).join("") || '<p class="muted">No lab dump yet.</p>'}
     <h2>Real malware</h2>
-    <div class="card realmw"><div class="rmstats">
-        ${[
-          [rebuilt.length, `RSA private key${rebuilt.length === 1 ? "" : "s"} rebuilt`],
-          [blobs, "from CryptoAPI blobs"],
-          [primes, "from leftover primes"],
-        ]
-          .map(([n, l]) => `<div class="rmstat"><b>${n}</b><span>${l}</span></div>`)
-          .join("")}
-      </div>
-      <p class="muted" style="margin:0;font-size:13.5px">Every rebuilt key is checked twice: the prime found in memory divides the public modulus, and the rebuilt private key undoes what the public key encrypts. So a hit here cannot be a false positive. ${blobs ? `${blobs} came from CryptoAPI private-key blobs still in memory` : ""}${blobs && primes ? " and " : ""}${primes ? `${primes} from primes left behind after the key was used, the flaw WannaKiwi used against WannaCry on Windows 7` : ""}. Each one is in the table below.</p>
+    <div class="card"><p class="muted" style="margin:0;font-size:13.5px">${rebuilt.length} RSA private key${rebuilt.length === 1 ? " was" : "s were"} rebuilt. Every one is checked twice: the prime found in memory divides the public modulus, and the rebuilt private key undoes what the public key encrypts. So a hit here cannot be a false positive. ${blobs ? `${blobs} came from CryptoAPI private-key blobs still in memory` : ""}${blobs && primes ? " and " : ""}${primes ? `${primes} from primes left behind after the key was used, the flaw WannaKiwi used against WannaCry on Windows 7` : ""}. Each one is in the table below.</p>
 </div>
     ${keysHtml()}
     ${benchHtml()}

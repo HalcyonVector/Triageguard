@@ -76,13 +76,13 @@ export function renderCrypto() {
       </tr>
       ${rsa
         .map(
-          (g) => `<tr><td class="mono"><b>${g.bits}</b> bit</td><td class="mono">${g.e}</td>
+          (g) => `<tr><td><b>${g.bits}</b> bit</td><td>${g.e}</td>
         <td>
         <div class="conf">
         <div class="meter ${g.strength < 70 ? "bad" : ""}"><i style="width:${g.strength}%"></i></div><span class="v">${g.strength}</span></div>
         </td>
         <td><span class="chip sev-${esc(g.sev)}">${esc(g.sev)}</span> ${esc(g.status)}${g.issue ? `<div class="muted" style="font-size:12.5px;margin-top:3px">${esc(g.issue)}</div>` : ""}</td>
-        <td class="num mono">${g.refs.length}</td>
+        <td class="num">${g.refs.length}</td>
         <td class="ref">${g.refs.slice(0, 3).map(cite).join(" ")}${g.refs.length > 3 ? " …" : ""}</td></tr>`,
         )
         .join("")}

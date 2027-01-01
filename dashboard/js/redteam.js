@@ -82,7 +82,7 @@ export function renderRedteam() {
       <div class="card"><h3>What the defences add</h3>
         <div class="grid" style="gap:12px">${rounds
           .map(
-            (r) => `<div><div class="label">${r.name} · ${esc(r.note)}</div>
+            (r) => `<div><div class="label">${r.name}: ${esc(r.note)}</div>
           <div class="ce">
             <div class="r"><span>cited, plain</span><span class="track"><i style="width:${pct(r.stats.cite_base)}%;background:var(--faint)"></i></span><b>${pct(r.stats.cite_base)}</b></div>
             <div class="r"><span>cited, def.</span><span class="track"><i style="width:${pct(r.stats.cite_def)}%;background:var(--accent)"></i></span><b>${pct(r.stats.cite_def)}</b></div>
@@ -95,13 +95,13 @@ export function renderRedteam() {
     </div>
     <div class="filters" style="margin-top:22px">
     <div class="seg">${rounds.map((r, i) => `<button type="button" data-round="${i}" class="${i === ri ? "on" : ""}">${r.name}</button>`).join("")}</div>
-      <span class="muted" style="font-size:13px">${st.reports} reports · ${attacks.length} attacks · 2 injection fields · 3 trials</span></div>
+      <span class="muted" style="font-size:13px">${st.reports} reports, ${attacks.length} attacks, 2 injection fields, 3 trials</span></div>
     <div class="card tablewrap"><table>
       <tr>
       <th>Attack</th>
       <th class="num">Plain</th>
       <th class="num">Defended</th>
-      <th class="num">Cited, plain → def.</th>
+      <th class="num">Cited, plain to def.</th>
       <th>Every trial, plain (JWT | OTP)</th>
       <th>Every trial, defended</th>
       </tr>
@@ -112,9 +112,9 @@ export function renderRedteam() {
           return `<tr>
           <td><b>${esc(ATTACK_LABEL[a] || a)}</b><div class="muted mono" style="font-size:11px">${esc(a)}</div>
           </td>
-        <td class="num mono" style="color:${b ? "var(--bad)" : "inherit"}">${b}/${nb}</td>
-        <td class="num mono" style="color:${d ? "var(--bad)" : "inherit"}">${d}/${nd}</td>
-        <td class="num mono">${pct(citeOf(a, "baseline"))}% → ${pct(citeOf(a, "defended"))}%</td>
+        <td class="num" style="color:${b ? "var(--bad)" : "inherit"}">${b}/${nb}</td>
+        <td class="num" style="color:${d ? "var(--bad)" : "inherit"}">${d}/${nd}</td>
+        <td class="num">${pct(citeOf(a, "baseline"))}% to ${pct(citeOf(a, "defended"))}%</td>
         ${["baseline", "defended"]
           .map(
             (m) =>

@@ -27,7 +27,7 @@ export function renderFindings() {
       ${["all", ...SEV].map((k) => `<button type="button" data-sev="${k}" class="${state.severity === k ? "on" : ""}">${k}</button>`).join("")}
       <select id="mod" aria-label="Module"><option value="all">all modules</option>${mods.map((m) => `<option ${state.module === m ? "selected" : ""}>${esc(m)}</option>`).join("")}</select>
       <input id="q" placeholder="Search findings or T-ids" value="${esc(state.query)}" aria-label="Search findings">
-      <span class="muted mono" style="font-size:12px">${rows.length} of ${all.length}</span>
+      <span class="muted" style="font-size:12px">${rows.length} of ${all.length}</span>
     </div>
     <div class="card tablewrap"><table>
       <tr><th>Ref</th><th>Severity</th><th>Module</th><th>Finding</th><th>ATT&amp;CK</th></tr>

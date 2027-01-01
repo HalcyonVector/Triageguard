@@ -47,7 +47,8 @@
   display: block;
 }
 .rtchart text {
-  font-family: var(--mono);
+  font-family: var(--sans);
+  font-variant-numeric: tabular-nums;
 }
 .sq {
   display: inline-block;
@@ -95,37 +96,6 @@
   font-size: 13px;
   white-space: nowrap;
 }
-.realmw {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px 28px;
-  align-items: center;
-}
-.realmw > p {
-  flex: 1 1 360px;
-  min-width: 0;
-}
-.rmstats {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  order: 2;
-}
-.rmstat {
-  background: var(--panel2);
-  border-radius: 10px;
-  padding: 12px 16px;
-  min-width: 120px;
-}
-.rmstat b {
-  display: block;
-  font: 700 26px var(--mono);
-  color: var(--accent);
-}
-.rmstat span {
-  font-size: 12.5px;
-  color: var(--muted);
-}
 .mtable {
   table-layout: fixed;
   width: 100%;
@@ -164,7 +134,8 @@
 }
 .ring b {
   position: relative;
-  font: 700 17px var(--mono);
+  font: 700 17px var(--sans);
+  font-variant-numeric: tabular-nums;
 }
 .rowflex {
   display: flex;
@@ -196,13 +167,14 @@
 }
 .drawer .x {
   justify-self: end;
-  font: 600 12px var(--mono);
+  font: 600 13px var(--sans);
   color: var(--muted);
   background: var(--panel2);
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 5px 10px;
   cursor: pointer;
+  font-variant-numeric: tabular-nums;
 }
 .drawer dl {
   display: grid;
@@ -252,7 +224,7 @@
   border-left: 0;
 }
 .kpi .v {
-  font: 700 26px/1.1 var(--mono);
+  font: 700 26px/1.1 var(--sans);
   font-variant-numeric: tabular-nums;
 }
 .kpi .k {
@@ -297,8 +269,9 @@
 }
 .topitem .d {
   grid-column: 2;
-  font: 11px var(--mono);
+  font: 13px var(--sans);
   color: var(--faint);
+  font-variant-numeric: tabular-nums;
 }
 .cmat {
   border-collapse: separate;

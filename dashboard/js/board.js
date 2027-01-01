@@ -1,5 +1,6 @@
 /** Board view: every dump side by side. */
 
+import { pipelineHtml } from "./pipeline.js";
 import { campaignHtml, linkedTo, shortTitle } from "./campaigns.js";
 import { SEV } from "./constants.js";
 import { openDrawer } from "./drawer.js";
@@ -9,152 +10,6 @@ import { bindPicker, renderDumpViews } from "./sidebar.js";
 import { dump, state } from "./state.js";
 import { $, esc } from "./utils.js";
 import { ceBars, rangeTxt } from "./widgets.js";
-
-const STAGES = [
-  [
-    "Evidence in",
-    "What goes in. Nothing is ever executed.",
-    "raw bytes",
-    [
-      [
-        "Memory image",
-        "Raw, .mem, .vmem, crash dump or VM core, opened read-only.",
-        "the dump",
-        "info",
-        null,
-      ],
-      ["Network capture", "Optional .pcap from the same incident.", "packets", "info", null],
-    ],
-  ],
-  [
-    "Extract",
-    "Pull processes and suspicious code out of memory.",
-    "processes, injected regions, dumped files",
-    [
-      [
-        "Volatility 3",
-        "pslist, cmdline, netscan and malfind; injected regions are dumped to disk.",
-        "processes, injected code",
-        "compromise",
-        "memory",
-      ],
-      [
-        "Static analysis",
-        "pefile headers, YARA rules and entropy on every dumped region.",
-        "packed or malicious code",
-        "compromise",
-        "static",
-      ],
-    ],
-  ],
-  [
-    "Crypto and secrets",
-    "Four checks run side by side on the extracted data.",
-    "findings with a CVSS band",
-    [
-      [
-        "Cipher ID",
-        "S-box and constant signatures, combined by Dempster's rule.",
-        "AES, DES, ChaCha20, ECC…",
-        "exposure",
-        "crypto",
-      ],
-      [
-        "RSA keys",
-        "DER/PEM/CAPI parsing; small factor, Fermat and shared-prime tests; NIST SP 800-57 strength; private key rebuilt from primes left in ransomware memory.",
-        "broken or weak keys",
-        "exposure",
-        "rsa",
-      ],
-      [
-        "Credentials",
-        "JWT, OAuth and OTP secrets, judged against RFC 8725 and RFC 4226.",
-        "leaked tokens",
-        "exposure",
-        "credentials",
-      ],
-      [
-        "Network",
-        "pyshark: TLS versions and cipher suites against RFC 8996 and SP 800-52.",
-        "weak protocols",
-        "exposure",
-        "network",
-      ],
-    ],
-  ],
-  [
-    "Score",
-    "Turn the findings into numbers and techniques.",
-    "scores, ATT&CK ids, citation ids",
-    [
-      [
-        "Evidence fusion",
-        "CVSS band masses; strongest finding per source; Dempster's rule across sources.",
-        "compromise, exposure, overall",
-        "accent",
-        null,
-      ],
-      [
-        "ATT&CK mapping",
-        "Each finding mapped to MITRE ATT&CK, prompt injection to ATLAS.",
-        "techniques",
-        "accent",
-        null,
-      ],
-    ],
-  ],
-  [
-    "Report",
-    "Store everything and write the analyst report.",
-    null,
-    [
-      [
-        "Evidence store",
-        "SQLite, every finding gets a citation id like F12.",
-        "findings F1…Fn",
-        "accent2",
-        null,
-      ],
-      [
-        "Defended LLM report",
-        "Sanitised input, mandatory citations, numeric cross-check, one retry.",
-        "report + validation",
-        "accent2",
-        null,
-      ],
-    ],
-  ],
-];
-
-function pipelineHtml(d) {
-  const by = {};
-  d.findings.forEach((f) => {
-    by[f.module] = (by[f.module] || 0) + 1;
-  });
-  const col = {
-    info: "var(--faint)",
-    compromise: "var(--compromise)",
-    exposure: "var(--exposure)",
-    accent: "var(--accent)",
-    accent2: "var(--accent2)",
-  };
-  const name = esc(d.meta.title || d.id);
-  return `<div class="flow">${STAGES.map(
-    ([head, blurb, hand, items], i) => `<div class="step"><span class="node">${i + 1}</span><div>
-      <div class="shead"><b>${head}</b><small>${esc(blurb)}</small></div>
-      <div class="stages">${items
-        .map(
-          ([n, how, out, c, mod]) => `<div class="stage" style="--c:${col[c]}">
-        <div class="sn"><b>${esc(n)}</b>${mod ? `<span class="cnt" title="findings from this stage in ${name}">${by[mod] || 0} found</span>` : ""}</div>
-        <div class="how">${esc(how)}</div><div class="out">→ ${esc(out)}</div></div>`,
-        )
-        .join("")}</div></div></div>
-    ${hand ? `<div class="hand"><i></i><span>passes on: ${esc(hand)}</span></div>` : ""}`,
-  ).join("")}</div>
-    <div class="pipe-foot"><span><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--compromise);margin-right:6px"></i>feeds the compromise score</span>
-      <span><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--exposure);margin-right:6px"></i>feeds the crypto exposure score</span>
-      <span>"found" counts are for ${name}.</span></div>`;
-}
 
 // short column labels so every cipher fits; the full name is in the tooltip
 const CIPHER_SHORT_NAMES = {
@@ -222,12 +77,12 @@ export function renderBoard() {
       <div class="kpi">
       <div class="k">RSA keys checked</div>
       <div class="v">${rsa.length}</div>
-      <div class="s"><span style="color:${broken ? "var(--bad)" : "inherit"}">${broken} broken</span>${recovered(all).length ? ` · <span style="color:var(--good)">${recovered(all).length} keys recovered</span>` : ""}</div>
+      <div class="s"><span style="color:${broken ? "var(--bad)" : "inherit"}">${broken} broken</span>${recovered(all).length ? `, <span style="color:var(--good)">${recovered(all).length} keys recovered</span>` : ""}</div>
       </div>
       <div class="kpi">
       <div class="k">ATT&amp;CK techniques</div>
       <div class="v">${techs.size}</div>
-      <div class="s">${esc([...techs].slice(0, 3).join(" · "))}${techs.size > 3 ? " …" : ""}</div>
+      <div class="s">${esc([...techs].slice(0, 3).join(", "))}${techs.size > 3 ? ` and ${techs.size - 3} more` : ""}</div>
       </div>
       <div class="kpi">
       <div class="k">LLM attacks unflagged</div>
@@ -243,7 +98,7 @@ export function renderBoard() {
         <div class="hd">
         <div>
         <h3>${esc(d.meta.title || d.id)}</h3>
-        <div class="m">${esc(d.meta.os || "")}${d.meta.size ? ` · <span class="nw">${esc(d.meta.size)}</span>` : ""}</div>
+        <div class="m">${esc(d.meta.os || "")}${d.meta.size ? `, <span class="nw">${esc(d.meta.size)}</span>` : ""}</div>
         </div>
           <div class="sc">
           <div class="score" style="color:${sevVar(d.scores.band)}">${d.scores.risk}</div><span class="band sev-${d.scores.band}">${d.scores.band}</span>${rangeTxt(d.scores)}</div>
@@ -278,7 +133,7 @@ export function renderBoard() {
           .map(
             (f) => `
         <button class="topitem" type="button" data-open="${esc(f.dump.id)}|${esc(f.ref)}"><span class="chip sev-${esc(f.severity)}">${esc(f.severity)}</span><span class="t">${esc(f.title)}</span>
-          <span class="d">${esc(f.dump.meta.title || f.dump.id)} · ${esc(f.ref)}${(f.attack || []).length ? " · " + esc(f.attack.join(" ")) : ""}</span></button>`,
+          <span class="d">${esc(f.dump.meta.title || f.dump.id)}, ${esc(f.ref)}${(f.attack || []).length ? ", " + esc(f.attack.join(", ")) : ""}</span></button>`,
           )
           .join("") || '<p class="muted">Nothing above low severity.</p>'
       }</div></div>
@@ -289,7 +144,7 @@ export function renderBoard() {
       <thead>
       <tr>
       <th>
-      </th>${ciphers.map((c) => `<th class="mono" title="${esc(c)}">${esc(CIPHER_SHORT_NAMES[c] || c)}</th>`).join("")}</tr>
+      </th>${ciphers.map((c) => `<th title="${esc(c)}">${esc(CIPHER_SHORT_NAMES[c] || c)}</th>`).join("")}</tr>
       </thead>
         <tbody>${state.data.dumps
           .map(
@@ -298,7 +153,7 @@ export function renderBoard() {
               <td title="${esc(d.meta.title || d.id)}"><span class="cdump">${esc(d.meta.title || d.id)}</span></td>${ciphers
                 .map((c) => {
                   const x = per[d.id + "|" + c];
-                  return `<td>${x ? `<span class="dot" title="${esc(c)} · ${x.conf}% · ${x.impl ? "implemented" : "only referenced"} · ${esc(x.ref)}" style="width:${8 + x.conf / 12}px;height:${8 + x.conf / 12}px;${x.impl ? "background:var(--accent)" : "border:2px solid var(--accent2)"}"></span>` : '<span class="muted">·</span>'}</td>`;
+                  return `<td>${x ? `<span class="dot" title="${esc(c)}, ${x.conf}%, ${x.impl ? "implemented" : "only referenced"}, ${esc(x.ref)}" style="width:${8 + x.conf / 12}px;height:${8 + x.conf / 12}px;${x.impl ? "background:var(--accent)" : "border:2px solid var(--accent2)"}"></span>` : '<span class="muted">·</span>'}</td>`;
                 })
                 .join("")}</tr>`,
           )

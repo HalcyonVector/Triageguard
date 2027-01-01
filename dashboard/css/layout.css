@@ -180,8 +180,9 @@ nav button svg {
 .dumpbtn .s {
   display: flex;
   justify-content: space-between;
-  font: 11.5px var(--mono);
+  font: 13px var(--sans);
   color: var(--faint);
+  font-variant-numeric: tabular-nums;
 }
 .side .foot a {
   color: var(--muted);

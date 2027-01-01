@@ -184,9 +184,6 @@
   padding: 12px clamp(20px, 5vw, 96px);
   background: var(--bg);
 }
-.cvbar .fcred a {
-  margin-inline: 6px;
-}
 
 @media (max-width: 1000px) {
   .cv {

@@ -44,10 +44,8 @@ main > section:not(.hidden) {
   color: var(--text);
   font-weight: 600;
 }
-.appfoot .fcred i {
-  font-style: normal;
-  margin: 0 4px;
-  color: var(--faint);
+.appfoot .fcred a {
+  margin-inline: 6px;
 }
 .appfoot a.hl {
   color: var(--accent);

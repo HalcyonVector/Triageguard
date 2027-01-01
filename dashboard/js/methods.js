@@ -48,7 +48,7 @@ export function renderMethods() {
   $("methods").innerHTML = `
     <div class="card">
     <p style="margin:0">Every score is computed in code, never by the LLM. Each rule below names its formula, the published standard or paper it rests on, and the part that is our own choice because no standard covers it.</p>
-      <div class="formula" style="margin-top:12px">overall risk = 1 − (1 − C)(1 − 0.5·E) · C = compromise, E = crypto exposure, each fused by Dempster's rule</div>
+      <div class="formula" style="margin-top:12px">overall risk = 1 − (1 − C)(1 − 0.5·E), where C = compromise, E = crypto exposure and each is fused by Dempster's rule</div>
       </div>
     ${groups
       .filter((g) => g[1].length)

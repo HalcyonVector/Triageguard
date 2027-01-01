@@ -42,7 +42,7 @@
   gap: 5px;
 }
 .dumpcard .score {
-  font: 700 38px/1 var(--mono);
+  font: 700 38px/1 var(--sans);
   letter-spacing: -1px;
   font-variant-numeric: tabular-nums;
 }
@@ -83,8 +83,9 @@
   grid-template-columns: 92px 1fr 30px;
   gap: 8px;
   align-items: center;
-  font: 12px var(--mono);
+  font: 13px var(--sans);
   color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
 .ce .r b {
   color: var(--text);
@@ -107,8 +108,9 @@
   display: flex;
   justify-content: space-between;
   gap: 10px;
-  font: 12px var(--mono);
+  font: 13px var(--sans);
   color: var(--faint);
+  font-variant-numeric: tabular-nums;
 }
 .heat {
   overflow-x: auto;
@@ -118,9 +120,10 @@
 }
 .heat td.cell {
   text-align: center;
-  font: 600 13px var(--mono);
+  font: 600 13px var(--sans);
   border-radius: 6px;
   padding: 10px 6px;
+  font-variant-numeric: tabular-nums;
 }
 .heat td.h {
   font: 600 13px var(--sans);
@@ -194,8 +197,9 @@
   gap: 16px;
   flex-wrap: wrap;
   margin-top: 10px;
-  font: 12px var(--mono);
+  font: 13px var(--sans);
   color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
 .legend i {
   display: inline-block;
@@ -256,7 +260,7 @@ a.cite {
   gap: 12px;
 }
 .conf .v {
-  font-family: var(--mono);
+  font-family: var(--sans);
   min-width: 56px;
   text-align: right;
   font-variant-numeric: tabular-nums;
@@ -327,7 +331,7 @@ a.cite {
   flex-wrap: wrap;
 }
 .verdict .big {
-  font: 700 64px/1 var(--mono);
+  font: 700 64px/1 var(--sans);
   letter-spacing: -2px;
   font-variant-numeric: tabular-nums;
 }
@@ -343,7 +347,8 @@ a.cite {
   display: block;
 }
 .fusion text {
-  font-family: var(--mono);
+  font-family: var(--sans);
+  font-variant-numeric: tabular-nums;
 }
 .formula {
   font: 12.5px var(--mono);
@@ -352,7 +357,7 @@ a.cite {
   overflow-wrap: anywhere;
 }
 .stat .num {
-  font: 700 32px/1.1 var(--mono);
+  font: 700 32px/1.1 var(--sans);
   letter-spacing: -1px;
   font-variant-numeric: tabular-nums;
 }
@@ -362,9 +367,10 @@ a.cite {
   font-size: 13.5px;
 }
 .stat .sub {
-  font: 11.5px var(--mono);
+  font: 13px var(--sans);
   color: var(--faint);
   margin-top: 6px;
+  font-variant-numeric: tabular-nums;
 }
 .strip {
   display: flex;
@@ -377,7 +383,8 @@ a.cite {
   color: var(--faint);
 }
 .strip .v {
-  font: 700 20px var(--mono);
+  font: 700 20px var(--sans);
+  font-variant-numeric: tabular-nums;
 }
 .report {
   line-height: 1.65;

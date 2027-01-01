@@ -37,11 +37,12 @@
     flex: 1;
     text-align: right;
     min-width: 0;
-    font: 12px var(--mono);
+    font: 13px var(--sans);
     color: var(--muted);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    font-variant-numeric: tabular-nums;
   }
   .mbar .menu {
     flex: none;
@@ -136,9 +137,6 @@
   .g3,
   .g2,
   .tactics,
-  .stages {
-    grid-template-columns: 1fr;
-  }
   .kpi {
     flex-basis: 40%;
   }
@@ -182,10 +180,6 @@
   }
   .steps {
     grid-template-columns: 1fr 1fr;
-  }
-  .rmstat {
-    min-width: 0;
-    flex: 1 1 120px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

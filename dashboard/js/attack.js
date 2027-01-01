@@ -53,7 +53,7 @@ export function renderAttack() {
                 Object.keys(x.matrix[t] || {})
                   .map((k) => k + " " + techName(k))
                   .join(", ") || "none",
-              )}">${n || "·"}</td>`;
+              )}">${n || ""}</td>`;
             }).join("")}</tr>`,
         )
         .join("")}

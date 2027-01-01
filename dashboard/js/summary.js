@@ -34,7 +34,7 @@ function fusionSvg(d) {
     s += `<path d="M210 ${yc} C 260 ${yc}, 260 ${ty}, 300 ${ty}" stroke="${c}" stroke-opacity=".85" stroke-width="${1 + r.mass * 3}" fill="none"/>`;
     s += `<rect x="0" y="${y}" width="210" height="${H}" rx="7" fill="${panel}" stroke="${c}"/>`;
     s += `<text x="10" y="${y + 15}" font-size="11" fill="${text}">${esc(r.source.length > 24 ? r.source.slice(0, 23) + "…" : r.source)}</text>`;
-    s += `<text x="10" y="${y + 28}" font-size="10" fill="${muted}">${r.count} finding${r.count > 1 ? "s" : ""} · top ${esc(r.ref)}</text>`;
+    s += `<text x="10" y="${y + 28}" font-size="10" fill="${muted}">${r.count} finding${r.count > 1 ? "s" : ""}, top ${esc(r.ref)}</text>`;
     s += `<text x="200" y="${y + 21}" font-size="12" font-weight="700" fill="${c}" text-anchor="end">${r.mass.toFixed(2)}</text>`;
   });
   if (!left.length)
@@ -63,7 +63,7 @@ function rangeBar(sc) {
     hi = sc.range.high.risk;
   const ticks = [40, 70, 90].map((x) => `<i class="tick" style="left:${x}%"></i>`).join("");
   return `<div class="rbar">${ticks}<span class="rspan" style="left:${lo}%;width:${Math.max(hi - lo, 1)}%"></span><span class="rdot" style="left:${sc.risk}%;background:${sevVar(sc.band)}"></span></div>
-    <div class="rlab mono"><span>0</span><span style="left:40%">40</span><span style="left:70%">70</span><span style="left:90%">90</span><span style="right:0;left:auto;transform:none">100</span></div>`;
+    <div class="rlab"><span>0</span><span style="left:40%">40</span><span style="left:70%">70</span><span style="left:90%">90</span><span style="right:0;left:auto;transform:none">100</span></div>`;
 }
 
 export function renderSummary() {
@@ -89,7 +89,7 @@ export function renderSummary() {
   $("summary").innerHTML = `
     <div class="split">
       <div class="card fusion"><h3>How the risk score was built</h3>${fusionSvg(d)}
-        <div class="formula">overall = 1 − (1 − C)(1 − ${sc.reliability}·E) · each source counts once (its strongest finding), sources combine by Dempster's rule</div>
+        <div class="formula">overall = 1 − (1 − C)(1 − ${sc.reliability}·E). Each source counts once (its strongest finding) and sources combine by Dempster's rule</div>
         </div>
       <div class="card"><h3>Verdict</h3>
         <div class="verdict">
@@ -112,12 +112,12 @@ export function renderSummary() {
       <div class="card stat">
       <div class="label">Findings</div>
       <div class="num">${fs.length}</div>
-      <div class="sub">${esc(d.meta.size || "")} ${d.meta.pcap ? "· " + esc(d.meta.pcap) : ""}</div>
+      <div class="sub">${[d.meta.size, d.meta.pcap].filter(Boolean).map(esc).join(", ")}</div>
       </div>
       <div class="card stat">
       <div class="label">ATT&amp;CK techniques</div>
       <div class="num">${new Set(fs.flatMap((f) => f.attack || [])).size}</div>
-      <div class="sub">${[...new Set(fs.flatMap((f) => f.attack || []))].join(" · ") || "none mapped"}</div>
+      <div class="sub">${[...new Set(fs.flatMap((f) => f.attack || []))].join(", ") || "none mapped"}</div>
       </div>
       <div class="card stat"><div class="label">LLM report</div>${
         chk
@@ -149,7 +149,7 @@ export function renderSummary() {
             <td class="ref">${cite(f.ref)}</td>
             <td><span class="chip sev-${esc(f.severity)}">${esc(f.severity)}</span></td>
             <td class="title">${esc(f.title)}</td>
-        <td>${(f.attack || []).map((t) => `<span class="tq" title="${esc(techName(t))}">${esc(t)}</span>`).join("") || '<span class="muted">·</span>'}</td>
+        <td>${(f.attack || []).map((t) => `<span class="tq" title="${esc(techName(t))}">${esc(t)}</span>`).join("") || '<span class="muted">none</span>'}</td>
         </tr>`,
           )
           .join("") || `<tr><td colspan="4" class="muted">Nothing above low severity.</td></tr>`
